@@ -9,7 +9,7 @@ Add these as repository Actions secrets before enabling the workflow:
 - `YOUTUBE_CLIENT_JSON`: the complete contents of `template/youtube-client.json`.
 - `YOUTUBE_TOKEN_JSON`: the complete contents of `template/.youtube-token.json`.
 
-Add secrets in **Settings → Secrets and variables → Actions → New repository secret**. Keep the repository private. The local `.env`, OAuth files, narration reference, temporary renders, and old finished videos are excluded from Git.
+Add secrets in **Settings → Secrets and variables → Actions → New repository secret**. The GitHub repository supplied for this setup is public, so all tracked source files and assets are visible. The API keys and OAuth files were excluded from Git; keep credentials only in Actions secrets. The local `.env`, OAuth files, narration reference, temporary renders, and old finished videos are excluded from Git.
 
 After each run, the workflow commits only `template/out/story-history.json` so later stories can avoid repeating earlier plots. It also keeps the rendered MP4 as an Actions artifact for three days.
 
