@@ -1,0 +1,72 @@
+line 1 at the mall food court: "Everyone avoids the red umbrella inside."
+  people: (no blocking)
+  things: umbrella HELD by narrator
+line 2 at the mall food court: "Principal warns about flying handles."
+  people: (no blocking)
+  things: umbrella HELD by narrator
+line 3 at the mall food court: "Water drips onto the floor tile."
+  people: (no blocking)
+  things: umbrella HELD by narrator
+line 4 at the mall food court: "Teacher claims it waters indoor ferns."
+  people: (no blocking)
+  things: umbrella HELD by narrator
+line 5 at the mall food court: "Friend spots gears under the fabric."
+  people: (no blocking)
+  things: umbrella HELD by friend
+line 6 at the mall food court: "The handle turns without any rain."
+  people: (no blocking)
+  things: umbrella HELD by friend
+line 7 at the mall food court: "Should I touch or run away?"
+  people: (no blocking)
+  things: umbrella HELD by narrator
+line 8 at the mall food court: "I poke the ribs gently."
+  people: (no blocking)
+  things: umbrella HELD by narrator
+line 9 at the school cafeteria: "Paper confetti spills from the tip."
+  people: (no blocking)
+  things: umbrella HELD by narrator
+line 10 at the school cafeteria: "Principal blames the cafeteria machine."
+  people: (no blocking)
+  things: umbrella HELD by narrator
+line 11 at the school cafeteria: "Teacher planned a surprise assembly."
+  people: (no blocking)
+  things: umbrella HELD by teacher
+line 12 at the school cafeteria: "Friend pulls the hidden pull-string."
+  people: (no blocking)
+  things: umbrella HELD by teacher
+line 13 at the school cafeteria: "The umbrella pops open into cake."
+  people: (no blocking)
+  things: umbrella HELD by narrator
+line 14 at the school cafeteria: "Teacher insists umbrellas are just tools."
+  people: (no blocking)
+  things: umbrella HELD by narrator
+line 15 at the school cafeteria: "Principal laughs at the clever trick."
+  people: (no blocking)
+  things: umbrella HELD by principal
+line 16 at the school cafeteria: "Frosting drips onto my sneaker."
+  people: (no blocking)
+  things: umbrella HELD by principal
+line 17 at the school hallway: "Teacher admits baking past the umbrella."
+  people: (no blocking)
+  things: umbrella HELD by teacher
+line 18 at the school hallway: "Everyone lines up for sweet slices."
+  people: (no blocking)
+  things: umbrella HELD by teacher
+line 19 at the school hallway: "Friend gets the last cherry piece."
+  people: (no blocking)
+  things: umbrella HELD by friend
+line 20 at the school hallway: "Principal closes the canvas canopy."
+  people: (no blocking)
+  things: umbrella HELD by friend
+line 21 at the school hallway: "I score a chocolate sprinkle."
+  people: (no blocking)
+  things: umbrella HELD by narrator
+line 22 at the school hallway: "Teacher sneezes into powdered sugar."
+  people: (no blocking)
+  things: umbrella HELD by narrator
+line 23 at the school hallway: "Friend points at another wet handle."
+  people: (no blocking)
+  things: umbrella HELD by friend
+line 24 at the school hallway: "We chase the next bakery storm."
+  people: (no blocking)
+  things: umbrella HELD by friend

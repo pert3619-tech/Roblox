@@ -1,0 +1,53 @@
+{
+ "pace": {
+  "shot": 1.66
+ },
+ "look": {
+  "brightness": 1.19,
+  "saturation": 1.24,
+  "contrast": 0.95,
+  "warmth": -1
+ },
+ "sound": {
+  "sfx": -0.2
+ },
+ "shots": {
+  "wide": 0.18,
+  "medium": 0.32,
+  "face": 0.24,
+  "low": 0.12,
+  "top": 0.02,
+  "ots": 0.05,
+  "two": 0.07
+ },
+ "camera": {
+  "lens": 1.08,
+  "shake": 0.18,
+  "push": 0.88,
+  "low": 0.72
+ },
+ "acting": {
+  "energy": 1.2,
+  "idle": 1.2
+ },
+ "life": {
+  "people": 6,
+  "cars": 1
+ },
+ "theme": "sunny",
+ "moves": ["point", "shrug", "jump", "recoil", "look", "argue", "peek", "cheer"],
+ "palette": ["#1976d2", "#f7f7f7", "#ff4fa0", "#45d563", "#303b55"],
+ "source": {
+  "videos": [
+   "In This Town Secrets Turn To MICE.mp4"
+  ],
+  "seconds": 99.82,
+  "cuts": 59,
+  "measured": {
+   "Y": 132.78,
+   "SAT": 30.45,
+   "spread": 109.74,
+   "lufs": -14.4
+  }
+ }
+}

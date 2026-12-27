@@ -1,0 +1,9 @@
+VIDEO OLUŞTURMA
+
+Roblox Shorts Studio.bat dosyasına çift tıklayarak arayüzü açın. Panelde Yeni video oluştur düğmesine basın. Ollama yeni bir İngilizce okul komedisi yazar; Chatterbox seslendirir ve video render edilir. Başlıklar, sihirli nesneler, mekânlar ve seed tekrar kullanımını azaltmak için kaydedilir.
+
+Komut penceresiyle çalıştırmak isterseniz Yeni video oluştur.bat dosyasını açın.
+
+Her çalıştırmada yeni tarihli bir MP4 oluşturur; önceki videoları silmez. Videolar template\out klasörüne kaydedilir.
+
+İlk kullanım için Node.js ve template klasöründeki Chatterbox kurulumunun mevcut olması gerekir. Bir hata olursa siyah penceredeki mesajı okuyun.

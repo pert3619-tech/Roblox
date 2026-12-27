@@ -1,0 +1,894 @@
+{
+  "title": "The Suspicious Umbrella",
+  "kind": "town",
+  "genre": "comedy",
+  "format": "vertical",
+  "fps": 30,
+  "seed": 959460185,
+  "voice": {
+    "provider": "vaaya",
+    "id": "am_adam"
+  },
+  "music": "audio/bg.mp3",
+  "musicVolume": 0.12,
+  "sound": {
+    "bed": "none",
+    "music": -14
+  },
+  "keys": [
+    "umbrella",
+    "narrator",
+    "teacher",
+    "principal",
+    "friend"
+  ],
+  "cast": [
+    {
+      "name": "narrator",
+      "preset": "kid",
+      "role": "kid",
+      "why": "the kid telling this original short story"
+    },
+    {
+      "name": "teacher",
+      "preset": "teacher",
+      "role": "worker",
+      "why": "a local adult reacting to the story events"
+    },
+    {
+      "name": "principal",
+      "preset": "bald principal",
+      "role": "boss",
+      "why": "the town authority or challenge host"
+    },
+    {
+      "name": "friend",
+      "preset": "kid",
+      "role": "kid",
+      "why": "the narrator’s friend who tests the school rule"
+    }
+  ],
+  "places": [
+    {
+      "name": "the mall food court",
+      "build": "building:mall:food court",
+      "lines": [
+        "1-8"
+      ]
+    },
+    {
+      "name": "the school cafeteria",
+      "build": "room:cafeteria",
+      "lines": [
+        "9-16"
+      ]
+    },
+    {
+      "name": "the school hallway",
+      "build": "room:hallway",
+      "lines": [
+        "17-24"
+      ]
+    }
+  ],
+  "make": {
+    "umbrella": [
+      {
+        "shape": "cone",
+        "color": "#e96356",
+        "size": 0.72,
+        "at": [
+          0,
+          0.32,
+          0
+        ],
+        "turn": [
+          180,
+          0,
+          0
+        ]
+      },
+      {
+        "shape": "stick",
+        "color": "#5a4b42",
+        "size": 0.65,
+        "at": [
+          0,
+          -0.18,
+          0
+        ]
+      },
+      {
+        "shape": "stick",
+        "color": "#5a4b42",
+        "size": 0.2,
+        "at": [
+          0.08,
+          -0.52,
+          0
+        ],
+        "turn": [
+          0,
+          0,
+          90
+        ]
+      }
+    ]
+  },
+  "beats": [
+    {
+      "line": "Everyone avoids the red umbrella inside.",
+      "place": "the mall food court",
+      "scene": "story",
+      "style": "town",
+      "see": "narrator points at the umbrella.",
+      "how": [
+        "establish"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "wide",
+          "who": [
+            "narrator"
+          ],
+          "subject": "narrator",
+          "does": "narrator points at the umbrella.",
+          "has": [
+            {
+              "thing": "umbrella",
+              "owner": "narrator",
+              "hold": true,
+              "size": 0.85
+            }
+          ]
+        },
+        {
+          "on": "red",
+          "frame": "medium",
+          "who": [
+            "narrator"
+          ],
+          "does": "Narrator points, sure of it"
+        }
+      ]
+    },
+    {
+      "line": "Principal warns about flying handles.",
+      "place": "the mall food court",
+      "scene": "story",
+      "style": "town",
+      "see": "principal nods very seriously.",
+      "how": [
+        "action"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "medium",
+          "who": [
+            "principal"
+          ],
+          "subject": "principal",
+          "does": "principal nods very seriously."
+        },
+        {
+          "on": "about",
+          "frame": "low",
+          "who": [
+            "principal"
+          ],
+          "does": "Principal points, sure of it"
+        }
+      ]
+    },
+    {
+      "line": "Water drips onto the floor tile.",
+      "place": "the mall food court",
+      "scene": "story",
+      "style": "town",
+      "see": "narrator inspects the wet floor.",
+      "how": [
+        "action"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "medium",
+          "who": [
+            "narrator"
+          ],
+          "subject": "narrator",
+          "does": "narrator inspects the wet floor.",
+          "has": [
+            {
+              "thing": "umbrella",
+              "owner": "narrator",
+              "hold": true,
+              "size": 0.85
+            }
+          ]
+        },
+        {
+          "on": "the",
+          "frame": "low",
+          "who": [
+            "narrator"
+          ],
+          "does": "Narrator points, sure of it"
+        }
+      ]
+    },
+    {
+      "line": "Teacher claims it waters indoor ferns.",
+      "place": "the mall food court",
+      "scene": "story",
+      "style": "town",
+      "see": "teacher smiles and adjusts glasses.",
+      "how": [
+        "action"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "low",
+          "who": [
+            "teacher"
+          ],
+          "subject": "teacher",
+          "does": "teacher smiles and adjusts glasses."
+        },
+        {
+          "on": "waters",
+          "frame": "medium",
+          "who": [
+            "teacher"
+          ],
+          "does": "Teacher points, sure of it"
+        }
+      ]
+    },
+    {
+      "line": "Friend spots gears under the fabric.",
+      "place": "the mall food court",
+      "scene": "story",
+      "style": "town",
+      "see": "friend whispers about tiny metal wheels.",
+      "how": [
+        "action"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "medium",
+          "who": [
+            "friend"
+          ],
+          "subject": "friend",
+          "does": "friend whispers about tiny metal wheels.",
+          "has": [
+            {
+              "thing": "umbrella",
+              "owner": "friend",
+              "hold": true,
+              "size": 0.45
+            }
+          ]
+        },
+        {
+          "on": "under",
+          "frame": "low",
+          "who": [
+            "friend"
+          ],
+          "does": "Friend points, sure of it"
+        }
+      ]
+    },
+    {
+      "line": "The handle turns without any rain.",
+      "place": "the mall food court",
+      "scene": "story",
+      "style": "town",
+      "see": "narrator watches the curved handle spin.",
+      "how": [
+        "action"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "wide",
+          "who": [
+            "narrator"
+          ],
+          "subject": "narrator",
+          "does": "narrator watches the curved handle spin."
+        },
+        {
+          "on": "without",
+          "frame": "medium",
+          "who": [
+            "narrator"
+          ],
+          "does": "Narrator points, sure of it"
+        }
+      ]
+    },
+    {
+      "line": "Should I touch or run away?",
+      "place": "the mall food court",
+      "scene": "story",
+      "style": "town",
+      "see": "narrator taps foot on tile.",
+      "how": [
+        "result"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "medium",
+          "who": [
+            "narrator"
+          ],
+          "subject": "narrator",
+          "does": "narrator taps foot on tile.",
+          "has": [
+            {
+              "thing": "umbrella",
+              "owner": "narrator",
+              "hold": true,
+              "size": 0.85
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "line": "I poke the ribs gently.",
+      "place": "the mall food court",
+      "scene": "story",
+      "style": "town",
+      "see": "narrator stretches arm forward cautiously.",
+      "how": [
+        "action"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "face",
+          "who": [
+            "narrator"
+          ],
+          "subject": "narrator",
+          "does": "narrator stretches arm forward cautiously."
+        }
+      ]
+    },
+    {
+      "line": "Paper confetti spills from the tip.",
+      "place": "the school cafeteria",
+      "scene": "story",
+      "style": "town",
+      "see": "narrator catches blue paper shreds.",
+      "how": [
+        "action"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "wide",
+          "who": [
+            "narrator"
+          ],
+          "subject": "narrator",
+          "does": "narrator catches blue paper shreds.",
+          "sfx": "whoosh",
+          "has": [
+            {
+              "thing": "umbrella",
+              "owner": "narrator",
+              "hold": true,
+              "size": 0.85
+            }
+          ]
+        },
+        {
+          "on": "from",
+          "frame": "medium",
+          "who": [
+            "narrator"
+          ],
+          "does": "Narrator points, sure of it"
+        }
+      ]
+    },
+    {
+      "line": "Principal blames the cafeteria machine.",
+      "place": "the school cafeteria",
+      "scene": "story",
+      "style": "town",
+      "see": "principal points toward milk cartons.",
+      "how": [
+        "action"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "two",
+          "who": [
+            "principal"
+          ],
+          "subject": "principal",
+          "does": "principal points toward milk cartons."
+        },
+        {
+          "on": "cafeteria",
+          "frame": "medium",
+          "who": [
+            "principal"
+          ],
+          "does": "Principal points, sure of it"
+        }
+      ]
+    },
+    {
+      "line": "Teacher planned a surprise assembly.",
+      "place": "the school cafeteria",
+      "scene": "story",
+      "style": "town",
+      "see": "teacher hides a party horn.",
+      "how": [
+        "reveal"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "face",
+          "who": [
+            "teacher"
+          ],
+          "subject": "teacher",
+          "does": "teacher hides a party horn.",
+          "has": [
+            {
+              "thing": "umbrella",
+              "owner": "teacher",
+              "hold": true,
+              "size": 0.85
+            }
+          ]
+        },
+        {
+          "on": "surprise",
+          "frame": "medium",
+          "who": [
+            "teacher"
+          ],
+          "does": "Teacher points, sure of it"
+        }
+      ]
+    },
+    {
+      "line": "Friend pulls the hidden pull-string.",
+      "place": "the school cafeteria",
+      "scene": "story",
+      "style": "town",
+      "see": "friend yuges the fabric cord.",
+      "how": [
+        "action"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "medium",
+          "who": [
+            "friend"
+          ],
+          "subject": "friend",
+          "does": "friend yuges the fabric cord.",
+          "sfx": "ting"
+        },
+        {
+          "on": "hidden",
+          "frame": "low",
+          "who": [
+            "friend"
+          ],
+          "does": "Friend points, sure of it"
+        }
+      ]
+    },
+    {
+      "line": "The umbrella pops open into cake.",
+      "place": "the school cafeteria",
+      "scene": "story",
+      "style": "town",
+      "see": "narrator gasps at frosted layers.",
+      "how": [
+        "reaction"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "face",
+          "who": [
+            "narrator"
+          ],
+          "subject": "narrator",
+          "does": "narrator gasps at frosted layers.",
+          "sfx": "pop",
+          "has": [
+            {
+              "thing": "umbrella",
+              "owner": "narrator",
+              "hold": true,
+              "size": 0.85
+            }
+          ]
+        },
+        {
+          "on": "open",
+          "frame": "medium",
+          "who": [
+            "narrator"
+          ],
+          "does": "Narrator points, sure of it"
+        }
+      ]
+    },
+    {
+      "line": "Teacher insists umbrellas are just tools.",
+      "place": "the school cafeteria",
+      "scene": "story",
+      "style": "town",
+      "see": "teacher shakes head with a grin.",
+      "how": [
+        "action"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "low",
+          "who": [
+            "teacher"
+          ],
+          "subject": "teacher",
+          "does": "teacher shakes head with a grin."
+        },
+        {
+          "on": "are",
+          "frame": "medium",
+          "who": [
+            "teacher"
+          ],
+          "does": "Teacher points, sure of it"
+        }
+      ]
+    },
+    {
+      "line": "Principal laughs at the clever trick.",
+      "place": "the school cafeteria",
+      "scene": "story",
+      "style": "town",
+      "see": "principal claps both hands together.",
+      "how": [
+        "reaction"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "face",
+          "who": [
+            "principal"
+          ],
+          "subject": "principal",
+          "does": "principal claps both hands together.",
+          "has": [
+            {
+              "thing": "umbrella",
+              "owner": "principal",
+              "hold": true,
+              "size": 0.85
+            }
+          ]
+        },
+        {
+          "on": "the",
+          "frame": "medium",
+          "who": [
+            "principal"
+          ],
+          "does": "Principal laughs"
+        }
+      ]
+    },
+    {
+      "line": "Frosting drips onto my sneaker.",
+      "place": "the school cafeteria",
+      "scene": "story",
+      "style": "town",
+      "see": "narrator wipes shoe with napkin.",
+      "how": [
+        "action"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "wide",
+          "who": [
+            "narrator"
+          ],
+          "subject": "narrator",
+          "does": "narrator wipes shoe with napkin."
+        },
+        {
+          "on": "onto",
+          "frame": "medium",
+          "who": [
+            "narrator"
+          ],
+          "does": "Narrator points, sure of it"
+        }
+      ]
+    },
+    {
+      "line": "Teacher admits baking past the umbrella.",
+      "place": "the school hallway",
+      "scene": "story",
+      "style": "town",
+      "see": "teacher holds up a spatula.",
+      "how": [
+        "action"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "wide",
+          "who": [
+            "teacher"
+          ],
+          "subject": "teacher",
+          "does": "teacher holds up a spatula.",
+          "sfx": "whoosh",
+          "has": [
+            {
+              "thing": "umbrella",
+              "owner": "teacher",
+              "hold": true,
+              "size": 0.85
+            }
+          ]
+        },
+        {
+          "on": "past",
+          "frame": "medium",
+          "who": [
+            "teacher"
+          ],
+          "does": "Teacher points, sure of it"
+        }
+      ]
+    },
+    {
+      "line": "Everyone lines up for sweet slices.",
+      "place": "the school hallway",
+      "scene": "story",
+      "style": "town",
+      "see": "narrator joins the hungry queue.",
+      "how": [
+        "action"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "face",
+          "who": [
+            "narrator"
+          ],
+          "subject": "narrator",
+          "does": "narrator joins the hungry queue."
+        },
+        {
+          "on": "for",
+          "frame": "medium",
+          "who": [
+            "narrator"
+          ],
+          "does": "Narrator points, sure of it"
+        }
+      ]
+    },
+    {
+      "line": "Friend gets the last cherry piece.",
+      "place": "the school hallway",
+      "scene": "story",
+      "style": "town",
+      "see": "friend runs away laughing loudly.",
+      "how": [
+        "reaction"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "face",
+          "who": [
+            "friend"
+          ],
+          "subject": "friend",
+          "does": "friend runs away laughing loudly.",
+          "has": [
+            {
+              "thing": "umbrella",
+              "owner": "friend",
+              "hold": true,
+              "size": 0.85
+            }
+          ]
+        },
+        {
+          "on": "last",
+          "frame": "medium",
+          "who": [
+            "friend"
+          ],
+          "does": "Friend points, sure of it"
+        }
+      ]
+    },
+    {
+      "line": "Principal closes the canvas canopy.",
+      "place": "the school hallway",
+      "scene": "story",
+      "style": "town",
+      "see": "principal snaps the ribs shut.",
+      "how": [
+        "action"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "two",
+          "who": [
+            "principal"
+          ],
+          "subject": "principal",
+          "does": "principal snaps the ribs shut.",
+          "sfx": "click"
+        },
+        {
+          "on": "the",
+          "frame": "medium",
+          "who": [
+            "principal"
+          ],
+          "does": "Principal points, sure of it"
+        }
+      ]
+    },
+    {
+      "line": "I score a chocolate sprinkle.",
+      "place": "the school hallway",
+      "scene": "story",
+      "style": "town",
+      "see": "narrator picks up a treat.",
+      "how": [
+        "action"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "medium",
+          "who": [
+            "narrator"
+          ],
+          "subject": "narrator",
+          "does": "narrator picks up a treat.",
+          "has": [
+            {
+              "thing": "umbrella",
+              "owner": "narrator",
+              "hold": true,
+              "size": 0.85
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "line": "Teacher sneezes into powdered sugar.",
+      "place": "the school hallway",
+      "scene": "story",
+      "style": "town",
+      "see": "teacher blinks through white dust.",
+      "how": [
+        "action"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "medium",
+          "who": [
+            "teacher"
+          ],
+          "subject": "teacher",
+          "does": "teacher blinks through white dust."
+        },
+        {
+          "on": "into",
+          "frame": "low",
+          "who": [
+            "teacher"
+          ],
+          "does": "Teacher points, sure of it"
+        }
+      ]
+    },
+    {
+      "line": "Friend points at another wet handle.",
+      "place": "the school hallway",
+      "scene": "story",
+      "style": "town",
+      "see": "friend gestures down the hallway.",
+      "how": [
+        "action"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "medium",
+          "who": [
+            "friend"
+          ],
+          "subject": "friend",
+          "does": "friend gestures down the hallway.",
+          "has": [
+            {
+              "thing": "umbrella",
+              "owner": "friend",
+              "hold": true,
+              "size": 0.85
+            }
+          ]
+        },
+        {
+          "on": "another",
+          "frame": "low",
+          "who": [
+            "friend"
+          ],
+          "does": "Friend points, sure of it"
+        }
+      ]
+    },
+    {
+      "line": "We chase the next bakery storm.",
+      "place": "the school hallway",
+      "scene": "story",
+      "style": "town",
+      "see": "narrator sprints past lockers.",
+      "how": [
+        "action"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "low",
+          "who": [
+            "narrator"
+          ],
+          "subject": "narrator",
+          "does": "narrator sprints past lockers."
+        },
+        {
+          "on": "next",
+          "frame": "medium",
+          "who": [
+            "narrator"
+          ],
+          "does": "Narrator points, sure of it"
+        }
+      ]
+    }
+  ],
+  "mode": "deception"
+}

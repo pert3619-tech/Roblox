@@ -1,0 +1,12 @@
+node_modules/
+.venv-chatterbox/
+.puppeteer-cache/
+out/*
+!out/story-history.json
+stills/
+voice/
+.env
+youtube-client.json
+.youtube-token.json
+automation-settings.json
+done/

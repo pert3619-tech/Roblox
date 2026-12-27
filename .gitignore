@@ -1,0 +1,13 @@
+/review_frames/
+template/.env
+template/youtube-client.json
+template/.youtube-token.json
+template/node_modules/
+template/.venv-chatterbox/
+template/.puppeteer-cache/
+template/.fk-gl
+template/automation-settings.json
+template/done/
+template/stills/
+template/voice/
+template/audio/chatterbox-reference.wav

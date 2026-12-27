@@ -1,0 +1,107 @@
+Okulumuzun Zili YALANLARI Yakalıyor  [comedy]
+
+ 1. [day, the classroom]  "Okulumuzun zili, biri yalan söyleyince çalıyor."
+    see: The teacher holds up the little bell as a student fibs.
+    how: establish   shots: 2
+ 2. [day, the classroom]  "Öğretmen ilk gün ödevimi sordu."
+    see: The teacher leans over the narrator’s desk to ask about homework.
+    how: action   shots: 1
+ 3. [day, the classroom]  "“Yaptım,” dedim."
+    see: The narrator answers with a nervous smile.
+    how: action   shots: 1
+ 4. [day, the classroom]  "DİNG! Defterim bomboştu."
+    see: The bell rings above the blank notebook.
+    how: reveal   shots: 1
+ 5. [day, the classroom]  "“Matematik çok kolay,” dedim."
+    see: The narrator points at an unfinished math page.
+    how: action   shots: 1
+ 6. [day, the classroom]  "DİNG! Müdür kapıda belirdi."
+    see: The principal appears in the doorway as the bell rings.
+    how: reveal   shots: 1
+ 7. [day, the classroom]  "“Ondan hiç korkmuyorum.”"
+    see: The narrator stares up at the principal and tries to look brave.
+    how: action   shots: 1
+ 8. [day, the classroom]  "DİNG DİNG! Sınıf bana döndü."
+    see: The class turns toward the narrator as the bell rings twice.
+    how: reaction   shots: 1
+ 9. [day, the classroom]  "Ben sıraya gömüldüm."
+    see: The narrator ducks behind the desk.
+    how: reaction   shots: 1
+10. [day, the classroom]  "Müdür merdiven getirip zili sökmek istedi."
+    see: The principal sets a ladder under the bell.
+    how: action   shots: 2
+11. [day, the classroom]  "“Önce kendim test edeyim,” dedi."
+    see: The principal steps up and examines the bell.
+    how: action   shots: 1
+12. [day, the classroom]  "“Bu ses beni hiç rahatsız etmiyor.”"
+    see: The principal covers one ear while insisting the sound is fine.
+    how: action   shots: 2
+13. [day, the classroom]  "DİNG! Müdür kulaklarını kapadı."
+    see: The bell rings and the principal clamps both hands over his ears.
+    how: reaction   shots: 2
+14. [day, the classroom]  "“Tamam, ediyor.” Sessizlik."
+    see: The principal lowers his hands and admits the truth.
+    how: reaction   shots: 1
+15. [day, the classroom]  "“Zili hiç sevmiyorum,” dedi."
+    see: The principal scowls at the bell.
+    how: action   shots: 1
+16. [day, the classroom]  "DİNG! “Aslında, biraz seviyorum.”"
+    see: The bell rings, then the principal softens and admits he likes it a little.
+    how: reaction   shots: 1
+17. [day, the cafeteria]  "Öğle arasında sınıf denemeye başladı."
+    see: Students gather around the lunch table for a test.
+    how: establish   shots: 1
+18. [day, the cafeteria]  "“Çorba harika,” dedim."
+    see: The narrator lifts a spoonful of soup with a doubtful face.
+    how: action   shots: 1
+19. [day, the cafeteria]  "DİNG! Kaşıklar havada durdu."
+    see: The bell rings as the students freeze with spoons in midair.
+    how: result   shots: 1
+20. [day, the cafeteria]  "“Patatesini ben almadım,” dedi arkadaşım."
+    see: The friend hides a french fry behind their back.
+    how: action   shots: 1
+21. [day, the cafeteria]  "DİNG! Patates cebinden düştü."
+    see: A french fry drops from the friend’s pocket as the bell rings.
+    how: result   shots: 1
+22. [day, the cafeteria]  "“Çantam hafif,” dedi en iri çocuk."
+    see: A big student strains to lift a stuffed backpack.
+    how: action   shots: 1
+23. [day, the cafeteria]  "ÜÇ DİNG! Dizleri kırıldı."
+    see: Three bell rings make the student sink under the heavy bag.
+    how: result   shots: 1
+24. [day, the cafeteria]  "“Yarın erken yatacağım,” diye bağırdı biri."
+    see: A student shouts across the cafeteria while friends look on.
+    how: action   shots: 2
+25. [day, the cafeteria]  "DİNG! Herkes güldü."
+    see: The bell rings and the lunch table erupts in laughter.
+    how: reaction   shots: 1
+26. [day, the hallway]  "Koridorda zil siren gibi çalmaya başladı."
+    see: Students stream through the school corridor as the bell keeps ringing.
+    how: establish   shots: 2
+27. [day, the hallway]  "Müdür zili eliyle kapattı."
+    see: The principal cups both hands around the bell to muffle it.
+    how: action   shots: 1
+28. [day, the hallway]  "Zil yine çaldı. Dürüstlükle çalışıyordu."
+    see: The bell rings again while the unplugged cord dangles.
+    how: reveal   shots: 2
+29. [day, the hallway]  "“Artık doğruyu söyleyin,” dedi öğretmen."
+    see: The teacher addresses the whole class.
+    how: action   shots: 1
+30. [day, the hallway]  "“Açız. Sınavdan korkuyoruz. Ödev yapmadık.”"
+    see: Students admit the truth together and lower their shoulders.
+    how: whole   shots: 2
+31. [day, the hallway]  "İlk kez bütün okul sessiz kaldı."
+    see: The whole school stands quietly beneath the silent bell.
+    how: empty   shots: 1
+32. [day, the hallway]  "Müdür gülümsedi: “Bugün hiç yalan duymadım.”"
+    see: The principal smiles and addresses the quiet students.
+    how: action   shots: 2
+33. [day, the hallway]  "DİNG! Herkes ona döndü."
+    see: The bell rings and every student turns toward the principal.
+    how: reaction   shots: 1
+34. [day, the hallway]  "Müdür omuz silkti: “Zili özlemişim.”"
+    see: The principal shrugs and admits he missed the bell.
+    how: payoff   shots: 1
+35. [day, the hallway]  "Sessizlik. Bu kez doğruydu."
+    see: The bell stays quiet as the principal gives a small honest smile.
+    how: reaction   shots: 2

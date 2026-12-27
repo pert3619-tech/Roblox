@@ -1,0 +1,142 @@
+[
+  {
+    "at": "2026-12-27T11:01:06.132Z",
+    "title": "The Glittering Gumball",
+    "item": "clock",
+    "places": [
+      "room:library",
+      "world:suburb",
+      "world:campus"
+    ]
+  },
+  {
+    "at": "2026-12-27T11:12:46.645Z",
+    "title": "The Magical Trophy: The Singing Spoon",
+    "item": "trophy",
+    "places": [
+      "world:plaza",
+      "room:library",
+      "world:suburb"
+    ]
+  },
+  {
+    "at": "2026-12-27T11:17:40.044Z",
+    "title": "The Wobbly Waffle Iron Backpack",
+    "item": "backpack",
+    "places": [
+      "world:suburb",
+      "world:plaza",
+      "world:campus"
+    ]
+  },
+  {
+    "at": "2026-12-27T11:30:15.100Z",
+    "title": "The Squeaky Sneaker Trophy",
+    "item": "trophy",
+    "places": [
+      "world:suburb",
+      "world:park",
+      "room:library"
+    ]
+  },
+  {
+    "at": "2026-12-27T12:06:27.823Z",
+    "title": "The Bouncing Banana Backpack",
+    "item": "backpack",
+    "places": [
+      "room:hallway",
+      "world:plaza",
+      "room:classroom"
+    ]
+  },
+  {
+    "at": "2026-12-27T14:31:14.044Z",
+    "title": "The Wobbly Trophy",
+    "item": "trophy",
+    "mode": "town-rule",
+    "places": [
+      "world:suburb",
+      "world:beach",
+      "world:park"
+    ]
+  },
+  {
+    "at": "2026-12-27T16:08:07.831Z",
+    "title": "The Bandit Balloon",
+    "item": "balloon",
+    "mode": "deception",
+    "places": [
+      "building:town hall:meeting",
+      "room:cafeteria",
+      "building:mall:lobby"
+    ]
+  },
+  {
+    "at": "2026-12-27T16:31:08.065Z",
+    "title": "The Clockwork Campus Clock",
+    "item": "clock",
+    "mode": "choice",
+    "places": [
+      "world:beach",
+      "building:office:office",
+      "world:campus"
+    ]
+  },
+  {
+    "at": "2026-12-27T16:58:14.440Z",
+    "title": "The Rule Balloon",
+    "item": "balloon",
+    "mode": "town-rule",
+    "places": [
+      "world:forest",
+      "world:suburb",
+      "world:park"
+    ]
+  },
+  {
+    "at": "2026-12-27T18:35:59.821Z",
+    "title": "The Secret Rule Key",
+    "item": "key",
+    "mode": "deception",
+    "places": [
+      "room:cafeteria",
+      "building:mall:lobby",
+      "room:hallway"
+    ]
+  },
+  {
+    "at": "2026-12-27T18:53:49.006Z",
+    "title": "The Barrier Balloon",
+    "item": "balloon",
+    "mode": "choice",
+    "places": [
+      "building:office:garage",
+      "world:beach",
+      "world:plaza"
+    ]
+  },
+  {
+    "at": "2026-12-27T19:13:29.077Z",
+    "title": "The Whispering Umbrella",
+    "item": "umbrella",
+    "mode": "town-rule",
+    "places": [
+      "world:beach",
+      "world:hills",
+      "world:plaza"
+    ]
+  },
+  {
+    "at": "2026-12-27T20:28:44.094Z",
+    "title": "The Suspicious Umbrella",
+    "item": "umbrella",
+    "mode": "deception",
+    "places": [
+      "building:mall:food court",
+      "room:cafeteria",
+      "room:hallway"
+    ],
+    "premise": "Everyone avoids the red umbrella inside. Principal warns about flying handles. Water drips onto the floor tile. Teacher claims it waters indoor ferns. Friend spots gears under the fabric. The handle turns without any rain. Should I touch or run away? I poke the ribs gently. Paper confetti spills from the tip. Principal blames the cafeteria machine. Teacher planned a surprise assembly. Friend pulls the hidden pull-string. The umbrella pops open into cake. Teacher insists umbrellas are just tools. Principal laughs at the clever trick. Frosting drips onto my sneaker. Teacher admits baking past the umbrella. Everyone lines up for sweet slices. Friend gets the last cherry piece. Principal closes the canvas canopy. I score a chocolate sprinkle. Teacher sneezes into powdered sugar. Friend points at another wet handle. We chase the next bakery storm.",
+    "fingerprint": "12a6c751e1f32a5fd6cf5c6b1df2c5c066c3c83acc486c8f7ff0c3bfd8f2a8bb"
+  }
+]

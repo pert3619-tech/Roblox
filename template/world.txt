@@ -1,0 +1,8 @@
+== the classroom  (outdoors)
+outdoors: place people with [x, z] marks (keep them within about 8 studs of the middle so the establishing shot holds them)
+
+== the cafeteria  (outdoors)
+outdoors: place people with [x, z] marks (keep them within about 8 studs of the middle so the establishing shot holds them)
+
+== the hallway  (outdoors: school)
+outdoors: place people with [x, z] marks (keep them within about 8 studs of the middle so the establishing shot holds them)

@@ -1,0 +1,72 @@
+name: Generate and schedule daily Short
+
+on:
+  schedule:
+    - cron: '15 16 * * *'
+      timezone: Europe/Istanbul
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-short
+  cancel-in-progress: false
+
+jobs:
+  generate-and-schedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: gemini-3.5-flash-lite
+      VAAYA_API_KEY: ${{ secrets.VAAYA_API_KEY }}
+      YOUTUBE_CLIENT_JSON: ${{ secrets.YOUTUBE_CLIENT_JSON }}
+      YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+      FK_GL: software
+      FK_RENDER_RES: '720'
+      PUPPETEER_CACHE_DIR: ${{ runner.temp }}/puppeteer
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Install project packages and Chromium
+        working-directory: template
+        run: npm install --no-package-lock --no-audit --no-fund
+
+      - name: Generate, voice, and render the video
+        working-directory: template
+        run: node run-video.mjs
+
+      - name: Generate metadata and schedule the YouTube upload
+        working-directory: template
+        run: node upload-generated.mjs
+
+      - name: Preserve story history for the next run
+        if: always()
+        run: |
+          if [ -f template/out/story-history.json ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add template/out/story-history.json
+            if ! git diff --cached --quiet; then
+              git commit -m 'Update generated story history'
+              git push origin "HEAD:${GITHUB_REF_NAME}"
+            fi
+          fi
+
+      - name: Keep a short-lived copy of the rendered video
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: generated-short-${{ github.run_number }}
+          path: |
+            template/out/roblox-story-*.mp4
+            template/out/roblox-story-*.mp4.story.json
+          if-no-files-found: ignore
+          retention-days: 3
