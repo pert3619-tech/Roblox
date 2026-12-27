@@ -25,7 +25,6 @@ jobs:
       YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
       FK_GL: software
       FK_RENDER_RES: '720'
-      PUPPETEER_CACHE_DIR: ${{ runner.temp }}/puppeteer
     steps:
       - name: Check out project
         uses: actions/checkout@v6
@@ -37,6 +36,8 @@ jobs:
 
       - name: Install project packages and Chromium
         working-directory: template
+        env:
+          PUPPETEER_CACHE_DIR: ${{ runner.temp }}/puppeteer
         run: npm install --no-package-lock --no-audit --no-fund
 
       - name: Generate, voice, and render the video
