@@ -8,9 +8,16 @@ process.env.PUPPETEER_CACHE_DIR ||= path.join(root, '.puppeteer-cache')
 
 function run(args) {
   return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, args, { cwd: root, stdio: 'inherit', windowsHide: true })
+    const child = spawn(process.execPath, args, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true })
+    let output = ''
+    for (const [stream, target] of [[child.stdout, process.stdout], [child.stderr, process.stderr]]) {
+      stream.on('data', (chunk) => {
+        target.write(chunk)
+        output = (output + chunk.toString()).slice(-8000)
+      })
+    }
     child.once('error', reject)
-    child.once('close', (code) => code === 0 ? resolve() : reject(new Error(`Komut ${code ?? 'bilinmeyen bir kod'} ile durdu.`)))
+    child.once('close', (code) => code === 0 ? resolve() : reject(Object.assign(new Error(`Komut ${code ?? 'bilinmeyen bir kod'} ile durdu.`), { output })))
   })
 }
 
@@ -20,7 +27,13 @@ try {
   console.log('1/4 Gemini yeni İngilizce hikâye yazıyor...')
   await run(['generate-story.mjs'])
   console.log('\n2/4 İngilizce anlatım Vaaya ile hazırlanıyor...')
-  await run(['voice.mjs', 'make', '--provider', 'vaaya', '--voice', 'am_adam'])
+  try {
+    await run(['voice.mjs', 'make', '--provider', 'vaaya', '--voice', 'am_adam'])
+  } catch (error) {
+    if (!/OUT_OF_CREDITS|free_daily_limit/i.test(error.output || '')) throw error
+    console.log('\nVaaya günlük ücretsiz sınırı dolu; ücretsiz Microsoft Edge sesiyle devam ediliyor...')
+    await run(['voice.mjs', 'make', '--provider', 'free', '--voice', 'en-US-AnaNeural', '--speed', '1.5'])
+  }
   console.log('\n3/4 Görsel çekim planı ses zamanlamasına göre güncelleniyor...')
   await run(['plan-scene.mjs', 'story'])
   console.log('\n4/4 Video oluşturuluyor...')

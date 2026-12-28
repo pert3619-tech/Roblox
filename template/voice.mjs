@@ -72,6 +72,9 @@ async function http(method, url, headers, body, raw = false) {
     if (fetchError) die(`NETWORK: request to ${new URL(url).host} failed: ${fetchError.message}`)
     if (r.ok) break
     detail = (await r.text()).slice(0, 400)
+    if (r.status === 429 && url.startsWith('https://vaaya.ai/') && /free_daily_limit|out_of_credits|no credits left|credits_url/i.test(detail)) {
+      die(`OUT_OF_CREDITS (${r.status}): the Vaaya free daily limit is exhausted. Use the free voice: --provider free. ${detail}`)
+    }
     if (r.status === 429 && url.startsWith('https://vaaya.ai/') && attempt < 4) {
       const retryAfter = Number(r.headers.get('retry-after'))
       const serverWaitMs = Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 60_000
