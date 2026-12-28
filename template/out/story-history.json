@@ -138,5 +138,18 @@
     ],
     "premise": "Everyone avoids the red umbrella inside. Principal warns about flying handles. Water drips onto the floor tile. Teacher claims it waters indoor ferns. Friend spots gears under the fabric. The handle turns without any rain. Should I touch or run away? I poke the ribs gently. Paper confetti spills from the tip. Principal blames the cafeteria machine. Teacher planned a surprise assembly. Friend pulls the hidden pull-string. The umbrella pops open into cake. Teacher insists umbrellas are just tools. Principal laughs at the clever trick. Frosting drips onto my sneaker. Teacher admits baking past the umbrella. Everyone lines up for sweet slices. Friend gets the last cherry piece. Principal closes the canvas canopy. I score a chocolate sprinkle. Teacher sneezes into powdered sugar. Friend points at another wet handle. We chase the next bakery storm.",
     "fingerprint": "12a6c751e1f32a5fd6cf5c6b1df2c5c066c3c83acc486c8f7ff0c3bfd8f2a8bb"
+  },
+  {
+    "at": "2026-12-28T11:41:21.283Z",
+    "title": "The Infinite Inkwell Key",
+    "item": "key",
+    "mode": "choice",
+    "places": [
+      "building:office:garage",
+      "world:plaza",
+      "world:campus"
+    ],
+    "premise": "We need to unlock the factory vault door. Two paths appear labeled Speed or Stealth. The floor hums with vibrating magnetic pulses. I choose the fast sprint across. My sneakers zip across the slick floor. Gravity reverses and lifts me upward instantly. Floating objects trigger the alarm sirens loudly. Friend selects the slow, crawling Stealth path. Friend slides silently beneath the laser beams. The vault door creaks open halfway now. Floating above, I watch the door move. Only gravity-defying items can enter the vault. My heavy bag drags me down fast. Friend prefers the slow, steady approach instead. A wall of blue light blocks entry. We combine our methods to pass through. The door is actually a giant mirror. Should we step left or right now? I pull the key from my pocket. The mirror melts into swirling golden ink. Teacher stares at the vanishing portal wall. We land inside a giant stationary shop. Friend points at a floating fountain pen. It writes messages on the ceiling tiles.",
+    "fingerprint": "900a77141adfe2b2f870a914421c5b9d04d25aba28b0bcb73e4dc5ecc88ff1a1"
   }
 ]
