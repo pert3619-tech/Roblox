@@ -184,11 +184,27 @@ ${placeList}
 Return only one JSON object with exactly these top-level fields: title (string), mode (string), item (string), keys (array of strings), and beats (array of objects). Return exactly 24 beats in the exact phase order below. Every beat must contain phase, line, subject, and action as strings. The phase field on every beat must match its numbered phase. Do not omit, merge, reorder, or repeat a phase:
 ${phaseGuide}
 Write 110-225 words total, most lines 5-10 words. Each phase is a different event, not a paraphrase of a previous one. Use varied sentence openings and verbs; don't repeat a single central object action through several beats. Include short direct dialogue from a friend or adult in at least three lines; make the quoted speaker the subject. Each beat has four fields: phase, line, subject (one cast key), action (one visible action performed by that subject only). Do not describe other people in the action.` + (correction ? `\nPrevious draft failed validation: ${correction}. Correct it and return a complete new JSON object.` : '')
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey }, signal: AbortSignal.timeout(600_000), body: JSON.stringify({
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`
+  const request = { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey }, signal: AbortSignal.timeout(600_000), body: JSON.stringify({
     systemInstruction: { parts: [{ text: 'Return only one valid JSON object with the exact fields requested by the user prompt. Do not use markdown or add explanations.' }] },
     contents: [{ role: 'user', parts: [{ text: prompt }] }],
     generationConfig: { responseMimeType: 'application/json', temperature: 0.85, maxOutputTokens: 3000 },
-  }) })
+  }) }
+  let res
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    try {
+      res = await fetch(url, request)
+      if (res.ok || res.status < 500 || attempt === 4) break
+      const waitMs = attempt * 10_000
+      console.log(`Gemini HTTP ${res.status}; temporary service error, retrying in ${waitMs / 1000}s (${attempt}/3)...`)
+      await new Promise((resolve) => setTimeout(resolve, waitMs))
+    } catch (error) {
+      if (attempt === 4) throw error
+      const waitMs = attempt * 10_000
+      console.log(`Gemini request failed (${error.message}); retrying in ${waitMs / 1000}s (${attempt}/3)...`)
+      await new Promise((resolve) => setTimeout(resolve, waitMs))
+    }
+  }
   if (!res.ok) {
     const detail = (await res.text()).slice(0, 500)
     const error = res.status === 401 || res.status === 403
