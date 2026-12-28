@@ -63,8 +63,13 @@ async function http(method, url, headers, body, raw = false) {
       if (waitMs > 0) await new Promise((resolve) => setTimeout(resolve, waitMs))
       lastVaayaRequestAt = Date.now()
     }
-    try { r = await fetch(url, { method, headers: { 'User-Agent': 'roblox-shorts/1.0', ...headers }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(60_000) }) }
-    catch (e) { die(`NETWORK: could not reach ${new URL(url).host}: ${e.message}`) }
+    let timeout, fetchError
+    try {
+      const request = fetch(url, { method, headers: { 'User-Agent': 'roblox-shorts/1.0', ...headers }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(45_000) })
+      r = await Promise.race([request, new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error('request timed out after 45s')), 45_000) })])
+    } catch (e) { fetchError = e }
+    finally { if (timeout) clearTimeout(timeout) }
+    if (fetchError) die(`NETWORK: request to ${new URL(url).host} failed: ${fetchError.message}`)
     if (r.ok) break
     detail = (await r.text()).slice(0, 400)
     if (r.status === 429 && url.startsWith('https://vaaya.ai/') && attempt < 4) {
