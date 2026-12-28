@@ -219,7 +219,12 @@ Write 110-225 words total, most lines 5-10 words. Each phase is a different even
   const text = response.candidates?.[0]?.content?.parts?.map((part) => part.text || '').join('') || ''
   try {
     const data = JSON.parse(text)
-    if (data && typeof data === 'object' && !Array.isArray(data)) data.mode = mode
+    if (data && typeof data === 'object' && !Array.isArray(data)) {
+      data.mode = mode
+      if (Array.isArray(data.beats) && data.beats.length === phaseOrder.length) {
+        data.beats.forEach((beat, index) => { if (beat && typeof beat === 'object') beat.phase = phaseOrder[index] })
+      }
+    }
     return data
   } catch { throw new Error('Gemini returned invalid or incomplete JSON.') }
 }
