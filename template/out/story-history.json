@@ -268,5 +268,18 @@
     ],
     "premise": "We see the Golden Key and Silver Key. The Golden Key rests on the grassy ridge. The Silver Key sits inside the stone cave. We must pick one path for our quest. The ridge path is very steep and narrow. My friend shouts that the wind is howling. I reach for the golden key's shining base. The key is just a painted wooden toy. The principal laughs about our silly mistake. We decide to investigate the factory control room. Buttons cover the console in the center. Gears grind loudly behind the heavy steel walls. A secret compartment opens near the floor. The real silver key sparkles inside the box. The teacher remarks that we solved it. The factory path felt much more rewarding. We rush toward the sandy island shore. A rising tide blocks the hidden lock. The key will rust in the salty spray. I dive into the surf to save it. The silver key turns in the lock perfectly. A hidden chest emerges from the sand. My friend shouts that it is empty. I remember the wooden toy from before.",
     "fingerprint": "1eb3aba57de9490a29278e54dcbc84754b01af518332071180fcf2e8ed74ac5d"
+  },
+  {
+    "at": "2026-12-28T23:22:25.399Z",
+    "title": "The Whispering Mountain Clock",
+    "item": "clock",
+    "mode": "town-rule",
+    "places": [
+      "world:hills",
+      "world:beach",
+      "world:plaza"
+    ],
+    "premise": "In this town, every portable clock must chime backwards. My friend shouts, the gears are reversing suddenly. The path beneath us begins to shift upward. The teacher warns that gravity follows the chime. The principal claims he enjoys the uphill climb. My friend slips on the loose gravel stones. I aim to reset the clock to forward. I try turning the dial to the right. The mountain air turns freezing and misty. We reach the island shore by magic teleportation. The principal suggests we soak the clock gears. A secret latch pops open underneath the base. I pull the blue spring with my fingers. A giant wave rushes toward the rocky shore. The teacher says, choose the path to town. The clock loses its glass face cover. We arrive in the town square instantly. My friend suggests we combine our clocks. The principal whispers, align the hands now. The clocks tick perfectly in sync together. The town fountain begins to spray confetti. The teacher giggles at the silly mess. My friend wonders if the mountain returns. I smile and start the clock again.",
+    "fingerprint": "e0490af558e95b74da2cf1f778e5b9ab5a1b4e88c0a3d0cb590846714499680a"
   }
 ]
