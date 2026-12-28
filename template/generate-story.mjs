@@ -57,12 +57,12 @@ function chooseRooms(history, mode) {
       { name: 'the island shore', build: 'world:beach' }, { name: 'the mountain trail', build: 'world:hills' }, { name: 'the park', build: 'world:park' },
     ],
     deception: [
-      { name: 'the school hallway', build: 'room:hallway' }, { name: 'the town hall', build: 'building:town hall:meeting' }, { name: 'the town square', build: 'world:plaza' },
+      { name: 'the school hallway', build: 'room:hallway' }, { name: 'the town hall', build: 'building:town hall:council hall' }, { name: 'the town square', build: 'world:plaza' },
       { name: 'the school cafeteria', build: 'room:cafeteria' }, { name: 'the mall food court', build: 'building:mall:food court' }, { name: 'the neighborhood', build: 'world:suburb' },
     ],
     choice: [
       { name: 'the island shore', build: 'world:beach' }, { name: 'the factory control room', build: 'building:office:office' }, { name: 'the choice plaza', build: 'world:plaza' },
-      { name: 'the factory loading bay', build: 'building:office:garage' }, { name: 'the island lookout', build: 'world:hills' }, { name: 'the choice campus', build: 'world:campus' },
+      { name: 'the factory meeting room', build: 'building:office:meeting room' }, { name: 'the island lookout', build: 'world:hills' }, { name: 'the choice campus', build: 'world:campus' },
     ],
   }
   const pool = pools[mode] || rooms
