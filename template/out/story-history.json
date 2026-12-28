@@ -151,5 +151,18 @@
     ],
     "premise": "We need to unlock the factory vault door. Two paths appear labeled Speed or Stealth. The floor hums with vibrating magnetic pulses. I choose the fast sprint across. My sneakers zip across the slick floor. Gravity reverses and lifts me upward instantly. Floating objects trigger the alarm sirens loudly. Friend selects the slow, crawling Stealth path. Friend slides silently beneath the laser beams. The vault door creaks open halfway now. Floating above, I watch the door move. Only gravity-defying items can enter the vault. My heavy bag drags me down fast. Friend prefers the slow, steady approach instead. A wall of blue light blocks entry. We combine our methods to pass through. The door is actually a giant mirror. Should we step left or right now? I pull the key from my pocket. The mirror melts into swirling golden ink. Teacher stares at the vanishing portal wall. We land inside a giant stationary shop. Friend points at a floating fountain pen. It writes messages on the ceiling tiles.",
     "fingerprint": "900a77141adfe2b2f870a914421c5b9d04d25aba28b0bcb73e4dc5ecc88ff1a1"
+  },
+  {
+    "at": "2026-12-28T11:49:29.296Z",
+    "title": "The Echoing Park Bell",
+    "item": "bell",
+    "mode": "town-rule",
+    "places": [
+      "world:park",
+      "world:plaza",
+      "world:hills"
+    ],
+    "premise": "In our town, every bell must ring backwards. The principal taps the metal and catches the sound. Small bells must be held in velvet pouches. The teacher accidentally makes a silent giggle sound. Everyone walks backwards when passing the park gates. We whisper greetings to avoid waking the echoes. I perfected the art of the reverse ring. My friend ignores the rule entirely today. Friend says, this bell needs a forward song. Friend hums a tune that defies local gravity. Suddenly the fountain water begins flowing upward. Teacher says, my pouch cannot hold that pressure. I suggest we create a massive reverse chime. I twist the clapper to force reverse motion. The sound waves collapse into a tiny spark. Friend strikes the bell with a wooden stick. Gravity intensifies and pins us to earth. Principal chants the town code loudly now. The water continues to spray toward clouds. The bell was tuned to a hidden frequency. We attach every bell we own together. We ring the cluster in perfect reverse unison. The water returns to the basin instantly. Friend says, let us keep it quiet now.",
+    "fingerprint": "6f7cb9617abddb733d4f4de2d9def7f3c6486475b18ad743f5a6454207baac35"
   }
 ]
