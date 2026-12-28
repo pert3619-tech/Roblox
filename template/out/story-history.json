@@ -242,5 +242,18 @@
     ],
     "premise": "In our suburb, every umbrella must be upside down. The teacher says, rain fills the bowls perfectly. Large handles indicate seniority in our quiet neighborhood. My neighbor uses a massive floral umbrella for soup. Everyone walks backward to keep the water steady. Children practice balancing their umbrellas during recess. I own the deepest velvet umbrella in town. My friend wants a neon green handle. The principal warns that green handles attract lightning. We decide to ignore the warning for style. A sudden storm turns the sky dark purple. The teacher shouts, drop the metal handles immediately. I suggest using the umbrellas as sails. My friend pulls the neon handle tight. The wind rips the fabric off the frame. I try to anchor us to a tree. The tree branch snaps under the pressure. The principal throws a rope to us. The rope slips through my wet palms. The teacher reveals the secret shelter nearby. We find a giant umbrella covering the entrance. The principal leads us inside the dry shelter. My friend thanks the principal for saving us. I keep my velvet umbrella closed for now.",
     "fingerprint": "cb52e168b9549bc2a14d698ba35f6ab73f5bbbcb8b7ffcbd54cb43e789e638ee"
+  },
+  {
+    "at": "2026-12-28T15:32:43.954Z",
+    "title": "The Whispering Mystery Backpack",
+    "item": "backpack",
+    "mode": "deception",
+    "places": [
+      "world:plaza",
+      "building:town hall:council hall",
+      "room:hallway"
+    ],
+    "premise": "In our plaza, every backpack hums a melody. The friend insists the music predicts the weather. A faint drum beat echoes from a blue bag. The teacher claims the noise is just zippers rubbing. The principal marches past with a violin solo backpack. A high-pitched flute note rings out suddenly. I choose to investigate the principal's bag tonight. We creep inside the silent meeting room. The principal opens his bag to find a music box. The teacher blames the mayor for the town noise. The principal claims he needs music to stay awake. I spot a remote control hidden inside his strap. The principal is actually playing recorded sounds. The principal shouts that the music is magic. The teacher giggles at the silly charade. A hidden speaker falls out of his sleeve. The principal confesses that he loves secret pranks. The teacher demands he stop the fake concert. The friend feels betrayed by the fake music. I decide to play a trick back on him. The friend laughs when I make a loud buzz. The principal jumps high when he hears it. The teacher asks if my bag is enchanted. I wink at the friend as we walk away.",
+    "fingerprint": "c3cd942b7adba36f3a13779ed3aabc612cba7ada427c48b3c96c6272eeee7661"
   }
 ]
