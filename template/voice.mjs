@@ -63,7 +63,7 @@ async function http(method, url, headers, body, raw = false) {
       if (waitMs > 0) await new Promise((resolve) => setTimeout(resolve, waitMs))
       lastVaayaRequestAt = Date.now()
     }
-    try { r = await fetch(url, { method, headers: { 'User-Agent': 'roblox-shorts/1.0', ...headers }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(180000) }) }
+    try { r = await fetch(url, { method, headers: { 'User-Agent': 'roblox-shorts/1.0', ...headers }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(60_000) }) }
     catch (e) { die(`NETWORK: could not reach ${new URL(url).host}: ${e.message}`) }
     if (r.ok) break
     detail = (await r.text()).slice(0, 400)

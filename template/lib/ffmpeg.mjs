@@ -13,6 +13,7 @@ export async function ffmpegPath() {
 }
 /** Run ffmpeg quietly; throws with its error text. */
 export async function ffmpeg(...args) {
-  const r = spawnSync(await ffmpegPath(), ['-v', 'error', '-y', ...args], { encoding: 'utf8' })
-  if (r.status) throw new Error(`ffmpeg failed: ${(r.stderr || '').slice(0, 400)}`)
+  const r = spawnSync(await ffmpegPath(), ['-v', 'error', '-y', ...args], { encoding: 'utf8', timeout: 120_000 })
+  if (r.error) throw new Error(`ffmpeg did not finish: ${r.error.message}`)
+  if (r.status !== 0) throw new Error(`ffmpeg failed: ${(r.stderr || '').slice(0, 400)}`)
 }

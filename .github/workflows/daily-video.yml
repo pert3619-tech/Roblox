@@ -16,7 +16,7 @@ concurrency:
 jobs:
   generate-and-schedule:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 120
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_MODEL: gemini-3.1-flash-lite
@@ -42,6 +42,8 @@ jobs:
 
       - name: Generate, voice, and render the video
         working-directory: template
+        env:
+          PUPPETEER_CACHE_DIR: ${{ runner.temp }}/puppeteer
         run: node run-video.mjs
 
       - name: Generate metadata and schedule the YouTube upload
