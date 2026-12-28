@@ -54,12 +54,29 @@ function needKey(p) {
   if (!k) die(`NO_KEY: no ${envName} found in .env. Add it, or use the free voice: --provider free`)
   return k
 }
+let lastVaayaRequestAt = 0
 async function http(method, url, headers, body, raw = false) {
-  let r
-  try { r = await fetch(url, { method, headers: { 'User-Agent': 'roblox-shorts/1.0', ...headers }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(180000) }) }
-  catch (e) { die(`NETWORK: could not reach ${new URL(url).host}: ${e.message}`) }
+  let r, detail = ''
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    if (url.startsWith('https://vaaya.ai/')) {
+      const waitMs = 2100 - (Date.now() - lastVaayaRequestAt)
+      if (waitMs > 0) await new Promise((resolve) => setTimeout(resolve, waitMs))
+      lastVaayaRequestAt = Date.now()
+    }
+    try { r = await fetch(url, { method, headers: { 'User-Agent': 'roblox-shorts/1.0', ...headers }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(180000) }) }
+    catch (e) { die(`NETWORK: could not reach ${new URL(url).host}: ${e.message}`) }
+    if (r.ok) break
+    detail = (await r.text()).slice(0, 400)
+    if (r.status === 429 && url.startsWith('https://vaaya.ai/') && attempt < 4) {
+      const retryAfter = Number(r.headers.get('retry-after'))
+      const waitMs = Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 60_000
+      console.log(`Vaaya rate limit reached; waiting ${Math.round(waitMs / 1000)}s before retry ${attempt}/3.`)
+      await new Promise((resolve) => setTimeout(resolve, waitMs))
+      continue
+    }
+    break
+  }
   if (!r.ok) {
-    const detail = (await r.text()).slice(0, 400)
     if (r.status === 401 || r.status === 403) die(`AUTH_FAILED (${r.status}): the API key was rejected. Check it was copied fully. ${detail}`)
     if (r.status === 402 || /quota|credit|balance/i.test(detail)) die(`OUT_OF_CREDITS (${r.status}): the voice account has no credits left. Use the free voice: --provider free. ${detail}`)
     die(`HTTP ${r.status} from ${url.split('?')[0]}: ${detail}`)
