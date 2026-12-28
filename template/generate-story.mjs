@@ -179,7 +179,7 @@ async function askGemini(places, mode, phaseOrder, recentTitles, recentPremises,
   const prompt = `Invent a genuinely new English story from scratch for a family audience. Do not adapt, paraphrase, or continue an earlier story. The selected visual format is ${mode}; use its visual framing while inventing a fresh plot. Town-rule means a strange rule with a visible consequence; deception means a convincing fake-out and reveal; choice means two options tested in clearly different ways. These are presentation formats, not fixed plots: vary the setting, character goals, relationships, source of conflict, cause-and-effect mechanism, funny moments, dialogue, and payoff. Do not force the same rescue, secret, friendship, three-attempt, or object-centered premise into every story. Choose one drawable central object from this list when useful: ${Object.keys(objects).join(', ')}. The story may instead center on a place, a character's goal, a social misunderstanding, or an unusual event; do not make a listed object the premise by default. Use a clear visual mechanism that the scene renderer can show. Keep names and story details consistent. Do not mention a game, platform, brand or real person. No injury, gore or swearing. Reusable framing phrases such as "In This Town" or similar hooks are allowed and can appear in many different videos; vary the actual characters, problem, events, dialogue, and ending. Avoid repeating an exact title or the same underlying story, not a familiar phrase. Recent titles: ${recentTitles.join(' | ') || 'none'}. Recent story premises (for plot comparison only): ${recentPremises.join(' || ') || 'none yet'}.
 Use the numbered phase list as a loose event progression, not a requirement to repeat familiar jokes or premises. Give each event new information or a changed situation. Never make all lines descriptions of travel. Include short quoted dialogue from a friend or adult in at least three beats; make the speaking character the subject of that beat.
 Follow this visual direction while inventing new characters, dialogue, props, and events. Never reuse a sample's wording or scene sequence. ${visualBrief}
-The stable cast keys are narrator (a kid telling the story), teacher, principal and friend. Keep those identities consistent. Locations, in order:
+The top-level mode field must be exactly "${mode}". The stable cast keys are narrator (a kid telling the story), teacher, principal and friend. Keep those identities consistent. Locations, in order:
 ${placeList}
 Return only one JSON object with exactly these top-level fields: title (string), mode (string), item (string), keys (array of strings), and beats (array of objects). Return exactly 24 beats in the exact phase order below. Every beat must contain phase, line, subject, and action as strings. The phase field on every beat must match its numbered phase. Do not omit, merge, reorder, or repeat a phase:
 ${phaseGuide}
@@ -217,7 +217,11 @@ Write 110-225 words total, most lines 5-10 words. Each phase is a different even
   }
   const response = await res.json()
   const text = response.candidates?.[0]?.content?.parts?.map((part) => part.text || '').join('') || ''
-  try { return JSON.parse(text) } catch { throw new Error('Gemini returned invalid or incomplete JSON.') }
+  try {
+    const data = JSON.parse(text)
+    if (data && typeof data === 'object' && !Array.isArray(data)) data.mode = mode
+    return data
+  } catch { throw new Error('Gemini returned invalid or incomplete JSON.') }
 }
 
 function buildStory(base, data, places) {
