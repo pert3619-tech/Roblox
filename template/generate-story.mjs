@@ -11,7 +11,7 @@ function env(name, fallback) {
   if (process.env[name]) return process.env[name]
   try { return fs.readFileSync(path.join(root, '.env'), 'utf8').match(new RegExp(`^\\s*${name}\\s*=\\s*(.+)\\s*$`, 'm'))?.[1]?.trim() || fallback } catch { return fallback }
 }
-const model = env('GEMINI_MODEL', 'gemini-3.5-flash-lite')
+const model = env('GEMINI_MODEL', 'gemini-3.1-flash-lite')
 const apiKey = env('GEMINI_API_KEY', '')
 const castIds = ['narrator', 'teacher', 'principal', 'friend']
 const frames = ['wide', 'medium', 'face', 'low', 'two']
