@@ -81,7 +81,7 @@ if (cmd === 'preview') {
     if (order.length > 1 && !mine) console.log(`starting the drawing browser (${hardTry ? 'graphics card: ' + gl : 'software'})...`)
     try {
       // a graphics mode gets 15 s to start and answer (a healthy one takes 2-4 s; a broken driver hangs for minutes)
-      browser = await puppeteer.launch({ headless: true, protocolTimeout: 600000, timeout: hardTry ? 30000 : 90000, args: ['--enable-webgl', '--ignore-gpu-blocklist', '--enable-gpu', `--use-angle=${gl}`, ...(gl === SOFT ? ['--enable-unsafe-swiftshader'] : []), '--autoplay-policy=no-user-gesture-required', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows'] })   /* several drawing pages at once: none of them may be treated as a background tab (they would stop painting) */
+      browser = await puppeteer.launch({ headless: true, protocolTimeout: 600000, timeout: hardTry ? 30000 : 90000, args: [...(process.platform === 'linux' ? ['--no-sandbox', '--disable-setuid-sandbox'] : []), '--enable-webgl', '--ignore-gpu-blocklist', '--enable-gpu', `--use-angle=${gl}`, ...(gl === SOFT ? ['--enable-unsafe-swiftshader'] : []), '--autoplay-policy=no-user-gesture-required', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows'] })   /* several drawing pages at once: none of them may be treated as a background tab (they would stop painting) */
       const probe = await withLimit(browser.newPage(), hardTry ? 25000 : 60000, 'the browser')
       const name = await withLimit(probe.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2'); if (!g) return null; const x = g.getExtension('WEBGL_debug_renderer_info'); return String(x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER)) }), hardTry ? 25000 : 60000, 'the graphics test')
       await probe.close()
@@ -94,7 +94,7 @@ if (cmd === 'preview') {
       break
     } catch (e) { lastErr = e; if (hardTry) console.log(`  that graphics mode did not start (${String(e.message).split('\n')[0].slice(0, 80)}), trying the next`); try { browser?.process()?.kill('SIGKILL') } catch {} try { await withLimit(browser?.close() ?? Promise.resolve(), 3000, 'close') } catch {} browser = null }
   }
-  if (!browser) { console.error(`FAIL: the rendering browser could not start (${String(lastErr?.message).split('\n')[0]}). Run: node setup.mjs   (it installs the browser), then run the same command again.`); process.exit(1) }
+  if (!browser) { console.error(`FAIL: the rendering browser could not start (${String(lastErr?.message).slice(0, 1800)}). Run: node setup.mjs   (it installs the browser), then run the same command again.`); process.exit(1) }
   // No graphics card: the 3D picture is drawn at 60 % size and stretched (captions stay sharp), about 2-3 times faster.
   // --full keeps full size anyway; --lite forces the small size on any computer. --draft: half the frames, for a quick look.
   const LITE = process.argv.includes('--full') ? 1 : softGL || process.argv.includes('--lite') ? 0.6 : 1
