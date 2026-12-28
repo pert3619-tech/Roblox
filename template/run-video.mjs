@@ -38,6 +38,9 @@ try {
   await run(['plan-scene.mjs', 'story'])
   console.log('\n4/4 Video oluşturuluyor...')
   const renderArgs = ['render.mjs', 'video', '--out', output]
+  // GitHub-hosted CPU rendering at 60 fps is impractically slow; 30 fps keeps
+  // smooth Shorts playback while halving the number of frames to draw.
+  renderArgs.push('--draft')
   const renderRes = Number(process.env.FK_RENDER_RES)
   if ([540, 720].includes(renderRes)) renderArgs.push('--res', String(renderRes))
   await run(renderArgs)
