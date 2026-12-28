@@ -190,5 +190,18 @@
     ],
     "premise": "We stand at the shore between two paths. The Sandy Trail looks smooth and very wide. The Rocky Cliff rises high above the sea. I must choose where to search for the key. We walk across the hot and shifting dunes. The sand ripples like water under our feet. My boots sink deep into the heavy sludge. We find a plastic bottle instead of gold. The principal laughs at our muddy wet shoes. We move inside to find the metal door. The Rocky Cliff path was surely the winner. Stone gears rotate with a loud metallic grind. Bright light shines from a secret inner room. A golden key rests on a velvet cushion. The principal smiles and claps his hands together. Climbing rocks was harder than walking on sand. The room ceiling starts to descend very fast. The key is just a decorative glass handle. We lose the chance to leave this building. I press the button to stop the floor. The wall transforms into a colorful tiled slide. We tumble out into the warm afternoon sun. The principal cheers for our brave escape plan. That key opened a world of fast slides.",
     "fingerprint": "2810ca34e7d92ccdbb645c4d42675ee0b8c7a36bed84b6073ca5659078ce1871"
+  },
+  {
+    "at": "2026-12-28T12:29:13.556Z",
+    "title": "The Hovering Library Book",
+    "item": "book",
+    "mode": "town-rule",
+    "places": [
+      "world:suburb",
+      "world:forest",
+      "world:plaza"
+    ],
+    "premise": "In this town, every library book must float. The heavy spine drifts upward near the ceiling. Smaller pages drift faster than the thick encyclopedias. The cook chased a cookbook into the rafters. Patrons tie string to their favorite paperbacks. Readers must wear goggles against rogue papercuts. I mastered tethering my favorite adventure stories tightly. My friend hates using heavy lead weights. He wants to read a floating dictionary. Friend says, this weightless reading feels wrong. The dictionary hits a vent and accelerates. Teacher says, my own tether is snapped. I suggest using a net to catch it. I jump high to snag the cover. The book dodges my reach with grace. Friend tosses a heavy curtain at it. The dictionary wraps itself in the fabric. Principal tries to grab the floating bundle. The bundle drifts into the open sky. Teacher says, all books contain hidden helium. We inflate a giant book to catch it. The book entangles the runaway dictionary book. Principal sighs with relief at our success. I tie the book to my book.",
+    "fingerprint": "820179268d337ef1de1b52cd4625a1f6764527939e06e0b0a9acfa4714e9b553"
   }
 ]
