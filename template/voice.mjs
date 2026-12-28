@@ -74,7 +74,8 @@ async function http(method, url, headers, body, raw = false) {
     detail = (await r.text()).slice(0, 400)
     if (r.status === 429 && url.startsWith('https://vaaya.ai/') && attempt < 4) {
       const retryAfter = Number(r.headers.get('retry-after'))
-      const waitMs = Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 60_000
+      const serverWaitMs = Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 60_000
+      const waitMs = Math.min(60_000, Math.max(1_000, serverWaitMs))
       console.log(`Vaaya rate limit reached; waiting ${Math.round(waitMs / 1000)}s before retry ${attempt}/3.`)
       await new Promise((resolve) => setTimeout(resolve, waitMs))
       continue
