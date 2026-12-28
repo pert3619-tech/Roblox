@@ -26,14 +26,8 @@ try {
   const output = path.join('out', `roblox-story-${stamp}.mp4`)
   console.log('1/4 Gemini yeni İngilizce hikâye yazıyor...')
   await run(['generate-story.mjs'])
-  console.log('\n2/4 İngilizce anlatım Vaaya ile hazırlanıyor...')
-  try {
-    await run(['voice.mjs', 'make', '--provider', 'vaaya', '--voice', 'am_adam'])
-  } catch (error) {
-    if (!/OUT_OF_CREDITS|free_daily_limit/i.test(error.output || '')) throw error
-    console.log('\nVaaya günlük ücretsiz sınırı dolu; ücretsiz Microsoft Edge sesiyle devam ediliyor...')
-    await run(['voice.mjs', 'make', '--provider', 'free', '--voice', 'en-US-AnaNeural', '--speed', '1.5'])
-  }
+  console.log('\n2/4 İngilizce anlatım ücretsiz sesle hazırlanıyor...')
+  await run(['voice.mjs', 'make', '--provider', 'free', '--voice', 'en-US-AnaNeural', '--speed', '1.5'])
   console.log('\n3/4 Görsel çekim planı ses zamanlamasına göre güncelleniyor...')
   await run(['plan-scene.mjs', 'story'])
   console.log('\n4/4 Video oluşturuluyor...')
