@@ -9,7 +9,10 @@ import { fileURLToPath } from 'node:url'
 const ROOT = path.dirname(fileURLToPath(import.meta.url))
 const CREDS = path.join(ROOT, 'youtube-client.json')
 const TOKEN = path.join(ROOT, '.youtube-token.json')
-const SCOPE = 'https://www.googleapis.com/auth/youtube.upload'
+const UPLOAD_SCOPE = 'https://www.googleapis.com/auth/youtube.upload'
+const YOUTUBE_READ_SCOPE = 'https://www.googleapis.com/auth/youtube.readonly'
+const ANALYTICS_READ_SCOPE = 'https://www.googleapis.com/auth/yt-analytics.readonly'
+const SCOPE = [UPLOAD_SCOPE, YOUTUBE_READ_SCOPE, ANALYTICS_READ_SCOPE].join(' ')
 
 function readJson(file) { try { return JSON.parse(fs.readFileSync(file, 'utf8')) } catch { return null } }
 function readJsonSecret(name) {
@@ -48,7 +51,10 @@ function openBrowser(url) {
 
 export function youtubeStatus() {
   const token = readJson(TOKEN)
-  return { configured: Boolean(clientConfig()), connected: Boolean(token?.refresh_token || (token?.access_token && token.expiry_date > Date.now())), account: token?.account ?? null }
+  const scopes = new Set(String(token?.scope ?? '').split(/\s+/).filter(Boolean))
+  const connected = Boolean(token?.refresh_token || (token?.access_token && token.expiry_date > Date.now()))
+  const analyticsAuthorized = [UPLOAD_SCOPE, YOUTUBE_READ_SCOPE, ANALYTICS_READ_SCOPE].every((scope) => scopes.has(scope))
+  return { configured: Boolean(clientConfig()), connected, analyticsAuthorized, account: token?.account ?? null }
 }
 
 export async function generateVideoMetadata(file) {
