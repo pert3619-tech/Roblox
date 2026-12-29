@@ -24,6 +24,8 @@ function run(args) {
 try {
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z')
   const output = path.join('out', `roblox-story-${stamp}.mp4`)
+  console.log('0/4 YouTube performans verisi alınıyor...')
+  await run(['analytics-learning.mjs', 'update'])
   console.log('1/4 Gemini yeni İngilizce hikâye yazıyor...')
   await run(['generate-story.mjs'])
   console.log('\n2/4 İngilizce anlatım ücretsiz sesle hazırlanıyor...')

@@ -52,17 +52,17 @@ jobs:
         working-directory: template
         run: node upload-generated.mjs
 
-      - name: Preserve story history for the next run
+      - name: Preserve story and performance learning for the next run
         if: always()
         run: |
-          if [ -f template/out/story-history.json ]; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add template/out/story-history.json
-            if ! git diff --cached --quiet; then
-              git commit -m 'Update generated story history'
-              git push origin "HEAD:${GITHUB_REF_NAME}"
-            fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for file in template/out/story-history.json template/out/video-performance.json template/out/quality-learning.json; do
+            if [ -f "$file" ]; then git add "$file"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update story and YouTube performance learning'
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
 
       - name: Keep a short-lived copy of the rendered video

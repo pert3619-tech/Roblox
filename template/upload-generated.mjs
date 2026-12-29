@@ -32,5 +32,33 @@ const result = await uploadToYouTube({
   madeForKids: false,
   publishAt,
 })
+const storyFile = path.join(out, `${file}.story.json`)
+const story = (() => { try { return JSON.parse(fs.readFileSync(storyFile, 'utf8').replace(/^\uFEFF/, '')) } catch { return null } })()
+if (story?.title && Array.isArray(story.beats)) {
+  try {
+    const performanceFile = path.join(out, 'video-performance.json')
+    let archive = []
+    try { archive = JSON.parse(fs.readFileSync(performanceFile, 'utf8')) } catch {}
+    if (!Array.isArray(archive)) archive = []
+    archive = archive.filter((entry) => entry.videoId !== result.id)
+    archive.push({
+      videoId: result.id,
+      file,
+      title: metadata.title,
+      mode: story.mode ?? story.kind ?? 'story',
+      item: story.make ? Object.keys(story.make)[0] ?? null : null,
+      hook: story.beats.slice(0, 3).map((beat) => beat.line).join(' '),
+      middle: story.beats.slice(10, 17).map((beat) => beat.line).join(' '),
+      ending: story.beats.slice(-4).map((beat) => beat.line).join(' '),
+      wordCount: story.beats.reduce((sum, beat) => sum + String(beat.line ?? '').trim().split(/\s+/).filter(Boolean).length, 0),
+      publishAt,
+      uploadedAt: new Date().toISOString(),
+    })
+    fs.writeFileSync(performanceFile, `${JSON.stringify(archive.slice(-80), null, 2)}\n`)
+    console.log('Saved story structure for later, mature YouTube performance comparisons.')
+  } catch (error) {
+    console.warn(`Could not save the story structure for later analytics learning: ${error.message}`)
+  }
+}
 console.log(`YouTube scheduled: ${result.url}`)
 console.log(`Publish time: ${publishAt} (Europe/Istanbul)`)

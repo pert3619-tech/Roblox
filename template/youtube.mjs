@@ -162,6 +162,58 @@ async function accessToken() {
   return token.access_token
 }
 
+function dateOffset(date, days) {
+  const value = new Date(`${date}T00:00:00Z`)
+  value.setUTCDate(value.getUTCDate() + days)
+  return value.toISOString().slice(0, 10)
+}
+
+async function authorizedGet(url, access) {
+  const response = await fetch(url, { headers: { authorization: `Bearer ${access}` }, signal: AbortSignal.timeout(30_000) })
+  const data = await response.json()
+  if (!response.ok) throw new Error(data.error?.message ?? `YouTube API request failed (${response.status}).`)
+  return data
+}
+
+export async function getVideoAnalytics({ days = 90, lagDays = 3 } = {}) {
+  const access = await accessToken()
+  const endDate = dateOffset(new Date().toISOString().slice(0, 10), -lagDays)
+  const startDate = dateOffset(endDate, -days)
+  const reportUrl = new URL('https://youtubeanalytics.googleapis.com/v2/reports')
+  reportUrl.searchParams.set('ids', 'channel==MINE')
+  reportUrl.searchParams.set('startDate', startDate)
+  reportUrl.searchParams.set('endDate', endDate)
+  reportUrl.searchParams.set('dimensions', 'video')
+  reportUrl.searchParams.set('metrics', 'views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained')
+  reportUrl.searchParams.set('sort', '-views')
+  reportUrl.searchParams.set('maxResults', '200')
+  const report = await authorizedGet(reportUrl, access)
+  const columns = (report.columnHeaders ?? []).map((column) => column.name)
+  const metrics = new Map((report.rows ?? []).map((row) => {
+    const values = Object.fromEntries(columns.slice(1).map((name, index) => [name, Number(row[index + 1] ?? 0)]))
+    return [String(row[0]), values]
+  }))
+  const ids = [...metrics.keys()]
+  const videos = []
+  for (let offset = 0; offset < ids.length; offset += 50) {
+    const url = new URL('https://www.googleapis.com/youtube/v3/videos')
+    url.searchParams.set('part', 'snippet,status')
+    url.searchParams.set('id', ids.slice(offset, offset + 50).join(','))
+    const response = await authorizedGet(url, access)
+    for (const video of response.items ?? []) {
+      const scheduled = video.status?.privacyStatus === 'private' ? video.status?.publishAt : null
+      videos.push({
+        videoId: video.id,
+        title: video.snippet?.title ?? '',
+        publishedAt: scheduled ?? video.snippet?.publishedAt ?? null,
+        privacyStatus: video.status?.privacyStatus ?? 'unknown',
+        metrics: metrics.get(video.id),
+      })
+    }
+  }
+  return { startDate, endDate, videos }
+}
+
 export async function uploadToYouTube({ file, title, description, privacyStatus, madeForKids, publishAt }) {
   if (!['private', 'unlisted', 'public'].includes(privacyStatus)) throw new Error('Gizlilik ayarı seçilmemiş veya geçersiz.')
   if (typeof madeForKids !== 'boolean') throw new Error('“Made for kids” seçeneğini belirt.')

@@ -19,6 +19,7 @@ function addLine(text) {
     if (!line.trim()) continue
     state.lines.push(line)
     if (state.lines.length > 250) state.lines.shift()
+    if (/0\/4|performans verisi/i.test(line)) state.phase = 'YouTube performans verisi inceleniyor'
     if (/1\/4|Gemini|hikâye yaz/i.test(line)) state.phase = 'Yeni hikâye yazılıyor'
     if (/2\/4|Vaaya|anlat.m/i.test(line)) state.phase = 'Seslendirme hazırlanıyor'
     if (/3\/4|plan-scene|çekim planı/i.test(line)) state.phase = 'Çekim planı güncelleniyor'
