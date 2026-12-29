@@ -22,6 +22,16 @@ function nextIstanbulMidnight(now = new Date()) {
 }
 
 const file = files[0].name
+const workflowRunId = process.env.GEMINI_RUN_ID || process.env.GITHUB_RUN_ID || null
+if (workflowRunId) {
+  let prior = []
+  try { prior = JSON.parse(fs.readFileSync(path.join(out, 'video-performance.json'), 'utf8')) } catch {}
+  const alreadyUploaded = Array.isArray(prior) ? prior.find((entry) => entry.workflowRunId === workflowRunId && entry.videoId) : null
+  if (alreadyUploaded) {
+    console.log(`This GitHub Actions run already uploaded video ${alreadyUploaded.videoId}; skipping duplicate upload.`)
+    process.exit(0)
+  }
+}
 const metadata = await generateVideoMetadata(file)
 const publishAt = nextIstanbulMidnight().toISOString()
 const result = await uploadToYouTube({
@@ -53,6 +63,7 @@ if (story?.title && Array.isArray(story.beats)) {
       wordCount: story.beats.reduce((sum, beat) => sum + String(beat.line ?? '').trim().split(/\s+/).filter(Boolean).length, 0),
       publishAt,
       uploadedAt: new Date().toISOString(),
+      workflowRunId,
     })
     fs.writeFileSync(performanceFile, `${JSON.stringify(archive.slice(-80), null, 2)}\n`)
     console.log('Saved story structure for later, mature YouTube performance comparisons.')

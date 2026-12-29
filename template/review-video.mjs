@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { assertGeminiBudget, countGeminiInput, recordGeminiUsage } from './gemini-usage.mjs'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
 const outputFile = path.join(root, 'out', 'visual-guidance.json')
@@ -60,23 +61,37 @@ async function waitUntilActive(file) {
 }
 
 async function review(file, story) {
-  const prompt = `Review the attached complete rendered vertical short as a video editor. Inspect the actual video, including the sequence of shots and motion. Story title: ${story.title ?? 'unknown'}. Story format: ${story.mode ?? 'unknown'}. Assess whether the camera angles and shot sizes vary with the beat, actions and character reactions read clearly, lighting and color support the moment, scenes visibly progress, and pacing holds attention. Return JSON only with one property named visualGuidance, a concise reusable instruction in 3-5 sentences for the next video's story and scene-generation prompt. Make specific changes grounded in what you saw. Keep what worked. Avoid plot ideas, unsupported performance claims, and references to this exact story. If a visual weakness is unclear, say to preserve the current approach rather than inventing a defect.`
+  const prompt = `Review the attached rendered vertical short as a video editor. Story title: ${story.title ?? 'unknown'}. Story format: ${story.mode ?? 'unknown'}. Assess shot-size and camera-angle variety, clear actions/reactions, usable lighting, scene progression, and pacing. Return JSON only with these fields: visualGuidance (3 concise reusable sentences about changes grounded in the clip; avoid story ideas and unsupported claims), preferredFrames (exactly 6 values chosen only from wide, medium, face, low, two; arrange a varied sequence for the next video), preferredCameras (up to 3 values chosen only from front, left, right, profile-left, profile-right, low, wide, two), and lookPreference (one of natural, bright, keep). Choose lookPreference only when the clip provides clear evidence; otherwise use keep. Preserve approaches that work. Do not refer to this plot.`
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`
+  const payload = {
+    contents: [{ role: 'user', parts: [
+      { file_data: { mime_type: 'video/mp4', file_uri: file.uri }, media_processing: 'STATIC', video_metadata: { fps: 0.5, content_layers: ['FRAMES'] }, media_resolution: 'low' },
+      { text: prompt },
+    ] }],
+    generationConfig: { responseMimeType: 'application/json', temperature: 0.25, maxOutputTokens: 280 },
+  }
+  const inputTokens = await countGeminiInput(model, apiKey, payload)
+  assertGeminiBudget('video review', inputTokens, payload.generationConfig.maxOutputTokens, 700)
   const response = await fetch(endpoint, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
-    body: JSON.stringify({
-      contents: [{ role: 'user', parts: [{ file_data: { mime_type: 'video/mp4', file_uri: file.uri } }, { text: prompt }] }],
-      generationConfig: { responseMimeType: 'application/json', temperature: 0.3, maxOutputTokens: 500 },
-    }),
+    body: JSON.stringify(payload),
     signal: AbortSignal.timeout(600_000),
   })
-  const payload = await responseJson(response, 'Gemini video review')
-  const text = payload.candidates?.[0]?.content?.parts?.map((part) => part.text ?? '').join('').trim()
+  const result = await responseJson(response, 'Gemini video review')
+  recordGeminiUsage('video review', model, result.usageMetadata, { inputTokens })
+  const text = result.candidates?.[0]?.content?.parts?.map((part) => part.text ?? '').join('').trim()
   if (!text) throw new Error('Gemini returned an empty video review.')
   const parsed = JSON.parse(text)
   if (typeof parsed.visualGuidance !== 'string' || !parsed.visualGuidance.trim()) throw new Error('Gemini review did not include visualGuidance text.')
-  return parsed.visualGuidance.trim().slice(0, 1600)
+  const allowedFrames = new Set(['wide', 'medium', 'face', 'low', 'two'])
+  const allowedCameras = new Set(['front', 'left', 'right', 'profile-left', 'profile-right', 'low', 'wide', 'two'])
+  return {
+    visualGuidance: parsed.visualGuidance.trim().slice(0, 1200),
+    preferredFrames: Array.isArray(parsed.preferredFrames) ? parsed.preferredFrames.filter((value) => allowedFrames.has(value)).slice(0, 6) : [],
+    preferredCameras: Array.isArray(parsed.preferredCameras) ? parsed.preferredCameras.filter((value) => allowedCameras.has(value)).slice(0, 3) : [],
+    lookPreference: ['natural', 'bright', 'keep'].includes(parsed.lookPreference) ? parsed.lookPreference : 'keep',
+  }
 }
 
 const relativeVideoPath = process.argv[2]
@@ -93,11 +108,11 @@ try {
   const story = JSON.parse(fs.readFileSync(path.join(root, 'story.json'), 'utf8').replace(/^\uFEFF/, ''))
   file = await uploadVideo(videoPath)
   await waitUntilActive(file)
-  const visualGuidance = await review(file, story)
-  const result = { updatedAt: new Date().toISOString(), model, source: path.basename(videoPath), visualGuidance }
+  const reviewResult = await review(file, story)
+  const result = { updatedAt: new Date().toISOString(), model, source: path.basename(videoPath), ...reviewResult }
   fs.mkdirSync(path.dirname(outputFile), { recursive: true })
   fs.writeFileSync(outputFile, `${JSON.stringify(result, null, 2)}\n`)
-  console.log(`Gemini video review saved for the next story prompt: ${visualGuidance}`)
+  console.log(`Gemini video review saved. Camera frames: ${(reviewResult.preferredFrames ?? []).join(' → ') || 'no change'}; look: ${reviewResult.lookPreference}. ${reviewResult.visualGuidance}`)
 } catch (error) {
   console.warn(`Gemini video review unavailable; video generation remains successful. ${error.message}`)
 } finally {

@@ -5,6 +5,7 @@ import https from 'node:https'
 import { randomUUID } from 'node:crypto'
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import { assertGeminiBudget, countGeminiInput, recordGeminiUsage, tokenBudgetError } from './gemini-usage.mjs'
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url))
 const CREDS = path.join(ROOT, 'youtube-client.json')
@@ -69,13 +70,25 @@ export async function generateVideoMetadata(file) {
   const apiKey = env('GEMINI_API_KEY', '')
   if (!apiKey) throw new Error('GEMINI_API_KEY is missing from template/.env.')
   const lines = story.beats.map((beat) => String(beat.line ?? '')).filter(Boolean)
-  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-    method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey }, signal: AbortSignal.timeout(180_000),
-    body: JSON.stringify({
+  const payload = {
       systemInstruction: { parts: [{ text: 'Write YouTube metadata for a short English Roblox story video. Return only valid JSON with title and description. Keep the title under 65 characters, specific, readable, and curiosity-driving without inventing events. Write a concise 1-2 sentence English description that accurately summarizes the story and ends with 2-3 relevant hashtags. No markdown.' }] },
       contents: [{ role: 'user', parts: [{ text: `Story title: ${story.title}\nStory mode: ${story.mode ?? story.kind ?? 'story'}\nStory lines:\n${lines.join('\n')}` }] }],
       generationConfig: { responseMimeType: 'application/json', responseJsonSchema: { type: 'object', additionalProperties: false, required: ['title', 'description'], properties: { title: { type: 'string' }, description: { type: 'string' } } }, temperature: 0.65, maxOutputTokens: 400 },
-    }),
+  }
+  let countedInputTokens = 0
+  try {
+    countedInputTokens = await countGeminiInput(model, apiKey, payload)
+    assertGeminiBudget('YouTube metadata', countedInputTokens, payload.generationConfig.maxOutputTokens)
+  } catch (error) {
+    if (!tokenBudgetError(error)) console.warn(`Gemini metadata token check failed; using a concise local title and description. ${error.message}`)
+    else console.warn(`${error.message} Using local title and description to keep the upload within budget.`)
+    const title = String(story.title).slice(0, 65)
+    const description = `${lines.slice(0, 3).join(' ')} #shorts #storytime`.slice(0, 5000)
+    return { title, description }
+  }
+  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+    method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey }, signal: AbortSignal.timeout(180_000),
+    body: JSON.stringify(payload),
   })
   if (!response.ok) {
     if (response.status === 401 || response.status === 403) throw new Error(`Gemini rejected the API key or project access (HTTP ${response.status}).`)
@@ -83,6 +96,7 @@ export async function generateVideoMetadata(file) {
     throw new Error(`Gemini HTTP ${response.status}: ${(await response.text()).slice(0, 250)}`)
   }
   const data = await response.json()
+  recordGeminiUsage('YouTube metadata', model, data.usageMetadata, { inputTokens: countedInputTokens })
   let result
   const text = data.candidates?.[0]?.content?.parts?.map((part) => part.text || '').join('') || ''
   try { result = JSON.parse(text) } catch { throw new Error('Gemini başlık ve açıklamayı geçerli JSON olarak döndürmedi.') }

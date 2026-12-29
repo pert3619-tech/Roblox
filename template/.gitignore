@@ -6,6 +6,8 @@ out/*
 !out/video-performance.json
 !out/quality-learning.json
 !out/visual-guidance.json
+!out/gemini-usage.json
+!out/video-quality.json
 stills/
 voice/
 .env

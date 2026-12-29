@@ -3,6 +3,7 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import os from 'node:os'
 import { fileURLToPath } from 'node:url'
+import { assertGeminiBudget, countGeminiInput, recordGeminiUsage, tokenBudgetError } from './gemini-usage.mjs'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
 const storyFile = path.join(root, 'story.json')
@@ -174,8 +175,8 @@ async function askGemini(places, mode, phaseOrder, recentTitles, recentPremises,
   const learning = readJson(path.join(root, 'out', 'quality-learning.json'), null)
   const visualLearning = readJson(path.join(root, 'out', 'visual-guidance.json'), null)
   const performanceGuidance = learning
-    ? `Measured YouTube feedback (Analytics through ${learning.analyticsThrough}; ${learning.eligibleVideos} generated videos at least three days old; confidence ${learning.confidence}): ${JSON.stringify({ baseline: learning.baseline, higherPerformers: learning.higherPerformers, lowerPerformers: learning.lowerPerformers, recentVideos: learning.recentVideos, guidance: learning.guidance, lastVideoVisualReview: visualLearning?.visualGuidance ?? null })}. Use this evidence to improve hook clarity, story comprehension, event progression, visual opportunities, dialogue, and payoff. Apply the last video's visual review as specific direction for the planned shots. Do not copy any example's plot or wording. Do not claim causation. If confidence is low, treat the numbers as weak evidence and prioritize variety and clear storytelling.`
-    : `Measured YouTube performance feedback is not available yet. Do not invent performance results; create a clear hook, varied visible events, expressive reactions, and a satisfying payoff. ${visualLearning?.visualGuidance ? `Gemini reviewed the last rendered video and recommends: ${visualLearning.visualGuidance} Apply this to the planned shots for the new story.` : 'No Gemini video review is saved yet; vary camera framing, keep actions readable, and use purposeful lighting.'}`
+    ? `Measured YouTube feedback (Analytics through ${learning.analyticsThrough}; ${learning.eligibleVideos} generated videos at least three days old; confidence ${learning.confidence}): ${JSON.stringify({ baseline: learning.baseline, higherPerformers: learning.higherPerformers, lowerPerformers: learning.lowerPerformers, recentVideos: learning.recentVideos, guidance: learning.guidance, lastVideoVisualReview: visualLearning?.visualGuidance ?? null, visualPlan: { preferredFrames: visualLearning?.preferredFrames, preferredCameras: visualLearning?.preferredCameras, lookPreference: visualLearning?.lookPreference } })}. Use this evidence to improve hook clarity, story comprehension, event progression, visual opportunities, dialogue, and payoff. Apply the last video's visual review as specific direction for the planned shots. Do not copy any example's plot or wording. Do not claim causation. If confidence is low, treat the numbers as weak evidence and prioritize variety and clear storytelling.`
+    : `Measured YouTube performance feedback is not available yet. Do not invent performance results; create a clear hook, varied visible events, expressive reactions, and a satisfying payoff. ${visualLearning?.visualGuidance ? `Gemini reviewed the last rendered video and recommends: ${visualLearning.visualGuidance} Apply these camera preferences where the beat allows: ${JSON.stringify({ preferredFrames: visualLearning.preferredFrames, preferredCameras: visualLearning.preferredCameras, lookPreference: visualLearning.lookPreference })}.` : 'No Gemini video review is saved yet; vary camera framing, keep actions readable, and use purposeful lighting.'}`
   const visualBrief = mode === 'town-rule'
     ? 'Visual mode: natural town mystery. Open wide, then alternate readable close reactions, medium action, and object inserts. Use cool soft light for a storm or mystery, longer holds for the personal truth and payoff.'
     : mode === 'deception'
@@ -190,20 +191,25 @@ Return only one JSON object with exactly these top-level fields: title (string),
 ${phaseGuide}
 Write 110-225 words total, most lines 5-10 words. Each phase is a different event, not a paraphrase of a previous one. Use varied sentence openings and verbs; don't repeat a single central object action through several beats. Include short direct dialogue from a friend or adult in at least three lines; make the quoted speaker the subject. Each beat has four fields: phase, line, subject (one cast key), action (one visible action performed by that subject only). Do not describe other people in the action.` + (correction ? `\nPrevious draft failed validation: ${correction}. Correct it and return a complete new JSON object.` : '')
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`
-  const request = { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey }, signal: AbortSignal.timeout(600_000), body: JSON.stringify({
+  const payload = {
     systemInstruction: { parts: [{ text: 'Return only one valid JSON object with the exact fields requested by the user prompt. Do not use markdown or add explanations.' }] },
     contents: [{ role: 'user', parts: [{ text: prompt }] }],
-    generationConfig: { responseMimeType: 'application/json', temperature: 0.85, maxOutputTokens: 3000 },
-  }) }
+    generationConfig: { responseMimeType: 'application/json', temperature: 0.85, maxOutputTokens: 1800 },
+  }
+  const request = { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey }, signal: AbortSignal.timeout(600_000), body: JSON.stringify(payload) }
   let res
+  let countedInputTokens = 0
   for (let attempt = 1; attempt <= 4; attempt++) {
     try {
+      countedInputTokens = await countGeminiInput(model, apiKey, payload)
+      assertGeminiBudget('story generation', countedInputTokens, payload.generationConfig.maxOutputTokens, 4000)
       res = await fetch(url, request)
       if (res.ok || res.status < 500 || attempt === 4) break
       const waitMs = attempt * 10_000
       console.log(`Gemini HTTP ${res.status}; temporary service error, retrying in ${waitMs / 1000}s (${attempt}/3)...`)
       await new Promise((resolve) => setTimeout(resolve, waitMs))
     } catch (error) {
+      if (error.retryable === false || tokenBudgetError(error)) throw error
       if (attempt === 4) throw error
       const waitMs = attempt * 10_000
       console.log(`Gemini request failed (${error.message}); retrying in ${waitMs / 1000}s (${attempt}/3)...`)
@@ -221,6 +227,7 @@ Write 110-225 words total, most lines 5-10 words. Each phase is a different even
     throw error
   }
   const response = await res.json()
+  recordGeminiUsage('story generation', model, response.usageMetadata, { inputTokens: countedInputTokens })
   const text = response.candidates?.[0]?.content?.parts?.map((part) => part.text || '').join('') || ''
   try {
     const data = JSON.parse(text)
@@ -235,6 +242,9 @@ Write 110-225 words total, most lines 5-10 words. Each phase is a different even
 }
 
 function buildStory(base, data, places) {
+  const visualLearning = readJson(path.join(root, 'out', 'visual-guidance.json'), {})
+  const preferredFrames = Array.isArray(visualLearning.preferredFrames) ? visualLearning.preferredFrames.filter((value) => frames.includes(value)) : []
+  const preferredCameras = Array.isArray(visualLearning.preferredCameras) ? visualLearning.preferredCameras.filter((value) => ['front', 'left', 'right', 'profile-left', 'profile-right', 'low', 'wide', 'two'].includes(value)) : []
   const perPlace = Math.ceil(data.beats.length / 3)
   const spans = Array.from({ length: 3 }, (_, i) => [i * perPlace + 1, Math.min((i + 1) * perPlace, data.beats.length)])
   const beats = data.beats.map((b, i) => {
@@ -245,11 +255,12 @@ function buildStory(base, data, places) {
     const reaction = /laugh|react|stare|gasp|shock|surprise|cry/i.test(`${b.line} ${b.action}`)
     const reveal = /appear|poof|reveal|discover|find|giant|secret|truth/i.test(`${b.line} ${b.action}`)
     const placeStart = i === 0 || i === perPlace || i === perPlace * 2
-    const frame = placeStart ? 'wide' : dialogue ? 'two' : reaction ? 'face' : reveal ? 'low' : showItem ? 'medium' : frames[i % frames.length]
+    const frame = placeStart ? 'wide' : dialogue ? 'two' : reaction ? 'face' : preferredFrames.length && i % 3 !== 1 ? preferredFrames[i % preferredFrames.length] : reveal ? 'low' : showItem ? 'medium' : frames[i % frames.length]
     const who = dialogue && b.subject !== 'narrator' ? [b.subject, 'narrator'] : [b.subject]
     const how = i === 0 ? 'establish' : i === 34 ? 'payoff' : /surprise|discover|realiz|reveal/i.test(`${b.line} ${b.action}`) ? 'reveal' : /laugh|react|stare|gasp/i.test(`${b.line} ${b.action}`) ? 'reaction' : i % 6 === 0 ? 'result' : 'action'
     const sfx = /poof|appear|pop|vanish/i.test(`${b.line} ${b.action}`) ? 'pop' : /ring|ding|buzz|clang/i.test(`${b.line} ${b.action}`) ? 'ting' : /click|snap/i.test(`${b.line} ${b.action}`) ? 'click' : placeStart && i > 0 ? 'whoosh' : null
-    const shot = { on: 0, frame, who, subject: b.subject, does: b.action, ...(sfx ? { sfx } : {}) }
+    const camera = preferredCameras.length && i % 4 === 2 ? preferredCameras[Math.floor(i / 4) % preferredCameras.length] : null
+    const shot = { on: 0, frame, ...(camera ? { camera } : {}), who, subject: b.subject, does: b.action, ...(sfx ? { sfx } : {}) }
     if (showItem) {
       const scale = /tiny|small|miniature/i.test(`${b.line} ${b.action}`) ? 0.45 : /giant|horse-sized|enormous|huge/i.test(`${b.line} ${b.action}`) ? 2.2 : 0.85
       shot.has = [{ thing: data.item, owner: b.subject, hold: true, size: scale }]
@@ -257,7 +268,7 @@ function buildStory(base, data, places) {
     return { line: b.line, place: places[pi].name, scene: 'story', style: 'town', see: b.action, how: [how], shots: [shot] }
   })
   return {
-    ...base, fps: 60, title: data.title.trim(), mode: data.mode, kind: data.mode === 'choice' ? 'adventure' : 'town', genre: 'comedy', look: data.mode === 'town-rule' ? 'natural' : undefined, taste: undefined, format: 'vertical', seed: crypto.randomInt(1, 2 ** 31 - 1),
+    ...base, fps: 60, title: data.title.trim(), mode: data.mode, kind: data.mode === 'choice' ? 'adventure' : 'town', genre: 'comedy', look: visualLearning.lookPreference === 'natural' ? 'natural' : visualLearning.lookPreference === 'bright' ? undefined : data.mode === 'town-rule' ? 'natural' : undefined, taste: undefined, format: 'vertical', seed: crypto.randomInt(1, 2 ** 31 - 1),
     voice: { provider: 'vaaya', id: 'am_adam' },
     keys: [...new Set([data.item, ...(data.keys || []).map((x) => x.trim()).filter(Boolean)])].slice(0, 8),
     places: places.map((p, i) => ({ ...p, lines: [`${spans[i][0]}-${spans[i][1]}`] })),
@@ -288,7 +299,7 @@ let result, problem
 const phaseOrder = phaseOrders[mode][crypto.randomInt(phaseOrders[mode].length)]
 for (let i = 1; i <= 5; i++) {
   try { result = await askGemini(places, mode, phaseOrder, titles, recentPremises, problem); validate(result, titles, phaseOrder, recentFingerprints); break }
-  catch (e) { if (e.retryable === false) throw e; problem = e.message; result = null; if (i < 5) console.log(`Story draft ${i} needs another pass: ${problem}`) }
+  catch (e) { if (e.retryable === false || tokenBudgetError(e)) throw e; problem = e.message; result = null; if (i < 5) console.log(`Story draft ${i} needs another pass: ${problem}`) }
 }
 if (!result) throw new Error(`Could not generate a fresh story after five attempts: ${problem}`)
 const story = buildStory(base, result, places)
