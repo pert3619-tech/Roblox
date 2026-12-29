@@ -31,12 +31,55 @@ function publicBrief(video) {
   }
 }
 
+function words(text) {
+  return new Set(String(text ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(/\s+/).filter((word) => word.length > 2 && !['the', 'and', 'for', 'with', 'from', 'this', 'that', 'which'].includes(word)))
+}
+
+function historicalStory(video, history, used) {
+  const titleWords = words(video.title)
+  let best = null, bestScore = 0
+  for (const entry of history) {
+    if (used.has(entry) || !entry.title || !entry.premise) continue
+    const candidateWords = words(entry.title)
+    const shared = [...titleWords].filter((word) => candidateWords.has(word)).length
+    const score = shared / Math.max(1, Math.min(titleWords.size, candidateWords.size))
+    if (score > bestScore) { best = entry; bestScore = score }
+  }
+  if (!best || bestScore < 0.55) return null
+  used.add(best)
+  const beats = best.premise.split(/(?<=[.!?])\s+/).filter(Boolean)
+  if (!beats.length) return null
+  return {
+    videoId: video.videoId,
+    file: null,
+    title: video.title,
+    mode: best.mode ?? 'story',
+    item: best.item ?? null,
+    hook: beats.slice(0, 3).join(' '),
+    middle: beats.slice(10, 17).join(' '),
+    ending: beats.slice(-4).join(' '),
+    wordCount: best.premise.trim().split(/\s+/).length,
+    publishAt: video.publishedAt,
+    uploadedAt: video.publishedAt,
+    linkedFromHistory: true,
+  }
+}
+
 async function update() {
   fs.mkdirSync(out, { recursive: true })
   const archive = read(archiveFile, [])
   if (!Array.isArray(archive)) throw new Error('video-performance.json must be an array.')
   const report = await getVideoAnalytics({ days: 90, lagDays: 3 })
   const records = new Map(archive.map((entry) => [entry.videoId, entry]))
+  const history = read(path.join(out, 'story-history.json'), [])
+  const usedHistory = new Set()
+  let linked = 0
+  for (const video of report.videos) {
+    if (records.has(video.videoId)) continue
+    const record = historicalStory(video, Array.isArray(history) ? history : [], usedHistory)
+    if (record) { records.set(video.videoId, record); linked++ }
+  }
+  if (linked) console.log(`Linked ${linked} older channel video${linked === 1 ? '' : 's'} to the saved story history.`)
   const through = new Date(`${report.endDate}T23:59:59Z`).getTime()
   const matureBefore = Date.now() - 3 * 86_400_000
   for (const video of report.videos) {
