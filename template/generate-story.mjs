@@ -256,7 +256,7 @@ function buildStory(base, data, places) {
     return { line: b.line, place: places[pi].name, scene: 'story', style: 'town', see: b.action, how: [how], shots: [shot] }
   })
   return {
-    ...base, title: data.title.trim(), mode: data.mode, kind: data.mode === 'choice' ? 'adventure' : 'town', genre: 'comedy', look: data.mode === 'town-rule' ? 'natural' : undefined, taste: undefined, format: 'vertical', seed: crypto.randomInt(1, 2 ** 31 - 1),
+    ...base, fps: 60, title: data.title.trim(), mode: data.mode, kind: data.mode === 'choice' ? 'adventure' : 'town', genre: 'comedy', look: data.mode === 'town-rule' ? 'natural' : undefined, taste: undefined, format: 'vertical', seed: crypto.randomInt(1, 2 ** 31 - 1),
     voice: { provider: 'vaaya', id: 'am_adam' },
     keys: [...new Set([data.item, ...(data.keys || []).map((x) => x.trim()).filter(Boolean)])].slice(0, 8),
     places: places.map((p, i) => ({ ...p, lines: [`${spans[i][0]}-${spans[i][1]}`] })),
