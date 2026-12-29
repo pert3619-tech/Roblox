@@ -27,6 +27,7 @@ function publicBrief(video) {
     averageViewPercentage: round(video.metrics.averageViewPercentage, 1),
     averageViewDuration: round(video.metrics.averageViewDuration, 1),
     subscribersGained: video.metrics.subscribersGained,
+    retentionCurve: Array.isArray(video.metrics.retentionCurve) ? video.metrics.retentionCurve : null,
     estimatedRevenueUsd: Number.isFinite(video.metrics.estimatedRevenue) ? round(video.metrics.estimatedRevenue, 4) : null,
     revenuePerDayUsd: Number.isFinite(video.revenuePerDayUsd) ? round(video.revenuePerDayUsd, 4) : null,
     estimatedUsdPerThousandViews: Number.isFinite(video.metrics.estimatedRevenue) && video.metrics.views > 0 ? round(video.metrics.estimatedRevenue * 1000 / video.metrics.views, 4) : null,
@@ -97,7 +98,7 @@ async function update() {
       title: video.title || record.title,
       publishedAt,
       analyticsThrough: report.endDate,
-      metrics: video.metrics,
+      metrics: { ...record.metrics, ...video.metrics, ...(video.metrics.retentionCurve ? {} : record.metrics?.retentionCurve ? { retentionCurve: record.metrics.retentionCurve } : {}) },
       ...(Number.isFinite(ageDays) ? { viewsPerDay: round(video.metrics.views / Math.max(1, ageDays), 2) } : {}),
       ...(Number.isFinite(video.metrics.estimatedRevenue) && Number.isFinite(ageDays) ? { revenuePerDayUsd: round(video.metrics.estimatedRevenue / Math.max(1, ageDays), 4) } : {}),
     })
@@ -108,7 +109,10 @@ async function update() {
   const rankBy = (items, value) => new Map([...items].sort((a, b) => value(a) - value(b)).map((item, index) => [item.videoId, index / Math.max(1, items.length - 1)]))
   const viewRanks = rankBy(eligible, (video) => video.viewsPerDay)
   const engagedRanks = rankBy(eligible, (video) => video.metrics.engagedViews ?? 0)
-  const retentionRanks = rankBy(eligible, (video) => video.metrics.averageViewPercentage)
+  const retentionRanks = rankBy(eligible, (video) => {
+    const early = video.metrics.retentionCurve?.find((point) => point.atPercent === 25)?.audienceWatchRatio
+    return Number.isFinite(early) ? early : video.metrics.averageViewPercentage
+  })
   const hasRevenue = report.revenueAvailable && eligible.some((video) => Number(video.metrics.estimatedRevenue) > 0)
   const revenueRanks = hasRevenue ? rankBy(eligible, (video) => video.revenuePerDayUsd ?? 0) : null
   const score = (video) => (viewRanks.get(video.videoId) ?? 0) + (engagedRanks.get(video.videoId) ?? 0) + (retentionRanks.get(video.videoId) ?? 0) + (revenueRanks ? (revenueRanks.get(video.videoId) ?? 0) * 1.5 : 0)

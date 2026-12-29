@@ -187,6 +187,7 @@ function dateOffset(date, days) {
   value.setUTCDate(value.getUTCDate() + days)
   return value.toISOString().slice(0, 10)
 }
+function roundAnalytics(value, digits = 3) { return Number.isFinite(value) ? Number(value.toFixed(digits)) : 0 }
 
 async function authorizedGet(url, access) {
   const response = await fetch(url, { headers: { authorization: `Bearer ${access}` }, signal: AbortSignal.timeout(30_000) })
@@ -244,6 +245,34 @@ export async function getVideoAnalytics({ days = 90, lagDays = 3 } = {}) {
         privacyStatus: video.status?.privacyStatus ?? 'unknown',
         metrics: metrics.get(video.id),
       })
+    }
+  }
+  const cutoff = Date.now() - 3 * 86_400_000
+  const mature = videos.filter((video) => video.publishedAt && Date.parse(video.publishedAt) <= cutoff && video.metrics.views >= 20)
+  const selected = new Map()
+  for (const video of [...mature].sort((a, b) => (b.metrics.engagedViews ?? 0) - (a.metrics.engagedViews ?? 0)).slice(0, 6)) selected.set(video.videoId, video)
+  for (const video of [...mature].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)).slice(0, 4)) selected.set(video.videoId, video)
+  for (const video of selected.values()) {
+    const url = new URL('https://youtubeanalytics.googleapis.com/v2/reports')
+    url.searchParams.set('ids', 'channel==MINE')
+    const videoStart = dateOffset(video.publishedAt.slice(0, 10), 0)
+    url.searchParams.set('startDate', videoStart > startDate ? videoStart : startDate)
+    url.searchParams.set('endDate', endDate)
+    url.searchParams.set('dimensions', 'elapsedVideoTimeRatio')
+    url.searchParams.set('metrics', 'audienceWatchRatio,relativeRetentionPerformance')
+    url.searchParams.set('filters', `video==${video.videoId}`)
+    try {
+      const curve = await authorizedGet(url, access)
+      const headers = (curve.columnHeaders ?? []).map((column) => column.name)
+      const values = (curve.rows ?? []).map((row) => Object.fromEntries(headers.map((name, index) => [name, Number(row[index])]))).filter((row) => Number.isFinite(row.elapsedVideoTimeRatio))
+      const points = [0.1, 0.25, 0.5, 0.75, 0.9, 1].map((target) => values.reduce((best, point) => !best || Math.abs(point.elapsedVideoTimeRatio - target) < Math.abs(best.elapsedVideoTimeRatio - target) ? point : best, null)).filter(Boolean)
+      if (points.length) video.metrics.retentionCurve = points.map((point) => ({
+        atPercent: Math.round(point.elapsedVideoTimeRatio * 100),
+        audienceWatchRatio: roundAnalytics(point.audienceWatchRatio, 3),
+        relativeRetentionPerformance: roundAnalytics(point.relativeRetentionPerformance, 3),
+      }))
+    } catch (error) {
+      console.warn(`Retention curve unavailable for ${video.videoId}; continuing with aggregate retention. ${error.message}`)
     }
   }
   return { startDate, endDate, revenueAvailable, currency: revenueAvailable ? 'USD' : null, videos }
