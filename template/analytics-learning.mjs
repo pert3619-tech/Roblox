@@ -21,10 +21,15 @@ function publicBrief(video) {
     title: video.title,
     mode: video.mode,
     views: video.metrics.views,
+    engagedViews: video.metrics.engagedViews,
+    engagedViewRate: video.metrics.views > 0 ? round(video.metrics.engagedViews / video.metrics.views, 3) : 0,
     viewsPerDay: round(video.viewsPerDay, 2),
     averageViewPercentage: round(video.metrics.averageViewPercentage, 1),
     averageViewDuration: round(video.metrics.averageViewDuration, 1),
     subscribersGained: video.metrics.subscribersGained,
+    estimatedRevenueUsd: Number.isFinite(video.metrics.estimatedRevenue) ? round(video.metrics.estimatedRevenue, 4) : null,
+    revenuePerDayUsd: Number.isFinite(video.revenuePerDayUsd) ? round(video.revenuePerDayUsd, 4) : null,
+    estimatedUsdPerThousandViews: Number.isFinite(video.metrics.estimatedRevenue) && video.metrics.views > 0 ? round(video.metrics.estimatedRevenue * 1000 / video.metrics.views, 4) : null,
     hook: video.hook,
     middle: video.middle,
     ending: video.ending,
@@ -94,6 +99,7 @@ async function update() {
       analyticsThrough: report.endDate,
       metrics: video.metrics,
       ...(Number.isFinite(ageDays) ? { viewsPerDay: round(video.metrics.views / Math.max(1, ageDays), 2) } : {}),
+      ...(Number.isFinite(video.metrics.estimatedRevenue) && Number.isFinite(ageDays) ? { revenuePerDayUsd: round(video.metrics.estimatedRevenue / Math.max(1, ageDays), 4) } : {}),
     })
   }
   const all = [...records.values()].sort((a, b) => Date.parse(a.publishAt ?? a.publishedAt ?? a.uploadedAt ?? 0) - Date.parse(b.publishAt ?? b.publishedAt ?? b.uploadedAt ?? 0)).slice(-80)
@@ -101,28 +107,38 @@ async function update() {
   const eligible = all.filter((video) => video.metrics && video.analyticsThrough === report.endDate && (video.publishedAt ?? video.publishAt ?? video.uploadedAt) && Date.parse(video.publishedAt ?? video.publishAt ?? video.uploadedAt) <= matureBefore)
   const rankBy = (items, value) => new Map([...items].sort((a, b) => value(a) - value(b)).map((item, index) => [item.videoId, index / Math.max(1, items.length - 1)]))
   const viewRanks = rankBy(eligible, (video) => video.viewsPerDay)
+  const engagedRanks = rankBy(eligible, (video) => video.metrics.engagedViews ?? 0)
   const retentionRanks = rankBy(eligible, (video) => video.metrics.averageViewPercentage)
-  const sorted = [...eligible].sort((a, b) =>
-    ((viewRanks.get(b.videoId) ?? 0) + (retentionRanks.get(b.videoId) ?? 0)) - ((viewRanks.get(a.videoId) ?? 0) + (retentionRanks.get(a.videoId) ?? 0)))
+  const hasRevenue = report.revenueAvailable && eligible.some((video) => Number(video.metrics.estimatedRevenue) > 0)
+  const revenueRanks = hasRevenue ? rankBy(eligible, (video) => video.revenuePerDayUsd ?? 0) : null
+  const score = (video) => (viewRanks.get(video.videoId) ?? 0) + (engagedRanks.get(video.videoId) ?? 0) + (retentionRanks.get(video.videoId) ?? 0) + (revenueRanks ? (revenueRanks.get(video.videoId) ?? 0) * 1.5 : 0)
+  const sorted = [...eligible].sort((a, b) => score(b) - score(a))
   const enoughEvidence = eligible.length >= 6 && median(eligible.map((v) => v.metrics.views)) >= 20
   const learning = {
     updatedAt: new Date().toISOString(),
     analyticsThrough: report.endDate,
     eligibleVideos: eligible.length,
     confidence: enoughEvidence ? 'moderate' : 'low',
+    revenueAvailable: report.revenueAvailable,
+    currency: report.currency,
     baseline: {
       medianViews: median(eligible.map((v) => v.metrics.views)),
+      medianEngagedViews: median(eligible.map((v) => v.metrics.engagedViews ?? 0)),
+      medianEngagedViewRate: median(eligible.map((v) => v.metrics.views > 0 ? (v.metrics.engagedViews ?? 0) / v.metrics.views : 0), 3),
       medianViewsPerDay: median(eligible.map((v) => v.viewsPerDay)),
       medianAverageViewPercentage: median(eligible.map((v) => v.metrics.averageViewPercentage)),
       medianAverageViewDuration: median(eligible.map((v) => v.metrics.averageViewDuration)),
       medianSubscribersGained: median(eligible.map((v) => v.metrics.subscribersGained)),
+      medianEstimatedRevenueUsd: median(eligible.map((v) => Number(v.metrics.estimatedRevenue)).filter(Number.isFinite)),
+      medianRevenuePerDayUsd: median(eligible.map((v) => Number(v.revenuePerDayUsd)).filter(Number.isFinite)),
+      medianEstimatedUsdPerThousandViews: median(eligible.map((v) => Number.isFinite(v.metrics.estimatedRevenue) && v.metrics.views > 0 ? v.metrics.estimatedRevenue * 1000 / v.metrics.views : NaN).filter(Number.isFinite), 4),
     },
     higherPerformers: enoughEvidence ? sorted.slice(0, 3).map(publicBrief) : [],
     lowerPerformers: enoughEvidence ? sorted.slice(-3).reverse().map(publicBrief) : [],
     recentVideos: !enoughEvidence ? sorted.slice(0, 3).map(publicBrief) : [],
     guidance: enoughEvidence
-      ? 'Compare the higher and lower performers for plausible hook, pacing, clarity, escalation, and payoff patterns. Treat associations as hypotheses, keep successful elements while inventing new plots, and do not copy story details.'
-      : 'Evidence is too small or sparse for reliable performance patterns. Keep improving story clarity and visual variety, but do not claim a winning formula or overfit to these numbers.',
+      ? `Compare higher and lower performers for plausible hook, pacing, clarity, escalation, payoff, and${hasRevenue ? ' estimated revenue per day' : ' subscriber gain'} patterns. Treat associations as hypotheses, keep successful elements while inventing new plots, and do not copy story details.`
+      : `Evidence is too small or sparse for reliable performance patterns. ${report.revenueAvailable ? 'Use estimated revenue only when positive and compare it with retention and views.' : 'Revenue data is unavailable; do not assume views equal income.'} Keep improving story clarity and visual variety without claiming a winning formula or overfitting.`,
   }
   fs.writeFileSync(learningFile, `${JSON.stringify(learning, null, 2)}\n`)
   console.log(`Analytics learning updated: ${eligible.length} generated videos, data through ${report.endDate}, confidence ${learning.confidence}.`)

@@ -13,7 +13,8 @@ const TOKEN = path.join(ROOT, '.youtube-token.json')
 const UPLOAD_SCOPE = 'https://www.googleapis.com/auth/youtube.upload'
 const YOUTUBE_READ_SCOPE = 'https://www.googleapis.com/auth/youtube.readonly'
 const ANALYTICS_READ_SCOPE = 'https://www.googleapis.com/auth/yt-analytics.readonly'
-const SCOPE = [UPLOAD_SCOPE, YOUTUBE_READ_SCOPE, ANALYTICS_READ_SCOPE].join(' ')
+const MONETARY_ANALYTICS_SCOPE = 'https://www.googleapis.com/auth/yt-analytics-monetary.readonly'
+const SCOPE = [UPLOAD_SCOPE, YOUTUBE_READ_SCOPE, ANALYTICS_READ_SCOPE, MONETARY_ANALYTICS_SCOPE].join(' ')
 
 function readJson(file) { try { return JSON.parse(fs.readFileSync(file, 'utf8')) } catch { return null } }
 function readJsonSecret(name) {
@@ -55,7 +56,8 @@ export function youtubeStatus() {
   const scopes = new Set(String(token?.scope ?? '').split(/\s+/).filter(Boolean))
   const connected = Boolean(token?.refresh_token || (token?.access_token && token.expiry_date > Date.now()))
   const analyticsAuthorized = [UPLOAD_SCOPE, YOUTUBE_READ_SCOPE, ANALYTICS_READ_SCOPE].every((scope) => scopes.has(scope))
-  return { configured: Boolean(clientConfig()), connected, analyticsAuthorized, account: token?.account ?? null }
+  const monetaryAuthorized = scopes.has(MONETARY_ANALYTICS_SCOPE)
+  return { configured: Boolean(clientConfig()), connected, analyticsAuthorized, monetaryAuthorized, account: token?.account ?? null }
 }
 
 export async function generateVideoMetadata(file) {
@@ -70,9 +72,13 @@ export async function generateVideoMetadata(file) {
   const apiKey = env('GEMINI_API_KEY', '')
   if (!apiKey) throw new Error('GEMINI_API_KEY is missing from template/.env.')
   const lines = story.beats.map((beat) => String(beat.line ?? '')).filter(Boolean)
+  const learning = readJson(path.join(ROOT, 'out', 'quality-learning.json'))
+  const packagingEvidence = learning
+    ? JSON.stringify({ confidence: learning.confidence, revenueAvailable: learning.revenueAvailable, guidance: learning.guidance, baseline: learning.baseline, higherPerformers: learning.higherPerformers?.map((video) => ({ title: video.title, views: video.views, engagedViews: video.engagedViews, averageViewPercentage: video.averageViewPercentage, estimatedRevenueUsd: video.estimatedRevenueUsd, revenuePerDayUsd: video.revenuePerDayUsd })) })
+    : 'No channel performance evidence is available yet.'
   const payload = {
-      systemInstruction: { parts: [{ text: 'Write YouTube metadata for a short English Roblox story video. Return only valid JSON with title and description. Keep the title under 65 characters, specific, readable, and curiosity-driving without inventing events. Write a concise 1-2 sentence English description that accurately summarizes the story and ends with 2-3 relevant hashtags. No markdown.' }] },
-      contents: [{ role: 'user', parts: [{ text: `Story title: ${story.title}\nStory mode: ${story.mode ?? story.kind ?? 'story'}\nStory lines:\n${lines.join('\n')}` }] }],
+      systemInstruction: { parts: [{ text: 'Write YouTube metadata for a short English Roblox story video. Return only valid JSON with title and description. Keep the title under 65 characters, specific, readable, and curiosity-driving without inventing events. Write a concise 1-2 sentence English description that accurately summarizes the story and ends with 2-3 relevant hashtags. Use measured channel title and engagement evidence when confidence permits, prioritize revenue per day when monetized revenue exists, and never copy previous wording or promise earnings. No markdown.' }] },
+      contents: [{ role: 'user', parts: [{ text: `Story title: ${story.title}\nStory mode: ${story.mode ?? story.kind ?? 'story'}\nMeasured channel packaging evidence: ${packagingEvidence}\nStory lines:\n${lines.join('\n')}` }] }],
       generationConfig: { responseMimeType: 'application/json', responseJsonSchema: { type: 'object', additionalProperties: false, required: ['title', 'description'], properties: { title: { type: 'string' }, description: { type: 'string' } } }, temperature: 0.65, maxOutputTokens: 400 },
   }
   let countedInputTokens = 0
@@ -191,6 +197,8 @@ async function authorizedGet(url, access) {
 
 export async function getVideoAnalytics({ days = 90, lagDays = 3 } = {}) {
   const access = await accessToken()
+  const token = readJsonSecret('YOUTUBE_TOKEN_JSON') ?? readJson(TOKEN)
+  const monetaryAuthorized = String(token?.scope ?? '').split(/\s+/).includes(MONETARY_ANALYTICS_SCOPE)
   const endDate = dateOffset(new Date().toISOString().slice(0, 10), -lagDays)
   const startDate = dateOffset(endDate, -days)
   const reportUrl = new URL('https://youtubeanalytics.googleapis.com/v2/reports')
@@ -198,10 +206,23 @@ export async function getVideoAnalytics({ days = 90, lagDays = 3 } = {}) {
   reportUrl.searchParams.set('startDate', startDate)
   reportUrl.searchParams.set('endDate', endDate)
   reportUrl.searchParams.set('dimensions', 'video')
-  reportUrl.searchParams.set('metrics', 'views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained')
-  reportUrl.searchParams.set('sort', '-views')
-  reportUrl.searchParams.set('maxResults', '200')
-  const report = await authorizedGet(reportUrl, access)
+  const getReport = (includeRevenue) => {
+    const url = new URL(reportUrl)
+    url.searchParams.set('metrics', `views,engagedViews,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained${includeRevenue ? ',estimatedRevenue' : ''}`)
+    url.searchParams.set('sort', '-views')
+    url.searchParams.set('maxResults', '200')
+    if (includeRevenue) url.searchParams.set('currency', 'USD')
+    return authorizedGet(url, access)
+  }
+  let revenueAvailable = monetaryAuthorized
+  let report
+  try { report = await getReport(revenueAvailable) }
+  catch (error) {
+    if (!revenueAvailable) throw error
+    console.warn(`YouTube revenue report unavailable; continuing with views and retention only. ${error.message}`)
+    revenueAvailable = false
+    report = await getReport(false)
+  }
   const columns = (report.columnHeaders ?? []).map((column) => column.name)
   const metrics = new Map((report.rows ?? []).map((row) => {
     const values = Object.fromEntries(columns.slice(1).map((name, index) => [name, Number(row[index + 1] ?? 0)]))
@@ -225,7 +246,7 @@ export async function getVideoAnalytics({ days = 90, lagDays = 3 } = {}) {
       })
     }
   }
-  return { startDate, endDate, videos }
+  return { startDate, endDate, revenueAvailable, currency: revenueAvailable ? 'USD' : null, videos }
 }
 
 export async function uploadToYouTube({ file, title, description, privacyStatus, madeForKids, publishAt }) {

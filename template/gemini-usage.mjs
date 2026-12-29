@@ -4,10 +4,12 @@ import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
 const reportFile = path.join(root, 'out', 'gemini-usage.json')
-const defaultCap = 20_000
 const read = () => { try { return JSON.parse(fs.readFileSync(reportFile, 'utf8')) } catch { return { runs: [] } } }
 const runId = () => process.env.GEMINI_RUN_ID || process.env.GITHUB_RUN_ID || `local-${new Date().toISOString().slice(0, 10)}`
-const cap = () => Math.max(1000, Number(process.env.GEMINI_MAX_RUN_TOKENS) || defaultCap)
+const cap = () => {
+  const value = Number(process.env.GEMINI_MAX_RUN_TOKENS)
+  return Number.isFinite(value) && value > 0 ? value : Infinity
+}
 
 function save(data) {
   fs.mkdirSync(path.dirname(reportFile), { recursive: true })
@@ -20,9 +22,9 @@ export function beginGeminiRun(id = runId()) {
   const data = read()
   data.runs ??= []
   data.runs = data.runs.filter((run) => run.runId !== String(id))
-  data.runs.push({ runId: String(id), startedAt: new Date().toISOString(), capTokens: cap(), calls: [] })
+  data.runs.push({ runId: String(id), startedAt: new Date().toISOString(), capTokens: Number.isFinite(cap()) ? cap() : null, calls: [] })
   save(data)
-  console.log(`Gemini usage tracking started: maximum ${cap().toLocaleString()} tokens for this video.`)
+  console.log(`Gemini usage tracking started${Number.isFinite(cap()) ? ` (cap ${cap().toLocaleString()} tokens)` : ' (no run-level token cap)'}.`)
 }
 
 export async function countGeminiInput(model, apiKey, payload) {
@@ -48,8 +50,8 @@ export function assertGeminiBudget(label, inputTokens, outputReserve = 0, future
   const run = [...(data.runs ?? [])].reverse().find((entry) => entry.runId === runId())
   const used = (run?.calls ?? []).reduce((sum, call) => sum + Number(call.totalTokens ?? call.inputTokens + call.outputTokens ?? 0), 0)
   const projected = used + inputTokens + outputReserve + futureReserve
-  if (projected > cap()) throw new Error(`Gemini token budget would be exceeded before ${label}: used ${used}, request up to ${inputTokens + outputReserve}, reserved ${futureReserve}, cap ${cap()}.`)
-  console.log(`Gemini budget check (${label}): up to ${projected.toLocaleString()}/${cap().toLocaleString()} tokens.`)
+  if (Number.isFinite(cap()) && projected > cap()) throw new Error(`Gemini token budget would be exceeded before ${label}: used ${used}, request up to ${inputTokens + outputReserve}, reserved ${futureReserve}, cap ${cap()}.`)
+  console.log(`Gemini usage estimate (${label}): ${inputTokens} input + up to ${outputReserve} output${Number.isFinite(cap()) ? `; projected ${projected}/${cap()} tokens` : '; no run-level cap'}.`)
 }
 
 export function recordGeminiUsage(label, model, usage = {}, fallback = {}) {
@@ -57,7 +59,7 @@ export function recordGeminiUsage(label, model, usage = {}, fallback = {}) {
   data.runs ??= []
   let run = [...data.runs].reverse().find((entry) => entry.runId === runId())
   if (!run) {
-    run = { runId: runId(), startedAt: new Date().toISOString(), capTokens: cap(), calls: [] }
+    run = { runId: runId(), startedAt: new Date().toISOString(), capTokens: Number.isFinite(cap()) ? cap() : null, calls: [] }
     data.runs.push(run)
   }
   const call = {
@@ -71,9 +73,9 @@ export function recordGeminiUsage(label, model, usage = {}, fallback = {}) {
   if (!Number(usage.totalTokenCount)) call.estimated = true
   run.calls.push(call)
   run.totalTokens = run.calls.reduce((sum, item) => sum + item.totalTokens, 0)
-  run.remainingTokens = Math.max(0, cap() - run.totalTokens)
+  run.remainingTokens = Number.isFinite(cap()) ? Math.max(0, cap() - run.totalTokens) : null
   save(data)
-  console.log(`Gemini tokens (${label}): input ${call.inputTokens}, output ${call.outputTokens}, thinking ${call.thinkingTokens}, total ${call.totalTokens}; run ${run.totalTokens}/${cap()}.`)
+  console.log(`Gemini tokens (${label}): input ${call.inputTokens}, output ${call.outputTokens}, thinking ${call.thinkingTokens}, total ${call.totalTokens}; run total ${run.totalTokens}.`)
 }
 
 export function tokenBudgetError(error) { return /token budget would be exceeded/i.test(String(error?.message ?? error)) }

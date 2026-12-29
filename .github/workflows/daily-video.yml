@@ -21,7 +21,6 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_MODEL: gemini-3.1-flash-lite
       GEMINI_RUN_ID: ${{ github.run_id }}
-      GEMINI_MAX_RUN_TOKENS: '20000'
       VAAYA_API_KEY: ${{ secrets.VAAYA_API_KEY }}
       YOUTUBE_CLIENT_JSON: ${{ secrets.YOUTUBE_CLIENT_JSON }}
       YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
