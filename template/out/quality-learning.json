@@ -1,0 +1,24 @@
+{
+  "updatedAt": "2026-12-29T20:46:51.123Z",
+  "analyticsThrough": "2026-12-26",
+  "eligibleVideos": 0,
+  "confidence": "low",
+  "revenueAvailable": false,
+  "currency": null,
+  "baseline": {
+    "medianViews": 0,
+    "medianEngagedViews": 0,
+    "medianEngagedViewRate": 0,
+    "medianViewsPerDay": 0,
+    "medianAverageViewPercentage": 0,
+    "medianAverageViewDuration": 0,
+    "medianSubscribersGained": 0,
+    "medianEstimatedRevenueUsd": 0,
+    "medianRevenuePerDayUsd": 0,
+    "medianEstimatedUsdPerThousandViews": 0
+  },
+  "higherPerformers": [],
+  "lowerPerformers": [],
+  "recentVideos": [],
+  "guidance": "Evidence is too small or sparse for reliable performance patterns. Revenue data is unavailable; do not assume views equal income. Keep improving story clarity and visual variety without claiming a winning formula or overfitting."
+}
