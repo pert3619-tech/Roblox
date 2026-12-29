@@ -5,6 +5,7 @@ out/*
 !out/story-history.json
 !out/video-performance.json
 !out/quality-learning.json
+!out/visual-guidance.json
 stills/
 voice/
 .env

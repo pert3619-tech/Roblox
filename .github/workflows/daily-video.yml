@@ -57,7 +57,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          for file in template/out/story-history.json template/out/video-performance.json template/out/quality-learning.json; do
+          for file in template/out/story-history.json template/out/video-performance.json template/out/quality-learning.json template/out/visual-guidance.json; do
             if [ -f "$file" ]; then git add "$file"; fi
           done
           if ! git diff --cached --quiet; then
