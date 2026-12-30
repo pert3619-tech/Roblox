@@ -26,7 +26,9 @@ if (width && height && (width / height > 0.58 || width / height < 0.53)) errors.
 if (fps != null && fps < 59) errors.push(`The rendered frame rate is ${fps} fps; expected 60 fps.`)
 if (!hasAudio) errors.push('The MP4 has no audio stream.')
 
-const analysis = spawnSync(ffmpeg, ['-hide_banner', '-i', videoPath, '-vf', 'blackdetect=d=2.5:pix_th=0.98', '-af', 'volumedetect', '-f', 'null', '-'], { encoding: 'utf8', timeout: 180_000, maxBuffer: 8 * 1024 * 1024 })
+// pix_th is the fraction of each pixel's maximum luma considered black. 0.98
+// classified almost every ordinary pixel as black; use a conventional 10% cutoff.
+const analysis = spawnSync(ffmpeg, ['-hide_banner', '-i', videoPath, '-vf', 'blackdetect=d=2.5:pix_th=0.10', '-af', 'volumedetect', '-f', 'null', '-'], { encoding: 'utf8', timeout: 180_000, maxBuffer: 8 * 1024 * 1024 })
 const analysisText = analysis.stderr ?? ''
 if (analysis.error || analysis.status !== 0) errors.push(`FFmpeg could not decode the complete video: ${(analysis.stderr || analysis.error?.message || 'unknown error').slice(0, 500)}`)
 const blackDuration = [...analysisText.matchAll(/black_duration:([\d.]+)/g)].reduce((sum, match) => sum + Number(match[1]), 0)
