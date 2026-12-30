@@ -5,6 +5,24 @@
       "startedAt": "2026-12-29T20:46:50.496Z",
       "capTokens": null,
       "calls": []
+    },
+    {
+      "runId": "52776452209",
+      "startedAt": "2026-12-30T15:04:28.873Z",
+      "capTokens": null,
+      "calls": [
+        {
+          "label": "story generation",
+          "model": "gemini-3.1-flash-lite",
+          "at": "2026-12-30T15:04:34.469Z",
+          "inputTokens": 2430,
+          "outputTokens": 1420,
+          "thinkingTokens": 0,
+          "totalTokens": 3850
+        }
+      ],
+      "totalTokens": 3850,
+      "remainingTokens": null
     }
   ]
 }
