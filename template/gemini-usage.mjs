@@ -28,9 +28,19 @@ export function beginGeminiRun(id = runId()) {
 }
 
 export async function countGeminiInput(model, apiKey, payload) {
+  const contents = structuredClone(payload.contents ?? [])
+  const systemText = payload.systemInstruction?.parts?.map((part) => part.text ?? '').filter(Boolean).join('\n')
+  if (systemText) {
+    if (!contents.length) contents.push({ role: 'user', parts: [{ text: systemText }] })
+    else {
+      const first = contents[0]
+      if (Array.isArray(first.parts)) first.parts.unshift({ text: systemText })
+      else contents[0] = { role: 'user', parts: [{ text: systemText }, { text: JSON.stringify(first) }] }
+    }
+  }
   const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:countTokens`, {
     method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
-    body: JSON.stringify({ contents: payload.contents, ...(payload.systemInstruction ? { systemInstruction: payload.systemInstruction } : {}) }),
+    body: JSON.stringify({ contents }),
     signal: AbortSignal.timeout(60_000),
   })
   const text = await response.text()
