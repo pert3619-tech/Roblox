@@ -46,6 +46,15 @@ jobs:
       - name: Start today's video run if the schedule missed it
         run: |
           today=$(TZ=Europe/Istanbul date +%F)
+          hour=$(TZ=Europe/Istanbul date +%H)
+          if [ "$hour" -lt 17 ]; then
+            echo "Waiting until 17:00 Europe/Istanbul before checking for a missed 16:15 run."
+            exit 0
+          fi
+          if [ -f template/out/video-performance.json ] && node -e "const fs=require('fs'); const rows=JSON.parse(fs.readFileSync('template/out/video-performance.json','utf8').replace(String.fromCharCode(0xfeff),'')); const parts=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(d)); const day=d=>{const p=parts(d);return p.find(x=>x.type==='year').value+'-'+p.find(x=>x.type==='month').value+'-'+p.find(x=>x.type==='day').value}; process.exit(Array.isArray(rows)&&rows.some(x=>x.videoId&&x.uploadedAt&&day(x.uploadedAt)===day(Date.now()))?0:1)"; then
+            echo "Today's video is already uploaded; no replacement run is needed."
+            exit 0
+          fi
           runs=$(gh run list --workflow daily-video.yml --branch "${GITHUB_REF_NAME}" --limit 10 --json createdAt --jq '.[] | .createdAt')
           found=false
           while read -r created_at; do

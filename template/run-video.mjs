@@ -24,9 +24,19 @@ function run(args) {
 
 try {
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z')
+  const istanbulDay = (value) => {
+    const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date(value))
+    return `${parts.find((part) => part.type === 'year').value}-${parts.find((part) => part.type === 'month').value}-${parts.find((part) => part.type === 'day').value}`
+  }
   if (process.env.GITHUB_RUN_ID) {
     let archive = []
-    try { archive = JSON.parse(fs.readFileSync(path.join(root, 'out', 'video-performance.json'), 'utf8')) } catch {}
+    try { archive = JSON.parse(fs.readFileSync(path.join(root, 'out', 'video-performance.json'), 'utf8').replace(/^\uFEFF/, '')) } catch {}
+    const today = istanbulDay(Date.now())
+    if (Array.isArray(archive) && archive.some((entry) => entry.videoId && entry.uploadedAt && istanbulDay(entry.uploadedAt) === today)) {
+      console.log(`A video was already uploaded today in Europe/Istanbul (${today}); skipping a duplicate daily generation.`)
+      if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'skip_upload=true\n')
+      process.exit(0)
+    }
     if (Array.isArray(archive) && archive.some((entry) => entry.workflowRunId === process.env.GITHUB_RUN_ID && entry.videoId)) {
       console.log(`GitHub Actions run ${process.env.GITHUB_RUN_ID} already has an uploaded video; skipping generation and upload.`)
       process.exit(0)

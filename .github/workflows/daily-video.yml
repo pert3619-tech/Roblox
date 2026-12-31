@@ -29,6 +29,8 @@ jobs:
     steps:
       - name: Check out project
         uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v6
@@ -44,12 +46,14 @@ jobs:
           npx puppeteer browsers install chrome
 
       - name: Generate, voice, and render the video
+        id: generate
         working-directory: template
         env:
           PUPPETEER_CACHE_DIR: ${{ runner.temp }}/puppeteer
         run: node run-video.mjs
 
       - name: Generate metadata and schedule the YouTube upload
+        if: steps.generate.outputs.skip_upload != 'true'
         working-directory: template
         run: node upload-generated.mjs
 
