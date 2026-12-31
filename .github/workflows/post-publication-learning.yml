@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  actions: read
+  actions: write
   contents: write
 
 concurrency:
@@ -42,6 +42,23 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: 24
+
+      - name: Start today's video run if the schedule missed it
+        run: |
+          today=$(TZ=Europe/Istanbul date +%F)
+          runs=$(gh run list --workflow daily-video.yml --branch "${GITHUB_REF_NAME}" --limit 10 --json createdAt --jq '.[] | .createdAt')
+          found=false
+          while read -r created_at; do
+            [ -n "$created_at" ] || continue
+            run_day=$(TZ=Europe/Istanbul date -d "$created_at" +%F)
+            if [ "$run_day" = "$today" ]; then found=true; break; fi
+          done <<< "$runs"
+          if [ "$found" = false ]; then
+            echo "No daily video run exists for $today in Europe/Istanbul; starting one now."
+            gh workflow run daily-video.yml --ref "${GITHUB_REF_NAME}"
+          else
+            echo "A daily video run already exists for $today in Europe/Istanbul."
+          fi
 
       - name: Find the previous daily video run
         id: previous
