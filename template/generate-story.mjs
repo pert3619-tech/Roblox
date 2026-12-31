@@ -76,10 +76,11 @@ function chooseRooms(history, mode) {
 const words = (beats) => beats.reduce((n, b) => n + b.line.trim().split(/\s+/).filter(Boolean).length, 0)
 const storyFingerprint = (beats) => crypto.createHash('sha256').update(beats.map((b) => String(b.line ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()).join('|')).digest('hex')
 
-function validate(data, recentTitles, phaseOrder, recentFingerprints) {
+function validate(data, recentTitles, phaseOrder, recentFingerprints, allowedItems) {
   if (!data || typeof data.title !== 'string' || !data.title.trim()) throw new Error('Missing story title.')
   if (!['town-rule', 'deception', 'choice'].includes(data.mode)) throw new Error('Choose one reference story mode.')
   if (!Object.hasOwn(objects, data.item)) throw new Error('Unsupported magic object.')
+  if (!allowedItems.includes(data.item)) throw new Error(`The ${data.item} was used recently; choose a different central object from: ${allowedItems.join(', ')}.`)
   if (!Array.isArray(data.beats) || data.beats.length !== 24) throw new Error(`Expected 24 story beats; got ${data.beats?.length ?? 0}.`)
   const aliases = {
     backpack: ['banana basket', 'school bag', 'book bag', 'rucksack', 'basket', 'banana bag', 'banana'],
@@ -168,7 +169,7 @@ function validate(data, recentTitles, phaseOrder, recentFingerprints) {
   if (/(roblox|youtube|tiktok|instagram|minecraft|fortnite)/i.test(`${data.title} ${data.beats.map((b) => b.line).join(' ')}`)) throw new Error('A platform or game brand appeared in the story.')
 }
 
-async function askGemini(places, mode, phaseOrder, recentTitles, recentPremises, correction = '') {
+async function askGemini(places, mode, phaseOrder, recentTitles, recentPremises, allowedItems, recentItems, correction = '') {
   if (!apiKey) throw new Error('GEMINI_API_KEY is missing from template/.env.')
   const placeList = places.map((p, i) => `${i + 1}: ${p.name} (${p.build}), lines ${i * 8 + 1}-${(i + 1) * 8}`).join('\n')
   const phaseGuide = phaseOrder.map((phase, i) => `${i + 1}. ${phase}`).join('\n')
@@ -182,7 +183,7 @@ async function askGemini(places, mode, phaseOrder, recentTitles, recentPremises,
     : mode === 'deception'
       ? 'Visual mode: bright social comedy. Establish the rule wide, then use distinct prop evidence, expressive close reactions, and a clear reveal. Keep color bright and the main prop readable.'
       : 'Visual mode: two-choice challenge. Open with both labeled choices together, then use one wide establishing view per option, distinct action shots, close reactions, and a final payoff.'
-  const prompt = `Invent a genuinely new English story from scratch for a family audience. Do not adapt, paraphrase, or continue an earlier story. The selected visual format is ${mode}; use its visual framing while inventing a fresh plot. Town-rule means a strange rule with a visible consequence; deception means a convincing fake-out and reveal; choice means two options tested in clearly different ways. These are presentation formats, not fixed plots: vary the setting, character goals, relationships, source of conflict, cause-and-effect mechanism, funny moments, dialogue, and payoff. Do not force the same rescue, secret, friendship, three-attempt, or object-centered premise into every story. Choose one drawable central object from this list when useful: ${Object.keys(objects).join(', ')}. The story may instead center on a place, a character's goal, a social misunderstanding, or an unusual event; do not make a listed object the premise by default. Use a clear visual mechanism that the scene renderer can show. Keep names and story details consistent. Do not mention a game, platform, brand or real person. No injury, gore or swearing. Reusable framing phrases such as "In This Town" or similar hooks are allowed and can appear in many different videos; vary the actual characters, problem, events, dialogue, and ending. Avoid repeating an exact title or the same underlying story, not a familiar phrase. Recent titles: ${recentTitles.join(' | ') || 'none'}. Recent story premises (for plot comparison only): ${recentPremises.join(' || ') || 'none yet'}.\n${performanceGuidance}
+  const prompt = `Invent a genuinely new English story from scratch for a family audience. Do not adapt, paraphrase, or continue an earlier story. The selected visual format is ${mode}; use its visual framing while inventing a fresh plot. Town-rule means a strange rule with a visible consequence; deception means a convincing fake-out and reveal; choice means two options tested in clearly different ways. These are presentation formats, not fixed plots: vary the setting, character goals, relationships, source of conflict, cause-and-effect mechanism, funny moments, dialogue, and payoff. Do not force the same rescue, secret, friendship, three-attempt, or object-centered premise into every story. If a central object helps, choose exactly one from this allowed list: ${allowedItems.join(', ')}. Avoid recent central objects: ${recentItems.join(', ') || 'none'}. Do not use a synonym or variant of a recent central object. The story may instead center on a place, a character's goal, a social misunderstanding, or an unusual event; do not make a listed object the premise by default. Use a clear visual mechanism that the scene renderer can show. Keep names and story details consistent. Do not mention a game, platform, brand or real person. No injury, gore or swearing. Reusable framing phrases such as "In This Town" or similar hooks are allowed and can appear in many different videos; vary the actual characters, problem, events, dialogue, and ending. Avoid repeating an exact title or the same underlying story, not a familiar phrase. Recent titles: ${recentTitles.join(' | ') || 'none'}. Recent story premises (for plot comparison only): ${recentPremises.join(' || ') || 'none yet'}.\n${performanceGuidance}
 Use the numbered phase list as a loose event progression, not a requirement to repeat familiar jokes or premises. Give each event new information or a changed situation. Never make all lines descriptions of travel. Include short quoted dialogue from a friend or adult in at least three beats; make the speaking character the subject of that beat.
 Follow this visual direction while inventing new characters, dialogue, props, and events. Never reuse a sample's wording or scene sequence. ${visualBrief}
 The top-level mode field must be exactly "${mode}". The stable cast keys are narrator (a kid telling the story), teacher, principal and friend. Keep those identities consistent. Locations, in order:
@@ -288,6 +289,8 @@ const ledger = readJson(historyFile, [])
 const titles = [...ledger.map((x) => x.title), base.title].filter(Boolean).slice(-20)
 const recentPremises = ledger.slice(-5).map((x) => x.premise).filter(Boolean)
 const recentFingerprints = ledger.map((x) => x.fingerprint).filter(Boolean)
+const recentItems = ledger.slice(-3).map((x) => x.item).filter((x) => Object.hasOwn(objects, x))
+const allowedItems = Object.keys(objects).filter((item) => !recentItems.includes(item))
 const historyPath = process.env.FK_HISTORY || path.join(os.homedir(), 'roblox-shorts', 'history.json')
 const recent = readJson(historyPath, [])
   const modes = ['town-rule', 'deception', 'choice']
@@ -298,7 +301,7 @@ console.log(`Gemini ${model}: generating a fresh English ${mode} story from the 
 let result, problem
 const phaseOrder = phaseOrders[mode][crypto.randomInt(phaseOrders[mode].length)]
 for (let i = 1; i <= 5; i++) {
-  try { result = await askGemini(places, mode, phaseOrder, titles, recentPremises, problem); validate(result, titles, phaseOrder, recentFingerprints); break }
+  try { result = await askGemini(places, mode, phaseOrder, titles, recentPremises, allowedItems, recentItems, problem); validate(result, titles, phaseOrder, recentFingerprints, allowedItems); break }
   catch (e) { if (e.retryable === false || tokenBudgetError(e)) throw e; problem = e.message; result = null; if (i < 5) console.log(`Story draft ${i} needs another pass: ${problem}`) }
 }
 if (!result) throw new Error(`Could not generate a fresh story after five attempts: ${problem}`)
