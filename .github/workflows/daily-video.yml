@@ -53,12 +53,12 @@ jobs:
         working-directory: template
         run: node upload-generated.mjs
 
-      - name: Preserve story and performance learning for the next run
+      - name: Preserve story and upload records
         if: always()
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          for file in template/out/story-history.json template/out/video-performance.json template/out/quality-learning.json template/out/visual-guidance.json template/out/gemini-usage.json template/out/video-quality.json; do
+          for file in template/out/story-history.json template/out/video-performance.json template/out/gemini-usage.json template/out/video-quality.json; do
             if [ -f "$file" ]; then git add "$file"; fi
           done
           if ! git diff --cached --quiet; then

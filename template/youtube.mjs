@@ -196,6 +196,23 @@ async function authorizedGet(url, access) {
   return data
 }
 
+export async function getYouTubeVideoStatus(videoId) {
+  if (!videoId) throw new Error('YouTube video ID is required.')
+  const access = await accessToken()
+  const url = new URL('https://www.googleapis.com/youtube/v3/videos')
+  url.searchParams.set('part', 'status,snippet')
+  url.searchParams.set('id', videoId)
+  const data = await authorizedGet(url, access)
+  const video = data.items?.[0]
+  if (!video) return null
+  return {
+    videoId: video.id,
+    privacyStatus: video.status?.privacyStatus ?? 'unknown',
+    publishAt: video.status?.publishAt ?? null,
+    title: video.snippet?.title ?? '',
+  }
+}
+
 export async function getVideoAnalytics({ days = 90, lagDays = 3 } = {}) {
   const access = await accessToken()
   const token = readJsonSecret('YOUTUBE_TOKEN_JSON') ?? readJson(TOKEN)

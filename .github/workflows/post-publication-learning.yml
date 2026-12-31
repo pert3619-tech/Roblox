@@ -1,0 +1,70 @@
+name: Improve prompts from published video results
+
+on:
+  schedule:
+    - cron: '15 0 * * *'
+      timezone: Europe/Istanbul
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: post-publication-learning
+  cancel-in-progress: false
+
+jobs:
+  learn-from-published-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: gemini-3.1-flash-lite
+      YOUTUBE_CLIENT_JSON: ${{ secrets.YOUTUBE_CLIENT_JSON }}
+      YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Find the previous daily video run
+        id: previous
+        run: |
+          runs=$(gh run list --workflow daily-video.yml --branch "${GITHUB_REF_NAME}" --status success --limit 3 --json databaseId,number --jq '.[] | "\(.databaseId) \(.number)"')
+          if [ -z "$runs" ]; then
+            echo 'No successful daily video run is available for review.'
+            exit 0
+          fi
+          while read -r run_id run_number; do
+            [ -n "$run_id" ] || continue
+            echo "Downloading published-review candidate from run $run_id."
+            gh run download "$run_id" --name "generated-short-$run_number" --dir "template/out/published-review/$run_id" || true
+          done <<< "$runs"
+
+      - name: Confirm publication, then learn for future prompts
+        working-directory: template
+        run: |
+          if [ ! -d out/published-review ]; then
+            echo 'No rendered video artifact found; skipping prompt learning.'
+            exit 0
+          fi
+          node post-publication-learning.mjs out/published-review
+
+      - name: Save prompt guidance for the next video
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for file in template/out/video-performance.json template/out/quality-learning.json template/out/visual-guidance.json template/out/gemini-usage.json; do
+            if [ -f "$file" ]; then git add "$file"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update prompt guidance from published videos'
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

@@ -35,8 +35,6 @@ try {
   process.env.GEMINI_RUN_ID ||= process.env.GITHUB_RUN_ID || `local-${stamp}`
   beginGeminiRun(process.env.GEMINI_RUN_ID)
   const output = path.join('out', `roblox-story-${stamp}.mp4`)
-  console.log('0/4 YouTube performans verisi alınıyor...')
-  await run(['analytics-learning.mjs', 'update'])
   console.log('1/4 Gemini yeni İngilizce hikâye yazıyor...')
   await run(['generate-story.mjs'])
   console.log('\n2/4 İngilizce anlatım ücretsiz sesle hazırlanıyor...')
@@ -49,11 +47,9 @@ try {
   const renderRes = Number(process.env.FK_RENDER_RES)
   if ([540, 720].includes(renderRes)) renderArgs.push('--res', String(renderRes))
   await run(renderArgs)
-  console.log('\n5/6 Render edilen video teknik kalite kontrolünden geçiyor...')
+  console.log('\n5/5 Render edilen video teknik kalite kontrolünden geçiyor...')
   await run(['qa-video.mjs', output])
   fs.copyFileSync(path.join(root, 'story.json'), path.join(root, `${output}.story.json`))
-  console.log('\n6/6 Gemini videoyu düşük token bütçesiyle inceliyor ve sonraki promptu iyileştiriyor...')
-  await run(['review-video.mjs', output])
   console.log(`\nBitti: ${path.resolve(root, output)}`)
 } catch (error) {
   console.error(`\nVideo oluşturulamadı: ${error.message}`)
