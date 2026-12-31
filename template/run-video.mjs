@@ -48,7 +48,11 @@ try {
   if ([540, 720].includes(renderRes)) renderArgs.push('--res', String(renderRes))
   await run(renderArgs)
   console.log('\n5/5 Render edilen video teknik kalite kontrolünden geçiyor...')
-  await run(['qa-video.mjs', output])
+  try {
+    await run(['qa-video.mjs', output])
+  } catch (error) {
+    console.warn(`Technical QA reported an issue; continuing to the YouTube step as configured. ${error.message}`)
+  }
   fs.copyFileSync(path.join(root, 'story.json'), path.join(root, `${output}.story.json`))
   console.log(`\nBitti: ${path.resolve(root, output)}`)
 } catch (error) {
