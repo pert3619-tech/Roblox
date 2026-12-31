@@ -65,7 +65,7 @@ async function review(file, story) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`
   const payload = {
     contents: [{ role: 'user', parts: [
-      { file_data: { mime_type: 'video/mp4', file_uri: file.uri }, media_processing: 'STATIC', video_metadata: { fps: 0.5, content_layers: ['FRAMES'] }, media_resolution: 'low' },
+      { file_data: { mime_type: 'video/mp4', file_uri: file.uri }, media_processing: 'STATIC', video_metadata: { fps: 0.25, content_layers: ['FRAMES'] }, media_resolution: 'low' },
       { text: prompt },
     ] }],
     generationConfig: { responseMimeType: 'application/json', temperature: 0.25, maxOutputTokens: 280 },

@@ -4,12 +4,16 @@ import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
 const reportFile = path.join(root, 'out', 'gemini-usage.json')
-const read = () => { try { return JSON.parse(fs.readFileSync(reportFile, 'utf8')) } catch { return { runs: [] } } }
+const read = () => { try { return JSON.parse(fs.readFileSync(reportFile, 'utf8').replace(/^\uFEFF/, '')) } catch { return { runs: [] } } }
 const runId = () => process.env.GEMINI_RUN_ID || process.env.GITHUB_RUN_ID || `local-${new Date().toISOString().slice(0, 10)}`
-const cap = () => {
-  const value = Number(process.env.GEMINI_MAX_RUN_TOKENS)
-  return Number.isFinite(value) && value > 0 ? value : Infinity
+const learningCap = () => {
+  const value = Number(process.env.GEMINI_MAX_LEARNING_TOKENS ?? 6000)
+  return Number.isFinite(value) && value > 0 ? value : 6000
 }
+const learningUsed = (data, since = Date.now() - 24 * 60 * 60 * 1000) => (data.runs ?? [])
+  .flatMap((run) => run.calls ?? [])
+  .filter((call) => call.label === 'video review' && Date.parse(call.at) >= since)
+  .reduce((sum, call) => sum + Number(call.totalTokens ?? 0), 0)
 
 function save(data) {
   fs.mkdirSync(path.dirname(reportFile), { recursive: true })
@@ -22,9 +26,9 @@ export function beginGeminiRun(id = runId()) {
   const data = read()
   data.runs ??= []
   data.runs = data.runs.filter((run) => run.runId !== String(id))
-  data.runs.push({ runId: String(id), startedAt: new Date().toISOString(), capTokens: Number.isFinite(cap()) ? cap() : null, calls: [] })
+  data.runs.push({ runId: String(id), startedAt: new Date().toISOString(), capTokens: null, calls: [] })
   save(data)
-  console.log(`Gemini usage tracking started${Number.isFinite(cap()) ? ` (cap ${cap().toLocaleString()} tokens)` : ' (no run-level token cap)'}.`)
+  console.log('Gemini usage tracking started (production generation has no token cap).')
 }
 
 export async function countGeminiInput(model, apiKey, payload) {
@@ -57,11 +61,12 @@ export async function countGeminiInput(model, apiKey, payload) {
 
 export function assertGeminiBudget(label, inputTokens, outputReserve = 0, futureReserve = 0) {
   const data = read()
-  const run = [...(data.runs ?? [])].reverse().find((entry) => entry.runId === runId())
-  const used = (run?.calls ?? []).reduce((sum, call) => sum + Number(call.totalTokens ?? call.inputTokens + call.outputTokens ?? 0), 0)
+  const limited = label === 'video review'
+  const cap = limited ? learningCap() : Infinity
+  const used = limited ? learningUsed(data) : 0
   const projected = used + inputTokens + outputReserve + futureReserve
-  if (Number.isFinite(cap()) && projected > cap()) throw new Error(`Gemini token budget would be exceeded before ${label}: used ${used}, request up to ${inputTokens + outputReserve}, reserved ${futureReserve}, cap ${cap()}.`)
-  console.log(`Gemini usage estimate (${label}): ${inputTokens} input + up to ${outputReserve} output${Number.isFinite(cap()) ? `; projected ${projected}/${cap()} tokens` : '; no run-level cap'}.`)
+  if (projected > cap) throw new Error(`Gemini learning token budget would be exceeded before ${label}: used ${used} in the last 24 hours, request up to ${inputTokens + outputReserve}, reserved ${futureReserve}, cap ${cap}.`)
+  console.log(`Gemini usage estimate (${label}): ${inputTokens} input + up to ${outputReserve} output${limited ? `; projected ${projected}/${cap} learning tokens over 24 hours` : '; production generation has no token cap'}.`)
 }
 
 export function recordGeminiUsage(label, model, usage = {}, fallback = {}) {
@@ -69,7 +74,7 @@ export function recordGeminiUsage(label, model, usage = {}, fallback = {}) {
   data.runs ??= []
   let run = [...data.runs].reverse().find((entry) => entry.runId === runId())
   if (!run) {
-    run = { runId: runId(), startedAt: new Date().toISOString(), capTokens: Number.isFinite(cap()) ? cap() : null, calls: [] }
+    run = { runId: runId(), startedAt: new Date().toISOString(), capTokens: null, calls: [] }
     data.runs.push(run)
   }
   const call = {
@@ -83,7 +88,13 @@ export function recordGeminiUsage(label, model, usage = {}, fallback = {}) {
   if (!Number(usage.totalTokenCount)) call.estimated = true
   run.calls.push(call)
   run.totalTokens = run.calls.reduce((sum, item) => sum + item.totalTokens, 0)
-  run.remainingTokens = Number.isFinite(cap()) ? Math.max(0, cap() - run.totalTokens) : null
+  if (label === 'video review') {
+    run.learningCapTokens = learningCap()
+    run.learningTokensLast24Hours = learningUsed(data)
+    run.learningTokensRemaining = Math.max(0, learningCap() - run.learningTokensLast24Hours)
+  } else {
+    run.remainingTokens = null
+  }
   save(data)
   console.log(`Gemini tokens (${label}): input ${call.inputTokens}, output ${call.outputTokens}, thinking ${call.thinkingTokens}, total ${call.totalTokens}; run total ${run.totalTokens}.`)
 }

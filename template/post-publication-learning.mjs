@@ -55,10 +55,24 @@ try {
 
   const { record, status, videoPath } = published
   console.log(`Confirmed public on YouTube: ${status.title || record.title} (${record.videoId}).`)
-  const analytics = await run('analytics-learning.mjs', ['update'])
-  if (!analytics.ok) console.warn(`Channel analytics learning did not finish (${analytics.message}); publication is unaffected.`)
-  const visual = await run('review-video.mjs', [path.relative(root, videoPath)])
-  if (!visual.ok) console.warn(`Video quality prompt review did not finish (${visual.message}); publication is unaffected.`)
+  const qualityFile = path.join(out, 'quality-learning.json')
+  const learning = readJson(qualityFile, {})
+  const lastAnalytics = Date.parse(learning.updatedAt ?? '')
+  if (!Number.isFinite(lastAnalytics) || Date.now() - lastAnalytics >= 24 * 60 * 60 * 1000) {
+    const analytics = await run('analytics-learning.mjs', ['update'])
+    if (!analytics.ok) console.warn(`Channel analytics learning did not finish (${analytics.message}); publication is unaffected.`)
+  } else {
+    console.log('Channel analytics were refreshed within the last 24 hours; skipping a duplicate request.')
+  }
+
+  const visualFile = path.join(out, 'visual-guidance.json')
+  const visualGuidance = readJson(visualFile, {})
+  if (visualGuidance.source === record.file) {
+    console.log(`Visual prompt guidance already includes ${record.file}; skipping a duplicate review.`)
+  } else {
+    const visual = await run('review-video.mjs', [path.relative(root, videoPath)])
+    if (!visual.ok) console.warn(`Video quality prompt review did not finish (${visual.message}); publication is unaffected.`)
+  }
 } catch (error) {
   console.warn(`Post-publication learning unavailable; publication is unaffected. ${error.message}`)
 }

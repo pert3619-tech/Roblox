@@ -2,7 +2,7 @@ name: Improve prompts from published video results
 
 on:
   schedule:
-    - cron: '15 0 * * *'
+    - cron: '15 * * * *'
       timezone: Europe/Istanbul
   workflow_dispatch:
 
@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: post-publication-learning
+  group: roblox-automation
   cancel-in-progress: false
 
 jobs:
@@ -21,6 +21,7 @@ jobs:
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_MODEL: gemini-3.1-flash-lite
+      GEMINI_MAX_LEARNING_TOKENS: '6000'
       YOUTUBE_CLIENT_JSON: ${{ secrets.YOUTUBE_CLIENT_JSON }}
       YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
       GH_TOKEN: ${{ github.token }}
