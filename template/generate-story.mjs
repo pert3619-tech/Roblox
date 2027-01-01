@@ -133,7 +133,7 @@ function validate(data, recentTitles, phaseOrder, recentFingerprints, allowedIte
     b.line = b.line.replace(/\s+/g, ' ').trim()
     if (!castIds.includes(b.subject)) b.subject = 'narrator'
     b.action = typeof b.action === 'string' ? b.action.replace(/\s+/g, ' ').trim().slice(0, 180) : ''
-    if (b.action.length < 8) b.action = `${b.subject} reacts to the visible event.`
+    if (b.action.length < 14 || /^(?:\w+\s+)?(?:reacts?|looks?|points?|moves?|acts?)\s*(?:to the visible event)?[.!]?$/i.test(b.action)) b.action = b.line
     b.thing = typeof b.thing === 'string' ? b.thing.toLowerCase().replace(/[^a-z0-9 -]/g, '').replace(/\s+/g, ' ').trim().slice(0, 48) : ''
     const stem = (word) => word.endsWith('ies') ? `${word.slice(0, -3)}y` : /(ches|shes|xes|zes|sses)$/.test(word) ? word.slice(0, -2) : word.replace(/s$/, '')
     const lineTokens = new Set((b.line.toLowerCase().match(/[a-z0-9]+/g) ?? []).map(stem))
@@ -203,7 +203,7 @@ The top-level mode field must be exactly "${mode}". The stable cast keys are nar
 ${placeList}
 Return only one JSON object with exactly these top-level fields: title (string), mode (string), item (string), keys (array of strings), and beats (array of objects). Return exactly 24 beats in the exact phase order below. Every beat must contain phase, line, subject, action, and thing as strings. The phase field on every beat must match its numbered phase. Do not omit, merge, reorder, or repeat a phase:
 ${phaseGuide}
-Write 110-225 words total, most lines 5-10 words. Each phase is a different event, not a paraphrase of a previous one. Use varied sentence openings and verbs; don't repeat a single central object action through several beats. Include short direct dialogue from a friend or adult in at least three lines; make the quoted speaker the subject. Each beat has five fields: phase, line, subject (one cast key), action (one visible action performed by that subject only), thing (one concrete object or setting feature visible in this beat). Do not describe other people in the action.` + (correction ? `\nPrevious draft failed validation: ${correction}. Correct it and return a complete new JSON object.` : '')
+Write 110-225 words total, most lines 5-10 words. Each phase is a different event, not a paraphrase of a previous one. Use varied sentence openings and verbs; don't repeat a single central object action through several beats. Include short direct dialogue from a friend or adult in at least three lines; make the quoted speaker the subject. Each beat has five fields: phase, line, subject (one cast key), action (a complete, specific, visible action performed by that subject only, at least four words), thing (one concrete object or setting feature visible in this beat). Do not use a one-word action or generic phrases such as reacts, looks, or points alone. Do not describe other people in the action.` + (correction ? `\nPrevious draft failed validation: ${correction}. Correct it and return a complete new JSON object.` : '')
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`
   const payload = {
     systemInstruction: { parts: [{ text: 'Return only one valid JSON object with the exact fields requested by the user prompt. Do not use markdown or add explanations.' }] },

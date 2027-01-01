@@ -155,15 +155,20 @@ export function directedCam(d, scene, c, { camera = 'front', frame = 'medium', o
       look = me.clone().lerp(new T.Vector3(src.x, me.y - 1.2 * s, src.z), 0.35); keep = keep.filter((o) => o !== veh); others = [] } } }
   // the engine's guarantee: nobody stands between the lens and the face the shot is about. Blocked (across a table, the
   // other person is in the way): the camera slides round the subject on an arc to the nearest clear view, same distance
-  if (camera !== 'over' && camera !== 'two') { const people = []; scene.traverse((o) => { if (o.userData.castRoot && o !== c.root && o.visible) people.push(o) })
-    const rc = new T.Raycaster(), clear = (p) => { const dir = head.clone().sub(p), len = dir.length(); rc.set(p, dir.normalize()); rc.far = len - 0.6; return !rc.intersectObjects(people, true).length }
+  if (camera !== 'over' && camera !== 'two') { const blockers = new Set(), kept = new Set(keep)
+    scene.traverse((o) => { if (o.userData.castRoot && o !== c.root && o.visible) blockers.add(o) })
+    scene.traverse((o) => { if ((!o.userData.vehicle && !o.userData.parked) || !o.visible) return
+      for (let p = o.parent; p; p = p.parent) if (p.userData.vehicle || p.userData.parked) return
+      for (let p = o; p; p = p.parent) if (kept.has(p)) return
+      blockers.add(o) })
+    const rc = new T.Raycaster(), clear = (p) => { const dir = head.clone().sub(p), len = dir.length(); rc.set(p, dir.normalize()); rc.near = 0.4; rc.far = len - 0.6; return !rc.intersectObjects([...blockers], true).length }
     if (!clear(pos)) { const off = pos.clone().sub(head); for (const da of [25, -25, 45, -45, 65, -65, 90, -90]) { const p2 = head.clone().add(off.clone().applyAxisAngle(new T.Vector3(0, 1, 0), D(da))); if (clear(p2)) { pos = p2; break } } } }
   // the engine's guarantee: everyone the shot lists ("who") is in the picture. The lens backs off along its own line
   // until every head (and the body below it) fits inside the frame's width with a margin (a vertical frame is narrow)
   const keepPts = (walk ? path.map((p) => new T.Vector3(p.x, head.y, p.z)) : []).concat(keep.filter((o) => { if (o?.visible === false) return false; for (let q = o?.parent; q; q = q.parent) if (q.userData?.castRoot || q.userData?.person) return false; return true }).flatMap((o) => { const b = new T.Box3().setFromObject(o); if (b.isEmpty()) return []; return [b.getCenter(new T.Vector3()), b.min.clone(), b.max.clone(), ...((o.userData?.path && o.userData.path[0].distanceTo(o.userData.path[1]) <= 12) ? o.userData.path : []).map((q) => new T.Vector3(q.x, b.getCenter(new T.Vector3()).y, q.z))]   /* a short trip (a ball, a pet): the whole route; a long one (a car driving past): the thing itself, followed (eased) */ }))   // the things the shot names (and a walk's start and end): whole, in the picture; a thing that travels in the shot (a car driving past): its whole route too
-  if (camera !== 'over' && (others.length || keepPts.length)) { const vf = frame === 'close' || frame === 'face' ? 34 : 42, asp = (globalThis.FK_CAMERA?.aspect || 9 / 16), half = Math.atan(Math.tan(D(vf / 2)) * asp) * 0.82
-    const heads = [head, ...others.map(steady), ...keepPts], fits = (p) => { const f = look.clone().sub(p).setY(0).normalize(), r = new T.Vector3(-f.z, 0, f.x); return heads.every((h) => { const v = h.clone().sub(p).setY(0); return Math.abs(Math.atan2(v.dot(r), Math.max(0.01, v.dot(f)))) <= half && v.dot(f) > 1 }) }
-    if (!fits(pos)) { const mid = heads.reduce((a2, h) => a2.add(h), new T.Vector3()).multiplyScalar(1 / heads.length), back = pos.clone().sub(mid).setY(0).normalize(); look = new T.Vector3(mid.x, look.y, mid.z)
+  if (camera !== 'over' && (others.length || keepPts.length)) { const vf = frame === 'close' || frame === 'face' ? 34 : 42, asp = (globalThis.FK_CAMERA?.aspect || 9 / 16), half = Math.atan(Math.tan(D(vf / 2)) * asp) * 0.82, vhalf = D(vf / 2) * 0.82
+    const heads = [head, ...others.map(steady), ...keepPts], fits = (p) => { const f = look.clone().sub(p).normalize(), r = new T.Vector3(-f.z, 0, f.x).normalize(), up = new T.Vector3().crossVectors(r, f).normalize(); return heads.every((h) => { const v = h.clone().sub(p), z = v.dot(f); return z > 1 && Math.abs(Math.atan2(v.dot(r), z)) <= half && Math.abs(Math.atan2(v.dot(up), z)) <= vhalf }) }
+    if (!fits(pos)) { const mid = heads.reduce((a2, h) => a2.add(h), new T.Vector3()).multiplyScalar(1 / heads.length), back = pos.clone().sub(mid).setY(0).normalize(); look = mid.clone()
       // continuous: the smallest step back that fits (not whole 1.2-stud steps, which jumped back and forth between frames as anything moved)
       const far = 24 * 1.2 * s, at = (t) => pos.clone().addScaledVector(back, t)
       if (fits(at(far))) { let lo = 0, hi = far; for (let it = 0; it < 18; it++) { const m = (lo + hi) / 2; if (fits(at(m))) hi = m; else lo = m } pos = at(hi) } else pos = at(far) } }
