@@ -138,7 +138,8 @@ function validate(data, recentTitles, phaseOrder, recentFingerprints, allowedIte
     const stem = (word) => word.endsWith('ies') ? `${word.slice(0, -3)}y` : /(ches|shes|xes|zes|sses)$/.test(word) ? word.slice(0, -2) : word.replace(/s$/, '')
     const lineTokens = new Set((b.line.toLowerCase().match(/[a-z0-9]+/g) ?? []).map(stem))
     const propTokens = b.thing.split(/\s+/).map(stem).filter(Boolean)
-    if (propTokens.length > 5 || !propTokens.every((word) => lineTokens.has(word))) b.thing = SCENE_PROP_WORDS.find((word) => lineTokens.has(stem(word))) ?? ''
+    const literalProp = propTokens.find((word) => SCENE_PROP_WORDS.includes(word) && lineTokens.has(word))
+    b.thing = literalProp ?? SCENE_PROP_WORDS.find((word) => lineTokens.has(stem(word))) ?? ''
   }
   const uniqueLines = new Set(data.beats.map((b) => b.line.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()))
   if (uniqueLines.size !== data.beats.length) throw new Error(`The draft still has repeated lines (${uniqueLines.size}/${data.beats.length} unique).`)
