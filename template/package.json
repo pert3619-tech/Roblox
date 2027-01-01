@@ -8,6 +8,7 @@
     "stills": "node render.mjs stills",
     "video": "node render.mjs video",
     "create-video": "node run-video.mjs",
+    "models:polyhaven": "node ph.mjs",
     "studio": "node studio.mjs",
     "ollama:check": "node ollama.mjs check",
     "ollama:models": "node ollama.mjs models",

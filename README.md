@@ -29,3 +29,15 @@ node ollama.mjs chat --model gemma4:12b "Bu fikri daha komik hale getir"
 ## Video üretimi
 
 Ollama hikâye fikri ve metni üretmek için kullanılabilir. Üretilen içerik, render öncesi `story.json` içindeki proje planına aktarılmalı; sahne ve video akışı mevcut `plan-scene.mjs` ve `render.mjs` komutlarıyla yürür. Ollama bağlantısı render motorunun çalışması için zorunlu değildir.
+
+## Poly Haven 3D models
+
+Story props can be matched against Poly Haven automatically during scene planning. Models are fetched at 1k resolution and cached under `template/models/polyhaven/`; no API key is needed. To browse or fetch a model manually, run these commands from `template/`:
+
+```powershell
+node ph.mjs search trophy
+node ph.mjs get <asset-id>
+node ph.mjs list
+```
+
+Poly Haven assets are CC0. The Studio notes that generated scenes may use Poly Haven models.

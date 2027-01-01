@@ -261,7 +261,7 @@ const LISTEN = { happy: ['laugh', 'clap', 'nod'], shock: ['recoil', 'recoil', 'n
 const hashOf = (...xs) => [...xs.join('|')].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 9973, 7)
 const actFor = (preset, mood, main, ...seed) => { const own = ROLES[String(preset ?? '').toLowerCase()]?.acts ?? [], pool0 = main ? MAIN_ACTS[mood] : LISTEN[mood], who0 = seed[seed.length - 1], tm = [].concat(ACTING(who0).moves ?? []), pool = tm.length ? (pool0.filter((m) => tm.includes(m)).length ? pool0.filter((m) => tm.includes(m)) : tm) : pool0, fit = own.filter((a) => pool.includes(a)), list = fit.length ? fit.concat(pool.slice(0, 2)) : pool; return list[hashOf(...seed) % list.length] }
 // things in the story: every thing a shot names is resolved and placed by the engine. Order: a lasting effect (fire,
-// smoke), a built-in prop, a free catalogue model (downloaded onto this computer, never shipped), the story's own parts
+// smoke), a built-in prop, a free catalogue model (Polyfork, Poly Haven; cached locally), the story's own parts
 // ("make": { "balloon": [ { "shape": "ball", "color": "red", "size": 2 }, ... ] }), else a NEED note for the agent.
 const { PROP_NAMES = [] } = await import('./lib/blocky/props.js').catch(() => ({}))
 const FX = ['fire', 'smoke'], SKCAT = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'shuriken.json'), 'utf8')) } catch { return { kits: {} } } })()
@@ -327,6 +327,12 @@ const resolveThing = (word, explicit) => { const w = String(word).toLowerCase().
   else if (explicit) { const toks = w.split(/\s+/).map(singular), hit = SKNAMES.map((n) => [n, toks.filter((t) => n.split('-').map(singular).includes(t)).length]).filter(([, k]) => k === toks.length).sort((a, b) => a[0].length - b[0].length)[0]
     if (hit) { const id = 'sk-' + hit[0]; if (!fs.existsSync(path.join(ROOT, 'models', id + '.glb'))) { SPAWN(process.execPath, ['sk.mjs', 'get', hit[0]], { cwd: ROOT, stdio: 'ignore', timeout: 120000 }) }
       if (fs.existsSync(path.join(ROOT, 'models', id + '.glb'))) { r = { kind: 'model', id }; thingModels.add(id) } }
+    if (!r) { const local = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'models/index.json'), 'utf8')) } catch { return {} } })(), norm = (x) => String(x).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).map(singular)
+      const match = Object.entries(local).find(([id, a]) => id.startsWith('ph-') && toks.every((t) => norm(a.title).includes(t)) && fs.existsSync(path.join(ROOT, String(a.file ?? '').replace(/^\/models\//, 'models/'))))
+      if (match) { r = { kind: 'model', id: match[0] }; thingModels.add(match[0]) }
+      else if (toks.length <= 3) { const found = SPAWN(process.execPath, ['ph.mjs', 'search', toks.join(' '), '--n', '1'], { cwd: ROOT, encoding: 'utf8', timeout: 30000, windowsHide: true }); const assetId = found.status === 0 ? found.stdout.trim().match(/^([a-z0-9_]+)\s/m)?.[1] : null
+        if (assetId) { const got = SPAWN(process.execPath, ['ph.mjs', 'get', assetId, '--resolution', '1k'], { cwd: ROOT, encoding: 'utf8', timeout: 120000, windowsHide: true }); const id = `ph-${assetId}`; if (got.status === 0) { r = { kind: 'model', id }; thingModels.add(id); console.log(`Poly Haven prop: ${assetId} (cached at 1k)`) } } }
+    }
     if (!r) NEEDS.push(`NEED: "${word}" has no effect, prop or free model. Describe it as parts in story.json: "make": { "${w}": [ { "shape": "ball|box|stick|cone", "color": "red", "size": 2 } ] } (or name it another way), or, for anything parts can't be (a phone chat, a speech bubble, a glowing portal), write custom/${w.replace(/[^a-z0-9]+/g, '-')}.js (SKILL.md, Custom components); then run plan-scene again.`) }
   if (r) r.hold = HOLD.test(w)   // (a "has" entry's own "hold": false / "at" wins below)
   return (thingCache[w] = r) }

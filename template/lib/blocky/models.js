@@ -1,4 +1,4 @@
-// Real modelled buildings, cars and props from Polyfork, fetched for this story with `node pf.mjs get <id>` (see api.md).
+// Real modelled buildings, cars and props from Polyfork / Poly Haven, fetched into ./models/.
 //   create():  await loadModels(['yellow-school-bus-0fd3b6', 'porch-front-cottage-620c29'])
 //              const bus = model('yellow-school-bus-0fd3b6'); bus.position.set(9, 0, -20); scene.add(bus)
 //              world({ kind: 'suburb', houses: [...ids], cars: [...ids] })   -> the street is built from them
@@ -19,6 +19,7 @@ export async function loadModels(ids, base = '/models/') {
   const L = new GLTFLoader()
   await Promise.all(ids.filter((id) => !CACHE[id]).map(async (id) => {
     const g = (await L.loadAsync(INDEX[id]?.file ?? `${base}${id}.glb`)).scene
+    if (INDEX[id]?.source === 'Poly Haven') { g.updateMatrixWorld(true); const box = new T.Box3().setFromObject(g), center = box.getCenter(new T.Vector3()); g.position.x -= center.x; g.position.y -= box.min.y; g.position.z -= center.z }
     g.traverse((o) => {
       if (!o.isMesh) return
       const m = o.material, vc = !!o.geometry.attributes.color
@@ -32,7 +33,7 @@ export async function loadModels(ids, base = '/models/') {
 }
 /** Info about a loaded model: { title, class, size_m, rigged, night, describe } (from models/index.json). */
 export const modelInfo = (id) => INDEX?.[id] ?? {}
-/** Is this model loaded (fetched with pf.mjs get and loaded with loadModels)? */
+/** Is this model loaded (fetched with pf.mjs or ph.mjs and loaded with loadModels)? */
 export const hasModel = (id) => !!CACHE[id]
 /**
  * A copy of a loaded model, at our scale, standing on y 0, front toward +z. opts: { height (studs, instead of real
@@ -41,7 +42,7 @@ export const hasModel = (id) => !!CACHE[id]
  */
 export function model(id, { height, scale, night = false } = {}) {
   scale ??= modelInfo(id).class === 'vehicle' ? VEHICLE_SCALE : 1
-  const src = CACHE[id]; if (!src) throw new Error(`model: "${id}" is not loaded. Run node pf.mjs get ${id}, then await loadModels(['${id}']) in create().`)
+  const src = CACHE[id]; if (!src) throw new Error(`model: "${id}" is not loaded. Fetch it with node pf.mjs get ${id} or node ph.mjs get <asset-id>, then await loadModels(['${id}']) in create().`)
   const info = modelInfo(id), g = src.userData.skinned ? skinClone(src) : src.clone(true), k = height ? height / (info.size_m?.y ?? new T.Box3().setFromObject(src).getSize(new T.Vector3()).y) : (info.units === 'studs' ? 1 : STUDS_PER_M) * scale   /* Shuriken models come in studs already */
   const root = new T.Group(); g.scale.setScalar(k); root.add(g)
   if (info.class === 'vehicle') root.userData.vehicle = info.title ?? id
