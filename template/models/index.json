@@ -2835,5 +2835,158 @@
   "source": "shuriken.studio",
   "rigged": {},
   "night": null
+ },
+ "sk-civic-town-hall": {
+  "title": "civic town hall",
+  "class": "building",
+  "kit": "shuriken:town-streets",
+  "units": "studs",
+  "source": "shuriken.studio",
+  "rigged": {},
+  "night": null
+ },
+ "ph-mousetrap": {
+  "title": "Mousetrap",
+  "class": "prop",
+  "size_m": {
+   "x": 0.5498756840825081,
+   "y": 1.0044356435537338,
+   "z": 0.17934181294901208
+  },
+  "file": "/models/polyhaven/mousetrap/mousetrap_1k.gltf",
+  "describe": "Free 4K model of an old wooden mousetrap with rusted spring steel, weathered green-painted bait plate, wood grain detail and grime.",
+  "source": "Poly Haven",
+  "license": "CC0",
+  "authors": [
+   "GreenPixel"
+  ],
+  "polycount": 5136,
+  "resolution": "1k"
+ },
+ "sk-lava-tile-kit": {
+  "title": "lava tile kit",
+  "class": "prop",
+  "kit": "shuriken:obstacle-course",
+  "units": "studs",
+  "source": "shuriken.studio",
+  "rigged": {},
+  "night": null
+ },
+ "ph-painted_wooden_bench": {
+  "title": "Painted Wooden Bench",
+  "class": "prop",
+  "size_m": {
+   "x": 11.649435758590698,
+   "y": 4.965430945158005,
+   "z": 8.892914750613272
+  },
+  "file": "/models/polyhaven/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+  "describe": "Free 4K painted wooden bench model with worn, antique red finish, rustic farmhouse charm, compact seating and lower shelf - great aged prop for interiors.",
+  "source": "Poly Haven",
+  "license": "CC0",
+  "authors": [
+   "Kirill Sannikov"
+  ],
+  "polycount": 630,
+  "resolution": "1k"
+ },
+ "ph-medical_box": {
+  "title": "Medical Box",
+  "class": "prop",
+  "size_m": {
+   "x": 5.254814624786377,
+   "y": 3.5016927123069763,
+   "z": 0.975121483206749
+  },
+  "file": "/models/polyhaven/medical_box/medical_box_1k.gltf",
+  "describe": "Free, 4K model of a vintage green metal medical box, open with hinged lid, riveted handle, twin latches, metallic interior, worn paint and edge scuffs.",
+  "source": "Poly Haven",
+  "license": "CC0",
+  "authors": [
+   "Ulan Cabanilla"
+  ],
+  "polycount": 3718,
+  "resolution": "1k"
+ },
+ "ph-rollershutter_door": {
+  "title": "Rollershutter Door",
+  "class": "prop",
+  "size_m": {
+   "x": 30.799999833106995,
+   "y": 3.0008570663630962,
+   "z": 23.999734893445748
+  },
+  "file": "/models/polyhaven/rollershutter_door/rollershutter_door_1k.gltf",
+  "describe": "Free 8K model of a metal roller shutter door with top housing; realistic worn steel, rivets, dirt streaks and a colorful, graffiti-covered variant.",
+  "source": "Poly Haven",
+  "license": "CC0",
+  "authors": [
+   "MP"
+  ],
+  "polycount": 1104,
+  "resolution": "1k"
+ },
+ "sk-floating-ice-stairs": {
+  "title": "floating ice stairs",
+  "class": "prop",
+  "kit": "shuriken:ice-obby",
+  "units": "studs",
+  "source": "shuriken.studio",
+  "rigged": {},
+  "night": null
+ },
+ "ph-garden_sprinkler_01": {
+  "title": "Garden Sprinkler 01",
+  "class": "prop",
+  "size_m": {
+   "x": 3.5959315299987793,
+   "y": 2.4906833469867706,
+   "z": 2.156235035508871
+  },
+  "file": "/models/polyhaven/garden_sprinkler_01/garden_sprinkler_01_1k.gltf",
+  "describe": "Free 4K model of a weathered yellow garden sprinkler with dual nozzles, metal swivel, ribbed hose connector and scuffed wheeled base.",
+  "source": "Poly Haven",
+  "license": "CC0",
+  "authors": [
+   "Amal Kumar"
+  ],
+  "polycount": 8192,
+  "resolution": "1k"
+ },
+ "ph-wall_clock": {
+  "title": "Wall Clock",
+  "class": "prop",
+  "size_m": {
+   "x": 3.204909861087799,
+   "y": 0.472230945505423,
+   "z": 3.204909861087799
+  },
+  "file": "/models/polyhaven/wall_clock/wall_clock_1k.gltf",
+  "describe": "Free 4K model of a modern wall clock with a worn metal bezel, clear glass, bold numerals, gray hour/minute hands, and a slim red second hand on a clean dial.",
+  "source": "Poly Haven",
+  "license": "CC0",
+  "authors": [
+   "PierreB3D"
+  ],
+  "polycount": 3658,
+  "resolution": "1k"
+ },
+ "ph-gate_latch_01": {
+  "title": "Gate Latch 01",
+  "class": "prop",
+  "size_m": {
+   "x": 2.0509500801563263,
+   "y": 0.7474934868514538,
+   "z": 0.8542444556951523
+  },
+  "file": "/models/polyhaven/gate_latch_01/gate_latch_01_1k.gltf",
+  "describe": "Free 4K model. Weathered metal gate latch with bent bolt, mounting plates and screw holes - scratched, rusted finish with hand-forged farmhouse character.",
+  "source": "Poly Haven",
+  "license": "CC0",
+  "authors": [
+   "Desktoy"
+  ],
+  "polycount": 5480,
+  "resolution": "1k"
  }
 }

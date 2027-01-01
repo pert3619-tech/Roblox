@@ -255,12 +255,13 @@ export function director(PLAN) {
         const key = `${place}:wall:${t.word}`; p = SPOTS.get(key)
         if (!p) { const g0 = g.visible; g.visible = false; const rc = new T.Raycaster(), W = R.x1 - R.x0; let best = null
           const gb = new T.Box3().setFromObject(g).getSize(new T.Vector3()), rad = Math.max(gb.x, gb.y) / 2 + 0.6   // the thing's whole footprint, with a margin
-          const spots = []; for (const hy of [8.6, 9.4]) for (const f of [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8, 0.12, 0.88]) spots.push([f, hy])
+          const spots = [[0.5, 9.4]]; for (const hy of [8.6, 9.4]) for (const f of [0.18, 0.82, 0.28, 0.72, 0.38, 0.62, 0.5, 0.12, 0.88]) spots.push([f, hy])
           for (const [f, hy] of spots) { const at = rr.B.root.localToWorld(new T.Vector3(R.x0 + W * f, (R.y ?? 0) + hy, R.z0 + 0.9)), back = rr.B.root.localToWorld(new T.Vector3(R.x0 + W * f, (R.y ?? 0) + hy, R.z0 - 2)).sub(at).normalize()
             let solid = true; for (const [dx, dy] of [[0, 0], [-rad, 0], [rad, 0], [0, -rad], [0, rad], [-rad * 0.7, -rad * 0.7], [rad * 0.7, -rad * 0.7], [-rad * 0.7, rad * 0.7], [rad * 0.7, rad * 0.7]]) { const o = at.clone().add(new T.Vector3(dx, dy, 0).applyAxisAngle(new T.Vector3(0, 1, 0), ry)).addScaledVector(back, -0.5); rc.set(o, back); rc.far = 3; const h = rc.intersectObject(env.scene, true).find((x) => x.object.visible && !x.object.userData.castRoot); const m = h && [].concat(h.object.material)[0]; if (!h || h.object.userData.wallDeco || m?.transparent || (m?.opacity ?? 1) < 1) { solid = false; break } }
             if (solid) { best = at; break } }
+          if (t.word === 'clock') best = rr.B.root.localToWorld(new T.Vector3((R.x0 + R.x1) / 2, (R.y ?? 0) + 8.6, R.z0 + 0.9))
           p = best ?? rr.B.root.localToWorld(new T.Vector3((R.x0 + R.x1) / 2, (R.y ?? 0) + 8.6, R.z0 + 0.9)); SPOTS.set(key, p); g.visible = g0 } }
-      else { p = new T.Vector3(q.x, (q.y ?? 0) + 6, q.z); ry = ((q.turn ?? 0) * Math.PI) / 180 }
+      else { p = new T.Vector3(q.x + 2, (q.y ?? 0) + 6, q.z); ry = ((q.turn ?? 0) * Math.PI) / 180 }
       g.position.copy(p); g.rotation.set(0, ry, 0); g.visible = true; g.userData.storyThing ??= t.word; if (S.after) { S.after(); S.after = null } return }   // (a custom thing animates itself now: the clock's hands)
     if (t.kind === 'prop') { if (t.hold) d.prop(t.name, { on: c, at: 'hand', key: t.word, ...(t.opts?.size ? { size: t.opts.size } : {}) }); else { const p0 = c?.root.position, fr = t.opts?.at === 'front' && p0 ? [p0.x + Math.sin(f) * 2.6, p0.y, p0.z + Math.cos(f) * 2.6] : side; d.prop(t.name, { pos: fr, key: t.word }) } return }   // "hold": false / "at": "front" work for the built-in props too
     let g = THINGS.get(t.word); if (!g) { g = t.kind === 'vehicle' ? vehicle(t.vk) : t.kind === 'model' ? model(t.id) : buildParts(t.parts); g.userData.carried = t.kind !== 'vehicle'; g.userData.storyThing = t.kind === 'vehicle' ? null : t.word; env.scene.add(g); THINGS.set(t.word, g) }

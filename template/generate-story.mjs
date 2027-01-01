@@ -89,7 +89,7 @@ function validate(data, recentTitles, phaseOrder, recentFingerprints, allowedIte
   if (!Array.isArray(data.beats) || data.beats.length !== 24) throw new Error(`Expected 24 story beats; got ${data.beats?.length ?? 0}.`)
   const aliases = {
     backpack: ['banana basket', 'school bag', 'book bag', 'rucksack', 'basket', 'banana bag', 'banana'],
-    bell: ['doorbell', 'school bell'], book: ['textbook', 'notebook'], clock: ['watch', 'alarm clock'], trophy: ['cup', 'award'],
+    bell: ['doorbell', 'school bell'], book: ['textbook', 'notebook'], clock: ['watch', 'alarm clock'], trophy: ['cup', 'award'], balloon: ['flying sphere', 'red sphere', 'sphere', 'orb'],
   }
   const extraAliases = { mouse: ['rat'], umbrella: ['parasol'], key: ['keycard'] }
   const names = [...(aliases[data.item] || []), ...(extraAliases[data.item] || []), 'gumball machine', 'waffle iron', 'water bottle', 'gumball', 'waffle', 'spoon', 'pencil', 'lunchbox', 'ruler', 'locker', 'notebook', 'sticker', ...Object.keys(objects)].filter((x) => x !== data.item).sort((a, b) => b.length - a.length)
@@ -140,6 +140,14 @@ function validate(data, recentTitles, phaseOrder, recentFingerprints, allowedIte
     const propTokens = b.thing.split(/\s+/).map(stem).filter(Boolean)
     const literalProp = propTokens.find((word) => SCENE_PROP_WORDS.includes(word) && lineTokens.has(word))
     b.thing = literalProp ?? SCENE_PROP_WORDS.find((word) => lineTokens.has(stem(word))) ?? ''
+    const actionTokens = new Set((b.action.toLowerCase().match(/[a-z0-9]+/g) ?? []).map(stem))
+    if (b.thing && !b.thing.split(/\s+/).map(stem).every((word) => actionTokens.has(word))) {
+      throw new Error(`Beat ${i + 1}: the visible action does not show the named ${b.thing}. Make the action depict the exact event and object in its spoken line.`)
+    }
+    const itemMention = data.item === 'mouse' ? /\b(?:mouse|mice|rat)\b/i : new RegExp(`\\b${data.item}s?\\b`, 'i')
+    if (itemMention.test(b.line) && !itemMention.test(b.action)) {
+      throw new Error(`Beat ${i + 1}: the line names the ${data.item}, but its visible action does not show it.`)
+    }
   }
   const uniqueLines = new Set(data.beats.map((b) => b.line.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()))
   if (uniqueLines.size !== data.beats.length) throw new Error(`The draft still has repeated lines (${uniqueLines.size}/${data.beats.length} unique).`)
@@ -197,7 +205,7 @@ async function askGemini(places, mode, phaseOrder, recentTitles, recentPremises,
       ? 'Visual mode: bright social comedy. Establish the rule wide, then use distinct prop evidence, expressive close reactions, and a clear reveal. Keep color bright and the main prop readable.'
       : 'Visual mode: two-choice challenge. Open with both labeled choices together, then use one wide establishing view per option, distinct action shots, close reactions, and a final payoff.'
   const prompt = `Invent a genuinely new English story from scratch for a family audience. Do not adapt, paraphrase, or continue an earlier story. The selected visual format is ${mode}; use its visual framing while inventing a fresh plot. Town-rule means a strange rule with a visible consequence; deception means a convincing fake-out and reveal; choice means two options tested in clearly different ways. These are presentation formats, not fixed plots: vary the setting, character goals, relationships, source of conflict, cause-and-effect mechanism, funny moments, dialogue, and payoff. Do not force the same rescue, secret, friendship, three-attempt, or object-centered premise into every story. If a central object helps, choose exactly one from this allowed list: ${allowedItems.join(', ')}. Avoid recent central objects: ${recentItems.join(', ') || 'none'}. Do not use a synonym or variant of a recent central object. The story may instead center on a place, a character's goal, a social misunderstanding, or an unusual event; do not make a listed object the premise by default. Use a clear visual mechanism that the scene renderer can show. Keep names and story details consistent. Do not mention a game, platform, brand or real person. No injury, gore or swearing. Reusable framing phrases such as "In This Town" or similar hooks are allowed and can appear in many different videos; vary the actual characters, problem, events, dialogue, and ending. Avoid repeating an exact title or the same underlying story, not a familiar phrase. Recent titles: ${recentTitles.join(' | ') || 'none'}. Recent story premises (for plot comparison only): ${recentPremises.join(' || ') || 'none yet'}.\n${performanceGuidance}
-Use the numbered phase list as a loose event progression, not a requirement to repeat familiar jokes or premises. Give each event new information or a changed situation. Never make all lines descriptions of travel. Include short quoted dialogue from a friend or adult in at least three beats; make the speaking character the subject of that beat. The three provided locations form one connected route. Beats 1–8 happen at location 1, 9–16 at location 2, and 17–24 at location 3. Keep every event and its visible action physically plausible for that exact location; make the story travel between them for a clear reason. Do not invent a different landmark unless a listed location supports it. Each beat must name one concrete visible object or setting feature in a "thing" field (1–5 words); every word in thing must also occur in that beat's spoken line, so the prop is explicitly relevant to the narration. Reuse no more than four distinct supporting things across the story, and make every reuse match the spoken line.
+Use the numbered phase list as a loose event progression, not a requirement to repeat familiar jokes or premises. Give each event new information or a changed situation. Never make all lines descriptions of travel. Include short quoted dialogue from a friend or adult in at least three beats; make the speaking character the subject of that beat. The three provided locations form one connected route. Beats 1–8 happen at location 1, 9–16 at location 2, and 17–24 at location 3. Keep every event and its visible action physically plausible for that exact location; make the story travel between them for a clear reason. Do not invent a different landmark unless a listed location supports it. Each beat must name one concrete visible object or setting feature in a "thing" field (1–5 words); every word in thing must also occur in that beat's spoken line, so the prop is explicitly relevant to the narration. Reuse no more than four distinct supporting things across the story, and make every reuse match the spoken line. The action must depict the exact event in that line, including its named object or setting feature; do not substitute a nearby reaction, generic pointing, or a different event. For example, if the line says the tide covers a sandbar, show water covering that sandbar. When the selected central object is mentioned, use its exact canonical name from the allowed list, never a vague synonym.
 Follow this visual direction while inventing new characters, dialogue, props, and events. Never reuse a sample's wording or scene sequence. ${visualBrief}
 The top-level mode field must be exactly "${mode}". The stable cast keys are narrator (a kid telling the story), teacher, principal and friend. Keep those identities consistent. Locations, in order:
 ${placeList}
@@ -263,7 +271,7 @@ function buildStory(base, data, places) {
   const spans = Array.from({ length: 3 }, (_, i) => [i * perPlace + 1, Math.min((i + 1) * perPlace, data.beats.length)])
   const beats = data.beats.map((b, i) => {
     const pi = Math.min(2, Math.floor(i / perPlace))
-    const itemPattern = data.item === 'mouse' ? /\b(?:mouse|mice|rat)\b/i : new RegExp(`\\b${data.item}\\b`, 'i')
+    const itemPattern = data.item === 'mouse' ? /\b(?:mouse|mice|rat)\b/i : new RegExp(`\\b${data.item}s?\\b`, 'i')
     const showItem = itemPattern.test(b.line)
     const dialogue = /[\"“][^\"”]+[\"”]/.test(b.line)
     const reaction = /laugh|react|stare|gasp|shock|surprise|cry/i.test(`${b.line} ${b.action}`)
@@ -277,10 +285,18 @@ function buildStory(base, data, places) {
     const shot = { on: 0, frame, ...(camera ? { camera } : {}), who, subject: b.subject, does: b.action, ...(sfx ? { sfx } : {}) }
     if (showItem || b.thing === data.item) {
       const scale = /tiny|small|miniature/i.test(`${b.line} ${b.action}`) ? 0.45 : /giant|horse-sized|enormous|huge/i.test(`${b.line} ${b.action}`) ? 2.2 : 0.85
-      shot.has = [{ thing: data.item, owner: b.subject, hold: true, size: scale }]
+      const motion = /\b(toss|tosses|throw|throws|threw|launch|launches)\b/i.test(`${b.line} ${b.action}`)
+      const handled = /\b(hold|holds|holding|carry|carries|carrying|grab|grabs|catch|catches|caught|pick up|picks up|lift|lifts)\b/i.test(`${b.line} ${b.action}`)
+      const clockMotion = data.item === 'clock' && /\bbackward|counterclockwise|reverse|resets?|resetting\b/i.test(`${b.line} ${b.action}`)
+      shot.has = [{ thing: data.item, owner: b.subject, hold: handled, ...(motion ? { from: b.subject, to: 'front', speed: 'throw', arc: 2 } : !handled ? { at: data.item === 'clock' ? 'wall' : 'front' } : {}), ...(clockMotion ? { from: /\breset/i.test(`${b.line} ${b.action}`) ? '11:55' : '12:00', to: /\breset/i.test(`${b.line} ${b.action}`) ? '12:00' : '11:00', direction: /\bbackward|counterclockwise|reverse/i.test(`${b.line} ${b.action}`) ? 'reverse' : 'forward', spin: 1.2 } : {}), size: scale }]
     }
     if (b.thing && b.thing !== data.item) shot.has = [...(shot.has ?? []), { thing: b.thing, owner: b.subject, hold: false, at: 'front', source: 'polyhaven' }]
-    return { line: b.line, place: places[pi].name, scene: 'story', style: 'town', see: b.action, how: [how], shots: [shot] }
+    const words = String(b.line).match(/[a-z0-9']+/gi) ?? []
+    const mentionAt = data.item === 'mouse' ? words.findIndex((word) => /^(mouse|mice|rat)$/i.test(word)) : words.findIndex((word) => new RegExp(`^${data.item}s?$`, 'i').test(word))
+    const mention = mentionAt >= 0 ? words[Math.min(words.length - 1, mentionAt + 2)] : null
+    const shots = [shot]
+    if (showItem && mention) shots.push({ on: mention, frame: 'insert', who: ['thing'], subject: data.item, thing: data.item, owner: b.subject, does: `close insert of the ${data.item}` })
+    return { line: b.line, place: places[pi].name, scene: 'story', style: 'town', see: b.action, how: [how], shots }
   })
   return {
     ...base, fps: 60, title: data.title.trim(), mode: data.mode, kind: data.mode === 'choice' ? 'adventure' : 'town', genre: 'comedy', look: visualLearning.lookPreference === 'natural' ? 'natural' : visualLearning.lookPreference === 'bright' ? undefined : data.mode === 'town-rule' ? 'natural' : undefined, taste: undefined, format: 'vertical', seed: crypto.randomInt(1, 2 ** 31 - 1),

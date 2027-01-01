@@ -28,10 +28,10 @@ export default {
     g.userData.parts = parts
     return g
   },
-  update(root, { shotTe = 0, from = '8:00', to = '12:00', spin = 0.9, named = true }) {   // named: this shot lists the clock (its sweep); later shots of the place show it at "to"
+  update(root, { shotTe = 0, from = '8:00', to = '12:00', spin = 0.9, direction = 'forward', named = true }) {   // named: this shot lists the clock (its sweep); later shots of the place show it at "to"
     const g = root.userData.g ?? root, P = g.userData.parts ?? root.userData.parts; if (!P) return
-    const a = mins(from), b0 = mins(to), b = b0 <= a ? b0 + 720 : b0, k = named ? Math.min(1, Math.max(0, shotTe) / Math.max(0.05, spin)) : 1, e = k < 1 ? 1 - Math.pow(1 - k, 3) : 1   // fast at first, settling on the new time
-    const now = a + (b - a) * e
+    const a = mins(from), b0 = mins(to), reverse = direction === 'reverse', delta = reverse ? -((a - b0 + 720) % 720 || 720) : ((b0 - a + 720) % 720 || 720), k = named ? Math.min(1, Math.max(0, shotTe) / Math.max(0.05, spin)) : 1, e = k < 1 ? 1 - Math.pow(1 - k, 3) : 1   // fast at first, settling on the new time
+    const now = a + delta * e
     P.minute.rotation.z = -((now % 60) / 60) * Math.PI * 2   // clockwise seen from the front
     P.hour.rotation.z = -((now / 720) % 1) * Math.PI * 2
   },
