@@ -49,7 +49,7 @@ const objects = {
   key: [{ shape: 'stick', color: '#e2bf56', size: 0.72, at: [0, 0, 0] }, { shape: 'ball', color: '#e2bf56', size: 0.22, at: [-0.34, 0, 0] }, { shape: 'stick', color: '#e2bf56', size: 0.22, at: [0.24, -0.13, 0] }, { shape: 'stick', color: '#e2bf56', size: 0.18, at: [0.37, -0.1, 0] }],
   balloon: [{ shape: 'ball', color: '#ee6c72', size: 0.55, at: [0, 0.25, 0] }, { shape: 'stick', color: '#fff0d6', size: 0.48, at: [0, -0.33, 0] }],
 }
-const SCENE_PROP_WORDS = 'gate door key crate box cart mop sprinkler flower sunflower tree plant clock bell book backpack trophy mouse umbrella balloon fence sign bench rock tile stairs valve fountain bubble cup bag'.split(' ')
+const SCENE_PROP_WORDS = 'gate door key crate box cart mop sprinkler flower sunflower tree plant clock bell book backpack trophy mouse umbrella balloon fence sign bench rock tile stairs valve fountain bubble cup bag desk shelf cabinet'.split(' ')
 function readJson(file, fallback) { try { return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '')) } catch { return fallback } }
 function shuffle(items) { const a = [...items]; for (let i = a.length - 1; i > 0; i--) { const j = crypto.randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]] } return a }
 function chooseRooms(history, mode) {
@@ -264,7 +264,7 @@ function buildStory(base, data, places) {
   const beats = data.beats.map((b, i) => {
     const pi = Math.min(2, Math.floor(i / perPlace))
     const itemPattern = data.item === 'mouse' ? /\b(?:mouse|mice|rat)\b/i : new RegExp(`\\b${data.item}\\b`, 'i')
-    const showItem = i % 2 === 0 || itemPattern.test(`${b.line} ${b.action}`)
+    const showItem = itemPattern.test(`${b.line} ${b.action}`)
     const dialogue = /[\"“][^\"”]+[\"”]/.test(b.line)
     const reaction = /laugh|react|stare|gasp|shock|surprise|cry/i.test(`${b.line} ${b.action}`)
     const reveal = /appear|poof|reveal|discover|find|giant|secret|truth/i.test(`${b.line} ${b.action}`)
