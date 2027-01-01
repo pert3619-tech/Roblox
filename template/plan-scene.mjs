@@ -311,20 +311,25 @@ const VEHICLE_WORDS = [[/ice ?cream (truck|van)/, 'icecream'], [/fire ?truck|fir
 const VEHICLE_WORD = (w) => (VEHICLE_WORDS.find(([rx]) => rx.test(w)) ?? [])[1] ?? null
 const PLACE_USE = {}, BLOCK_LEDGER = {}, DERR = [], DNOTE = [], LEDGER = [], LASTTIME = {}, STRICT = process.argv.includes('--strict')
 const thingCache = {}, thingModels = new Set(), NEEDS = [], CUSTOM = new Set()
+const PH_THING_CACHE = new Map()
 const { KIT_THING = {} } = await import('./lib/blocky/kits.js').catch(() => ({}))
 
 // The story's chosen central object gets a real Poly Haven model when one exists; generated primitives stay as fallback.
 const STORY_ITEM = String(story.keys?.[0] ?? '').toLowerCase().trim()
+const PH_IDS = new Map()
 const fetchPh = (query) => {
   const q = query.toLowerCase().split(/\s+/).filter(Boolean), tries = [...new Set([q.join(' '), q.at(-1)])]
+  const cacheKey = q.join(' ')
+  if (PH_IDS.has(cacheKey)) return PH_IDS.get(cacheKey)
   for (const term of tries) {
     if (!term) continue
     const found = SPAWN(process.execPath, ['ph.mjs', 'search', term, '--n', '1'], { cwd: ROOT, encoding: 'utf8', timeout: 30000, windowsHide: true })
     const assetId = found.status === 0 ? found.stdout.trim().match(/^([a-z0-9_]+)\s/m)?.[1] : null
     if (!assetId) continue
     const got = SPAWN(process.execPath, ['ph.mjs', 'get', assetId, '--resolution', '1k'], { cwd: ROOT, encoding: 'utf8', timeout: 120000, windowsHide: true })
-    if (got.status === 0) return assetId
+    if (got.status === 0) { PH_IDS.set(cacheKey, assetId); return assetId }
   }
+  PH_IDS.set(cacheKey, null)
   return null
 }
 let STORY_PH_ID = null
@@ -361,7 +366,17 @@ const resolveThing = (word, explicit) => { const w = String(word).toLowerCase().
   if (r) r.hold = HOLD.test(w)   // (a "has" entry's own "hold": false / "at" wins below)
   return (thingCache[w] = r) }
 const thingsIn = (s, line) => { const out = [], text = `${s.does ?? ''} ${line}`.toLowerCase()
-  for (const h of [].concat(s.has ?? [])) { const w = typeof h === 'object' ? h?.thing : h; if (!w) continue; const r = resolveThing(w, true); if (r) out.push({ word: String(w).toLowerCase(), ...r, ...(typeof h === 'object' ? { opts: h, ...(h.hold === false || h.at ? { hold: false } : {}) } : {}) }) }   // { "thing": "speech bubble", "text": "..." }: the extra fields go to the custom component
+  for (const h of [].concat(s.has ?? [])) {
+    const w = typeof h === 'object' ? h?.thing : h; if (!w) continue
+    let r
+    if (typeof h === 'object' && h.source === 'polyhaven') {
+      const key = String(w); let id = PH_THING_CACHE.get(key)
+      if (id === undefined) { id = fetchPh(key); PH_THING_CACHE.set(key, id) }
+      if (id) { r = { kind: 'model', id: `ph-${id}` }; thingModels.add(r.id); console.log(`Poly Haven prop: ${id} (cached at 1k)`) }
+    }
+    r ??= resolveThing(w, true)
+    if (r) out.push({ word: String(w).toLowerCase(), ...r, ...(typeof h === 'object' ? { opts: h, ...(h.hold === false || h.at ? { hold: false } : {}) } : {}) })
+  }   // { "thing": "speech bubble", "text": "..." }: the extra fields go to the custom component
   const named = text.replace(/\b(?:fire|smoke)\s*(?:station|truck|engine|fighters?|man|men|hydrant|alarm|exit|place|works|drill|department|chief|escape|pole|detector)s?\b/g, ' ').replace(/\bfirefighters?\b/g, ' ')   // "fire station", "firefighter", "smoke alarm" name other things, not a fire
   if (!DIRECTED) for (const w of PROP_NAMES) if (new RegExp(`\\b${w}s?\\b`).test(named) && !out.some((o) => o.word === w)) { const r = resolveThing(w, false); if (r) out.push({ word: w, ...r }) }
   return out }

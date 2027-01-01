@@ -32,7 +32,8 @@ async function download(file, dest) {
 const command = process.argv[2]
 if (command === 'search') {
   if (!query) throw new Error('Usage: node ph.mjs search <words> [--n 12]')
-  const catalog = await json(`${API}/assets?type=models`), terms = query.toLowerCase().split(/\s+/), limit = Math.min(30, Math.max(1, Number(opt('--n', '12')) || 12))
+  const singular = (word) => word.endsWith('ies') ? `${word.slice(0, -3)}y` : /(ches|shes|xes|zes|sses)$/.test(word) ? word.slice(0, -2) : word.replace(/s$/, '')
+  const catalog = await json(`${API}/assets?type=models`), terms = query.toLowerCase().split(/\s+/).map(singular), limit = Math.min(30, Math.max(1, Number(opt('--n', '12')) || 12))
   const matches = Object.entries(catalog).map(([id, x]) => ({ id, ...x })).map((a) => {
     const tokens = new Set(`${a.name} ${(a.categories ?? []).join(' ')} ${(a.tags ?? []).join(' ')}`.toLowerCase().match(/[a-z0-9]+/g) ?? [])
     return { ...a, score: terms.filter((t) => tokens.has(t)).length }
