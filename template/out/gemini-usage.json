@@ -68,6 +68,33 @@
       ],
       "totalTokens": 3822,
       "remainingTokens": null
+    },
+    {
+      "runId": "53112973708",
+      "startedAt": "2027-01-01T08:26:56.410Z",
+      "capTokens": null,
+      "calls": [
+        {
+          "label": "story generation",
+          "model": "gemini-3.1-flash-lite",
+          "at": "2027-01-01T08:26:59.479Z",
+          "inputTokens": 2491,
+          "outputTokens": 1336,
+          "thinkingTokens": 0,
+          "totalTokens": 3827
+        },
+        {
+          "label": "YouTube metadata",
+          "model": "gemini-3.1-flash-lite",
+          "at": "2027-01-01T10:11:37.704Z",
+          "inputTokens": 507,
+          "outputTokens": 63,
+          "thinkingTokens": 0,
+          "totalTokens": 570
+        }
+      ],
+      "totalTokens": 4397,
+      "remainingTokens": null
     }
   ]
 }

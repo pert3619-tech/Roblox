@@ -320,5 +320,18 @@
     ],
     "premise": "We hike up the mountain trail under a clear sky. Suddenly every umbrella in town starts to spin rapidly. The wind howls as our gear lifts off the ground. The teacher yells that we must stay grounded now. The principal claims he likes the aerial view today. My friend struggles to keep her boots on solid ground. I decide to find the source of the spinning air. I poke the umbrella spoke against a mountain rock. The umbrella shrinks into a tiny metal tube instantly. A storm cloud gathers over the island shore nearby. My friend guesses that rain will stop the spin. I spot a hidden lever inside the umbrella handle. I test the mechanism by flicking the switch twice. The sand shifts as a hidden trapdoor opens wide. I must choose between the cave or the tide. The salt water ruins my favorite pair of boots. We reach the park as the sun sets brightly. I plan to fix the umbrella with a spring. The principal watches from the park bench nearby. I snap the spring into the central shaft. Confetti bursts from the umbrella like a party. The teacher giggles at the sudden paper shower. My friend wonders if the mountain wind returns tonight. I smile and close the umbrella very tight.",
     "fingerprint": "fc50f1230b1c1e40d0fd21999030f5ac011ed4266f2a52c41f370cdce15abdc8"
+  },
+  {
+    "at": "2027-01-01T08:26:59.488Z",
+    "title": "The Hovering Mall Book",
+    "item": "book",
+    "mode": "deception",
+    "places": [
+      "building:mall:food court",
+      "room:hallway",
+      "world:plaza"
+    ],
+    "premise": "We sit in the mall food court eating lunch. In this mall, every book must hover perfectly. The heavy hardcover volume wobbles in the breeze. I see a thin wire tied to the spine. The book flips pages without anyone touching it. A small motor whirs behind the potted plant. I stand up to investigate the secret mechanism. I tap the cover to check its weight. The book drops instantly into my open palms. I examine the battery pack taped underneath it. The mall lights flicker and dim down low. My friend tugs at a hidden floor pulley. The teacher admits the book is fake technology. Every other floating book crashes to the floor. My friend laughs at the silly elaborate setup. The principal whispers that we ruined the show. We walk toward the town square instead. The teacher follows us to avoid the crowd. I tuck the broken battery into my pocket. The townspeople stare at the quiet mall entrance. A new book begins to lift off the fountain. The principal claims this one is truly magic. I spot a familiar wire near the rim. The teacher giggles as the book spins round.",
+    "fingerprint": "a998220d6609f1cd7a42bcb14fa20d520f76a4cad0fddaf9286c3ccf4f982c30"
   }
 ]
