@@ -34,6 +34,11 @@ export function checkPlan(story, beats) {
     const want = Math.min(b.holds ?? 99, Math.max(1, Math.round(dur / (chant ? 1.9 : GSHOT))))   // the OG channel cuts every 0.8-1.0 s; never more than the line's words leave room for (holds, set when the shots are fitted to the voice)
     const most = chant ? Math.floor(dur / 0.4) + 1 : Math.max(1, Math.floor(dur / 0.6))
     if (shots.length > most) errors.push(`line ${n} is ${dur.toFixed(1)} s but plans ${shots.length} shots: too fast (the playbook holds each shot about a second; plan at most ${most})`)
+    if (i > 0 && b.place && B[i - 1]?.place && B[i - 1].place !== b.place) {
+      const departure = /\b(leav\w*|exit\w*|head\w* out|walk\w* out|run\w* out|cross\w*|travel\w*|go\w* to|go\w* toward|walk\w* toward|head\w* toward|follow\w*|rush\w* away|return\w*)\b/i.test(`${B[i - 1].line ?? ''} ${B[i - 1].see ?? ''}`)
+      const arrival = /\b(arriv\w*|enter\w*|walk\w* (?:in|into)|run\w* (?:in|into)|reach\w*|step\w* (?:into|inside)|follow\w* into|return\w* to)\b/i.test(`${b.line ?? ''} ${b.see ?? ''}`)
+      if (!departure && !arrival) errors.push(`line ${n} changes place from "${B[i - 1].place}" to "${b.place}" without a visible departure or arrival. Add a route, doorway, or character entering the new place.`)
+    }
     const thingShot = (q) => q && q.subject && ![].concat(q.who ?? []).includes(q.subject) && [].concat(q.has ?? []).some((h) => (typeof h === 'object' ? h?.thing : h) === q.subject)   // v3.8: a shot about a thing (a clock insert on a time jump)
     const opener = thingShot(shots[0]) ? shots[1] : shots[0]   // a time-jump insert may open a place; the wide comes right after it
     if (i > 0 && b.place && B[i - 1].place !== b.place && opener && opener.frame !== 'wide') errors.push(`line ${n} arrives in "${b.place}": its first shot must be "wide" (show where we are before the close shots)`)
@@ -42,8 +47,12 @@ export function checkPlan(story, beats) {
     if (shots.length && !b.place) errors.push(`line ${n} has no "place" (the name of one of story.json "places")`)
     else if (b.place && placeNames.size && !placeNames.has(b.place)) errors.push(`line ${n}: place "${b.place}" is not in story.json "places" (${[...placeNames].join(', ')})`)
     const words = String(b.line ?? '').toLowerCase().replace(/[^\p{L}\p{N}'’ ]/gu, ' ').split(/\s+/)
+    const shotSignatures = new Set()
     shots.forEach((s, k) => {
       const tag = `line ${n} shot ${k + 1}`
+      const signature = JSON.stringify({ subject: s.subject ?? s.who ?? null, does: String(s.does ?? '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(), thing: s.thing ?? s.has ?? null, text: s.text ?? null })
+      if (shotSignatures.has(signature)) errors.push(`${tag}: repeats the same subject, action, and object as an earlier shot in this line. Use the next shot for a distinct event, object detail, or character reaction.`)
+      shotSignatures.add(signature)
       if (!FRAMES.includes(s.frame)) errors.push(`${tag}: "frame" must be one of ${FRAMES.slice(0, 6).join(', ')}`)
       const does = String(s.does ?? '').trim()
       if (s.frame === 'insert' && !String(s.text ?? '').trim() && !String(s.thing ?? '').trim()) errors.push(`${tag}: an insert shows a real thing: "thing": a prop (gold star, trophy, clock, phone, slipper, cake...; props.js) with "owner": who has it. Use "text" only for a sign or note someone holds up in the story`)

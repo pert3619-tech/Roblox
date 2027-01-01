@@ -815,7 +815,7 @@ export function captions(env) {
   if (words.length) {
     const keys = new Set((story.keys ?? []).map((w) => w.toLowerCase())), bare = (w) => w.toLowerCase().replace(/[^a-z0-9']/g, '')
     // story.caption (optional): { words: 1-3 per caption, keyColors: ['#ffd21f', ...] (rotates per line), keyCase: 'upper' | 'lower', y: 0.66 }
-    const cs = story.caption ?? globalThis.FK_CAPTION ?? (story.look === 'natural' ? { style: 'low', words: 1, keyColors: ['#ffffff'], y: 0.6 } : {}), game = (cs.style ?? 'game') === 'game'
+    const cs = story.caption ?? globalThis.FK_CAPTION ?? (story.look === 'natural' ? { style: 'low', words: 3, keyColors: ['#ffffff'], y: 0.66 } : {}), game = (cs.style ?? 'game') === 'game'
     const titleUp = env.state?.cards?.some((c) => c.k === 'title'), per = cs.words ?? (game ? 1 : 2), cols = cs.keyColors ?? (game ? ['#ffffff'] : ['#ffd21f']), up = game || cs.keyCase === 'upper', cy = cs.y ?? (game ? (titleUp ? 0.2 : 0.15) : 0.66)
     const chunks = []; let cur = []
     for (const w of words) { cur.push(w); if (cur.length >= per || /[.,!?"]$/.test(w.word)) { chunks.push(cur); cur = [] } }
