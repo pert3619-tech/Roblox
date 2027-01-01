@@ -52,25 +52,29 @@ const objects = {
 function readJson(file, fallback) { try { return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '')) } catch { return fallback } }
 function shuffle(items) { const a = [...items]; for (let i = a.length - 1; i > 0; i--) { const j = crypto.randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]] } return a }
 function chooseRooms(history, mode) {
-  const pools = {
+  const groups = {
     'town-rule': [
-      { name: 'the town square', build: 'world:plaza' }, { name: 'the forest road', build: 'world:forest' }, { name: 'the neighborhood', build: 'world:suburb' },
-      { name: 'the island shore', build: 'world:beach' }, { name: 'the mountain trail', build: 'world:hills' }, { name: 'the park', build: 'world:park' },
+      [{ name: 'the neighborhood', build: 'world:suburb' }, { name: 'the town square', build: 'world:plaza' }, { name: 'the town park', build: 'world:park' }],
+      [{ name: 'the forest road', build: 'world:forest' }, { name: 'the mountain trail', build: 'world:hills' }, { name: 'the forest clearing', build: 'world:park' }],
+      [{ name: 'the schoolyard', build: 'world:campus' }, { name: 'the school hallway', build: 'room:hallway' }, { name: 'the school cafeteria', build: 'room:diner' }],
+      [{ name: 'the island shore', build: 'world:beach' }, { name: 'the island trail', build: 'world:hills' }, { name: 'the island grove', build: 'world:forest' }],
     ],
     deception: [
-      { name: 'the school hallway', build: 'room:hallway' }, { name: 'the town hall', build: 'building:town hall:council hall' }, { name: 'the town square', build: 'world:plaza' },
-      { name: 'the school cafeteria', build: 'room:cafeteria' }, { name: 'the mall food court', build: 'building:mall:food court' }, { name: 'the neighborhood', build: 'world:suburb' },
+      [{ name: 'the school hallway', build: 'room:hallway' }, { name: 'the school cafeteria', build: 'room:diner' }, { name: 'the schoolyard', build: 'world:campus' }],
+      [{ name: 'the town hall', build: 'building:town hall:council hall' }, { name: 'the town square', build: 'world:plaza' }, { name: 'the neighborhood', build: 'world:suburb' }],
+      [{ name: 'the classroom', build: 'room:classroom' }, { name: 'the school hallway', build: 'room:hallway' }, { name: 'the library', build: 'room:library' }],
     ],
     choice: [
-      { name: 'the island shore', build: 'world:beach' }, { name: 'the factory control room', build: 'building:office:office' }, { name: 'the choice plaza', build: 'world:plaza' },
-      { name: 'the factory meeting room', build: 'building:office:meeting room' }, { name: 'the island lookout', build: 'world:hills' }, { name: 'the choice campus', build: 'world:campus' },
+      [{ name: 'the island shore', build: 'world:beach' }, { name: 'the island lookout', build: 'world:hills' }, { name: 'the island grove', build: 'world:forest' }],
+      [{ name: 'the market street', build: 'world:market' }, { name: 'the apartment hallway', build: 'room:hallway' }, { name: 'the town square', build: 'world:plaza' }],
+      [{ name: 'the school cafeteria', build: 'room:diner' }, { name: 'the school hallway', build: 'room:hallway' }, { name: 'the schoolyard', build: 'world:campus' }],
     ],
   }
-  const pool = pools[mode] || rooms
+  const pool = groups[mode] || [rooms.slice(0, 3)]
   const used = new Set((history.at(-1)?.places || []).map((p) => p.build))
-  const fresh = pool.filter((p) => !used.has(p.build))
-  const selected = shuffle(fresh.length >= 3 ? fresh : pool).slice(0, 3)
-  if (selected.length !== 3) throw new Error('Could not select three fresh story locations.')
+  const score = (group) => group.filter((p) => used.has(p.build)).length
+  const best = Math.min(...pool.map(score)), selected = shuffle(pool.filter((group) => score(group) === best))[0]
+  if (!selected || selected.length !== 3) throw new Error('Could not select three coherent story locations.')
   return selected
 }
 const words = (beats) => beats.reduce((n, b) => n + b.line.trim().split(/\s+/).filter(Boolean).length, 0)
@@ -129,9 +133,13 @@ function validate(data, recentTitles, phaseOrder, recentFingerprints, allowedIte
     if (!castIds.includes(b.subject)) b.subject = 'narrator'
     b.action = typeof b.action === 'string' ? b.action.replace(/\s+/g, ' ').trim().slice(0, 180) : ''
     if (b.action.length < 8) b.action = `${b.subject} reacts to the magical ${data.item}.`
+    b.thing = typeof b.thing === 'string' ? b.thing.toLowerCase().replace(/[^a-z0-9 -]/g, '').replace(/\s+/g, ' ').trim().slice(0, 48) : ''
+    if (!b.thing || b.thing.split(/\s+/).length > 5) throw new Error(`Beat ${i + 1} needs one concrete visible object or setting feature in "thing".`)
   }
   const uniqueLines = new Set(data.beats.map((b) => b.line.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()))
   if (uniqueLines.size !== data.beats.length) throw new Error(`The draft still has repeated lines (${uniqueLines.size}/${data.beats.length} unique).`)
+  const visibleProps = new Set(data.beats.map((b) => b.thing).filter((x) => x && x !== data.item))
+  if (visibleProps.size > 4) throw new Error(`The draft uses ${visibleProps.size} different supporting props; reuse at most four so they can be consistently modeled.`)
   if (recentFingerprints.includes(storyFingerprint(data.beats))) throw new Error('This is an exact repeat of a previously generated story. Keep the title style if useful, but create new events and dialogue.')
   const stopWords = new Set('a an and are as at be been but by did do does for from had has have he her here him his i if in is it its let me my narrator of on or our she so that the their them there they this to was we were what when where who will with you your town say said tell told'.split(' '))
   const objectWords = new Set([data.item, ...(data.item === 'mouse' ? ['mice', 'rat'] : [])])
@@ -184,13 +192,13 @@ async function askGemini(places, mode, phaseOrder, recentTitles, recentPremises,
       ? 'Visual mode: bright social comedy. Establish the rule wide, then use distinct prop evidence, expressive close reactions, and a clear reveal. Keep color bright and the main prop readable.'
       : 'Visual mode: two-choice challenge. Open with both labeled choices together, then use one wide establishing view per option, distinct action shots, close reactions, and a final payoff.'
   const prompt = `Invent a genuinely new English story from scratch for a family audience. Do not adapt, paraphrase, or continue an earlier story. The selected visual format is ${mode}; use its visual framing while inventing a fresh plot. Town-rule means a strange rule with a visible consequence; deception means a convincing fake-out and reveal; choice means two options tested in clearly different ways. These are presentation formats, not fixed plots: vary the setting, character goals, relationships, source of conflict, cause-and-effect mechanism, funny moments, dialogue, and payoff. Do not force the same rescue, secret, friendship, three-attempt, or object-centered premise into every story. If a central object helps, choose exactly one from this allowed list: ${allowedItems.join(', ')}. Avoid recent central objects: ${recentItems.join(', ') || 'none'}. Do not use a synonym or variant of a recent central object. The story may instead center on a place, a character's goal, a social misunderstanding, or an unusual event; do not make a listed object the premise by default. Use a clear visual mechanism that the scene renderer can show. Keep names and story details consistent. Do not mention a game, platform, brand or real person. No injury, gore or swearing. Reusable framing phrases such as "In This Town" or similar hooks are allowed and can appear in many different videos; vary the actual characters, problem, events, dialogue, and ending. Avoid repeating an exact title or the same underlying story, not a familiar phrase. Recent titles: ${recentTitles.join(' | ') || 'none'}. Recent story premises (for plot comparison only): ${recentPremises.join(' || ') || 'none yet'}.\n${performanceGuidance}
-Use the numbered phase list as a loose event progression, not a requirement to repeat familiar jokes or premises. Give each event new information or a changed situation. Never make all lines descriptions of travel. Include short quoted dialogue from a friend or adult in at least three beats; make the speaking character the subject of that beat.
+Use the numbered phase list as a loose event progression, not a requirement to repeat familiar jokes or premises. Give each event new information or a changed situation. Never make all lines descriptions of travel. Include short quoted dialogue from a friend or adult in at least three beats; make the speaking character the subject of that beat. The three provided locations form one connected route. Beats 1–8 happen at location 1, 9–16 at location 2, and 17–24 at location 3. Keep every event and its visible action physically plausible for that exact location; make the story travel between them for a clear reason. Do not invent a different landmark unless a listed location supports it. Each beat must name one concrete visible object or setting feature in a "thing" field (1–5 words), directly visible in its line and action. Reuse no more than four distinct supporting things across the story.
 Follow this visual direction while inventing new characters, dialogue, props, and events. Never reuse a sample's wording or scene sequence. ${visualBrief}
 The top-level mode field must be exactly "${mode}". The stable cast keys are narrator (a kid telling the story), teacher, principal and friend. Keep those identities consistent. Locations, in order:
 ${placeList}
-Return only one JSON object with exactly these top-level fields: title (string), mode (string), item (string), keys (array of strings), and beats (array of objects). Return exactly 24 beats in the exact phase order below. Every beat must contain phase, line, subject, and action as strings. The phase field on every beat must match its numbered phase. Do not omit, merge, reorder, or repeat a phase:
+Return only one JSON object with exactly these top-level fields: title (string), mode (string), item (string), keys (array of strings), and beats (array of objects). Return exactly 24 beats in the exact phase order below. Every beat must contain phase, line, subject, action, and thing as strings. The phase field on every beat must match its numbered phase. Do not omit, merge, reorder, or repeat a phase:
 ${phaseGuide}
-Write 110-225 words total, most lines 5-10 words. Each phase is a different event, not a paraphrase of a previous one. Use varied sentence openings and verbs; don't repeat a single central object action through several beats. Include short direct dialogue from a friend or adult in at least three lines; make the quoted speaker the subject. Each beat has four fields: phase, line, subject (one cast key), action (one visible action performed by that subject only). Do not describe other people in the action.` + (correction ? `\nPrevious draft failed validation: ${correction}. Correct it and return a complete new JSON object.` : '')
+Write 110-225 words total, most lines 5-10 words. Each phase is a different event, not a paraphrase of a previous one. Use varied sentence openings and verbs; don't repeat a single central object action through several beats. Include short direct dialogue from a friend or adult in at least three lines; make the quoted speaker the subject. Each beat has five fields: phase, line, subject (one cast key), action (one visible action performed by that subject only), thing (one concrete object or setting feature visible in this beat). Do not describe other people in the action.` + (correction ? `\nPrevious draft failed validation: ${correction}. Correct it and return a complete new JSON object.` : '')
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`
   const payload = {
     systemInstruction: { parts: [{ text: 'Return only one valid JSON object with the exact fields requested by the user prompt. Do not use markdown or add explanations.' }] },
@@ -262,10 +270,11 @@ function buildStory(base, data, places) {
     const sfx = /poof|appear|pop|vanish/i.test(`${b.line} ${b.action}`) ? 'pop' : /ring|ding|buzz|clang/i.test(`${b.line} ${b.action}`) ? 'ting' : /click|snap/i.test(`${b.line} ${b.action}`) ? 'click' : placeStart && i > 0 ? 'whoosh' : null
     const camera = preferredCameras.length && i % 4 === 2 ? preferredCameras[Math.floor(i / 4) % preferredCameras.length] : null
     const shot = { on: 0, frame, ...(camera ? { camera } : {}), who, subject: b.subject, does: b.action, ...(sfx ? { sfx } : {}) }
-    if (showItem) {
+    if (showItem || b.thing === data.item) {
       const scale = /tiny|small|miniature/i.test(`${b.line} ${b.action}`) ? 0.45 : /giant|horse-sized|enormous|huge/i.test(`${b.line} ${b.action}`) ? 2.2 : 0.85
       shot.has = [{ thing: data.item, owner: b.subject, hold: true, size: scale }]
     }
+    if (b.thing && b.thing !== data.item) shot.has = [...(shot.has ?? []), { thing: b.thing, owner: b.subject, hold: false, at: 'front' }]
     return { line: b.line, place: places[pi].name, scene: 'story', style: 'town', see: b.action, how: [how], shots: [shot] }
   })
   return {

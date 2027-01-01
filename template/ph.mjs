@@ -33,7 +33,10 @@ const command = process.argv[2]
 if (command === 'search') {
   if (!query) throw new Error('Usage: node ph.mjs search <words> [--n 12]')
   const catalog = await json(`${API}/assets?type=models`), terms = query.toLowerCase().split(/\s+/), limit = Math.min(30, Math.max(1, Number(opt('--n', '12')) || 12))
-  const matches = Object.entries(catalog).map(([id, x]) => ({ id, ...x })).map((a) => ({ ...a, score: terms.reduce((n, t) => n + ((a.name + ' ' + (a.categories ?? []).join(' ') + ' ' + (a.tags ?? []).join(' ')).toLowerCase().includes(t) ? 1 : 0), 0) })).filter((a) => a.score === terms.length).sort((a, b) => b.score - a.score || a.polycount - b.polycount).slice(0, limit)
+  const matches = Object.entries(catalog).map(([id, x]) => ({ id, ...x })).map((a) => {
+    const tokens = new Set(`${a.name} ${(a.categories ?? []).join(' ')} ${(a.tags ?? []).join(' ')}`.toLowerCase().match(/[a-z0-9]+/g) ?? [])
+    return { ...a, score: terms.filter((t) => tokens.has(t)).length }
+  }).filter((a) => a.score === terms.length).sort((a, b) => b.score - a.score || a.polycount - b.polycount).slice(0, limit)
   if (!matches.length) console.log(`No Poly Haven models matched "${query}". Try broader words.`)
   for (const a of matches) console.log(`${a.id.padEnd(32)} ${a.name} · ${a.polycount?.toLocaleString() ?? '?'} tris · ${(a.tags ?? []).slice(0, 5).join(', ')}`)
 } else if (command === 'get') {
