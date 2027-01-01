@@ -269,7 +269,7 @@ function buildStory(base, data, places) {
     const reaction = /laugh|react|stare|gasp|shock|surprise|cry/i.test(`${b.line} ${b.action}`)
     const reveal = /appear|poof|reveal|discover|find|giant|secret|truth/i.test(`${b.line} ${b.action}`)
     const placeStart = i === 0 || i === perPlace || i === perPlace * 2
-    const frame = placeStart ? 'wide' : dialogue ? 'two' : reaction ? 'face' : preferredFrames.length && i % 3 !== 1 ? preferredFrames[i % preferredFrames.length] : reveal ? 'low' : showItem ? 'medium' : frames[i % frames.length]
+    const frame = placeStart ? 'wide' : b.thing && b.thing !== data.item ? 'medium' : dialogue ? 'two' : reaction ? 'face' : preferredFrames.length && i % 3 !== 1 ? preferredFrames[i % preferredFrames.length] : reveal ? 'low' : showItem ? 'medium' : frames[i % frames.length]
     const who = dialogue && b.subject !== 'narrator' ? [b.subject, 'narrator'] : [b.subject]
     const how = i === 0 ? 'establish' : i === 34 ? 'payoff' : /surprise|discover|realiz|reveal/i.test(`${b.line} ${b.action}`) ? 'reveal' : /laugh|react|stare|gasp/i.test(`${b.line} ${b.action}`) ? 'reaction' : i % 6 === 0 ? 'result' : 'action'
     const sfx = /poof|appear|pop|vanish/i.test(`${b.line} ${b.action}`) ? 'pop' : /ring|ding|buzz|clang/i.test(`${b.line} ${b.action}`) ? 'ting' : /click|snap/i.test(`${b.line} ${b.action}`) ? 'click' : placeStart && i > 0 ? 'whoosh' : null
