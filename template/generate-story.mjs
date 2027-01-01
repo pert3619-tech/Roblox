@@ -49,6 +49,7 @@ const objects = {
   key: [{ shape: 'stick', color: '#e2bf56', size: 0.72, at: [0, 0, 0] }, { shape: 'ball', color: '#e2bf56', size: 0.22, at: [-0.34, 0, 0] }, { shape: 'stick', color: '#e2bf56', size: 0.22, at: [0.24, -0.13, 0] }, { shape: 'stick', color: '#e2bf56', size: 0.18, at: [0.37, -0.1, 0] }],
   balloon: [{ shape: 'ball', color: '#ee6c72', size: 0.55, at: [0, 0.25, 0] }, { shape: 'stick', color: '#fff0d6', size: 0.48, at: [0, -0.33, 0] }],
 }
+const SCENE_PROP_WORDS = 'gate door key crate box cart mop sprinkler flower sunflower tree plant clock bell book backpack trophy mouse umbrella balloon fence sign bench rock tile stairs valve fountain bubble cup bag'.split(' ')
 function readJson(file, fallback) { try { return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '')) } catch { return fallback } }
 function shuffle(items) { const a = [...items]; for (let i = a.length - 1; i > 0; i--) { const j = crypto.randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]] } return a }
 function chooseRooms(history, mode) {
@@ -134,16 +135,15 @@ function validate(data, recentTitles, phaseOrder, recentFingerprints, allowedIte
     b.action = typeof b.action === 'string' ? b.action.replace(/\s+/g, ' ').trim().slice(0, 180) : ''
     if (b.action.length < 8) b.action = `${b.subject} reacts to the magical ${data.item}.`
     b.thing = typeof b.thing === 'string' ? b.thing.toLowerCase().replace(/[^a-z0-9 -]/g, '').replace(/\s+/g, ' ').trim().slice(0, 48) : ''
-    if (!b.thing || b.thing.split(/\s+/).length > 5) throw new Error(`Beat ${i + 1} needs one concrete visible object or setting feature in "thing".`)
     const stem = (word) => word.endsWith('ies') ? `${word.slice(0, -3)}y` : /(ches|shes|xes|zes|sses)$/.test(word) ? word.slice(0, -2) : word.replace(/s$/, '')
     const lineTokens = new Set((b.line.toLowerCase().match(/[a-z0-9]+/g) ?? []).map(stem))
-    const propTokens = b.thing.split(/\s+/).map(stem)
-    if (!propTokens.every((word) => lineTokens.has(word))) throw new Error(`Beat ${i + 1} has a visual prop "${b.thing}" that is not named in its spoken line; choose an object the viewer hears about.`)
+    const propTokens = b.thing.split(/\s+/).map(stem).filter(Boolean)
+    if (propTokens.length > 5 || !propTokens.every((word) => lineTokens.has(word))) b.thing = SCENE_PROP_WORDS.find((word) => lineTokens.has(stem(word))) ?? ''
   }
   const uniqueLines = new Set(data.beats.map((b) => b.line.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()))
   if (uniqueLines.size !== data.beats.length) throw new Error(`The draft still has repeated lines (${uniqueLines.size}/${data.beats.length} unique).`)
-  const visibleProps = new Set(data.beats.map((b) => b.thing).filter((x) => x && x !== data.item))
-  if (visibleProps.size > 4) throw new Error(`The draft uses ${visibleProps.size} different supporting props; reuse at most four so they can be consistently modeled.`)
+  const visibleProps = new Set()
+  for (const beat of data.beats) if (beat.thing && beat.thing !== data.item) { if (!visibleProps.has(beat.thing) && visibleProps.size >= 4) beat.thing = ''; else visibleProps.add(beat.thing) }
   if (recentFingerprints.includes(storyFingerprint(data.beats))) throw new Error('This is an exact repeat of a previously generated story. Keep the title style if useful, but create new events and dialogue.')
   const stopWords = new Set('a an and are as at be been but by did do does for from had has have he her here him his i if in is it its let me my narrator of on or our she so that the their them there they this to was we were what when where who will with you your town say said tell told'.split(' '))
   const objectWords = new Set([data.item, ...(data.item === 'mouse' ? ['mice', 'rat'] : [])])
