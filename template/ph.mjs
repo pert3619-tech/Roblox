@@ -43,8 +43,10 @@ if (command === 'search') {
 } else if (command === 'get') {
   const id = query.split(/\s+/)[0], resolution = opt('--resolution', '1k')
   if (!id || !/^(1k|2k|4k)$/.test(resolution)) throw new Error('Usage: node ph.mjs get <asset-id> [--resolution 1k|2k|4k]')
-  const info = await json(`${API}/assets/${encodeURIComponent(id)}`), files = await json(`${API}/files/${encodeURIComponent(id)}`)
-  const gltf = files[resolution]?.gltf
+  const catalog = await json(`${API}/assets?type=models`), info = catalog[id]
+  if (!info) throw new Error(`Poly Haven model was not in the public catalog: ${id}`)
+  const files = await json(`${API}/files/${encodeURIComponent(id)}`)
+  const gltf = files.gltf?.[resolution]?.gltf
   if (!gltf?.url) throw new Error(`Poly Haven has no ${resolution} glTF for ${id}`)
   const folder = path.join(DIR, 'polyhaven', id), entryFile = path.basename(new URL(gltf.url).pathname)
   const target = path.join(folder, entryFile)
