@@ -133,7 +133,7 @@ function validate(data, recentTitles, phaseOrder, recentFingerprints, allowedIte
     b.line = b.line.replace(/\s+/g, ' ').trim()
     if (!castIds.includes(b.subject)) b.subject = 'narrator'
     b.action = typeof b.action === 'string' ? b.action.replace(/\s+/g, ' ').trim().slice(0, 180) : ''
-    if (b.action.length < 8) b.action = `${b.subject} reacts to the magical ${data.item}.`
+    if (b.action.length < 8) b.action = `${b.subject} reacts to the visible event.`
     b.thing = typeof b.thing === 'string' ? b.thing.toLowerCase().replace(/[^a-z0-9 -]/g, '').replace(/\s+/g, ' ').trim().slice(0, 48) : ''
     const stem = (word) => word.endsWith('ies') ? `${word.slice(0, -3)}y` : /(ches|shes|xes|zes|sses)$/.test(word) ? word.slice(0, -2) : word.replace(/s$/, '')
     const lineTokens = new Set((b.line.toLowerCase().match(/[a-z0-9]+/g) ?? []).map(stem))
@@ -264,7 +264,7 @@ function buildStory(base, data, places) {
   const beats = data.beats.map((b, i) => {
     const pi = Math.min(2, Math.floor(i / perPlace))
     const itemPattern = data.item === 'mouse' ? /\b(?:mouse|mice|rat)\b/i : new RegExp(`\\b${data.item}\\b`, 'i')
-    const showItem = itemPattern.test(`${b.line} ${b.action}`)
+    const showItem = itemPattern.test(b.line)
     const dialogue = /[\"“][^\"”]+[\"”]/.test(b.line)
     const reaction = /laugh|react|stare|gasp|shock|surprise|cry/i.test(`${b.line} ${b.action}`)
     const reveal = /appear|poof|reveal|discover|find|giant|secret|truth/i.test(`${b.line} ${b.action}`)
