@@ -311,6 +311,41 @@ const PLACE_USE = {}, BLOCK_LEDGER = {}, DERR = [], DNOTE = [], LEDGER = [], LAS
 const thingCache = {}, thingModels = new Set(), NEEDS = [], CUSTOM = new Set()
 const PH_THING_CACHE = new Map()
 const { KIT_THING = {} } = await import('./lib/blocky/kits.js').catch(() => ({}))
+const MODEL_INDEX = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'models/index.json'), 'utf8').replace(/^\uFEFF/, '')) } catch { return {} } })()
+const modelInfo = (id) => { if (MODEL_INDEX[id]) return MODEL_INDEX[id]; try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'models/index.json'), 'utf8').replace(/^\uFEFF/, ''))[id] ?? {} } catch { return {} } }
+const marketTitleMatches = (id, word) => { const normalize = (value) => String(value).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).map(singular); const title = normalize(modelInfo(id).title ?? ''); return normalize(word).every((token) => title.includes(token)) }
+
+function marketplaceThing(word) {
+  const normalize = (value) => String(value).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).map(singular)
+  const tokens = normalize(word)
+  const marketEntry = Object.entries(MODEL_INDEX).filter(([id, item]) =>
+    ['Poly Haven', 'shuriken.studio'].includes(item.source) && tokens.every((token) => normalize(item.title).includes(token)))
+    .sort((a, b) => Number(normalize(b[1].title).join(' ') === tokens.join(' ')) - Number(normalize(a[1].title).join(' ') === tokens.join(' ')) || a[1].title.length - b[1].title.length)[0]
+  if (marketEntry) {
+    const [id, item] = marketEntry
+    if (item.source === 'Poly Haven' && !fs.existsSync(path.join(ROOT, String(item.file ?? '').replace(/^\/models\//, 'models/')))) {
+      const assetId = id.slice(3), got = SPAWN(process.execPath, ['ph.mjs', 'get', assetId, '--resolution', '1k'], { cwd: ROOT, encoding: 'utf8', timeout: 120000, windowsHide: true })
+      if (got.status !== 0) return null
+    } else if (item.source === 'shuriken.studio' && !fs.existsSync(path.join(ROOT, 'models', `${id}.glb`))) {
+      const got = SPAWN(process.execPath, ['sk.mjs', 'get', id], { cwd: ROOT, encoding: 'utf8', timeout: 120000, windowsHide: true })
+      if (got.status !== 0) return null
+    }
+    const file = item.source === 'Poly Haven' ? path.join(ROOT, String(item.file ?? '').replace(/^\/models\//, 'models/')) : path.join(ROOT, 'models', `${id}.glb`)
+    if (fs.existsSync(file)) { thingModels.add(id); return { kind: 'model', id } }
+  }
+  const sh = SKNAMES.filter((name) => tokens.every((token) => normalize(name).includes(token))).sort((a, b) => a.length - b.length)[0]
+  if (sh) {
+    const id = `sk-${sh}`
+    if (!fs.existsSync(path.join(ROOT, 'models', `${id}.glb`))) {
+      const got = SPAWN(process.execPath, ['sk.mjs', 'get', sh], { cwd: ROOT, encoding: 'utf8', timeout: 120000, windowsHide: true })
+      if (got.status !== 0) return null
+    }
+    if (fs.existsSync(path.join(ROOT, 'models', `${id}.glb`))) { thingModels.add(id); return { kind: 'model', id } }
+  }
+  const assetId = fetchPh(String(word).toLowerCase())
+  if (assetId) { const id = `ph-${assetId}`; thingModels.add(id); return { kind: 'model', id } }
+  return null
+}
 
 // The story's chosen central object gets a real Poly Haven model when one exists; generated primitives stay as fallback.
 const STORY_ITEM = String(story.keys?.[0] ?? '').toLowerCase().trim()
@@ -376,10 +411,27 @@ const thingsIn = (s, line) => { const out = [], text = `${s.does ?? ''} ${line}`
       if (id) { r = { kind: 'model', id: `ph-${id}` }; thingModels.add(r.id); console.log(`Poly Haven prop: ${id} (cached at 1k)`) }
     }
     r ??= resolveThing(w, true)
+    if (r?.kind === 'fx' || (r?.kind === 'custom' && ['screen', 'place'].includes(CUSTOM_KIND[String(w).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')]))) {
+      // Visual effects and screen/place components are not marketplace prop models.
+    } else if (r?.kind === 'vehicle') {
+      const market = marketplaceThing(w)
+      if (market) r.id = market.id
+      else { NEEDS.push(`NEED: "${w}" has no matching marketplace vehicle model.`); r = null }
+    } else if (r && (r.kind !== 'model' || !['Poly Haven', 'shuriken.studio'].includes(modelInfo(r.id)?.source))) {
+      const market = marketplaceThing(w)
+      if (market) { r = market; CUSTOM.delete(String(w).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')) }
+      else { NEEDS.push(`NEED: "${w}" has no matching Poly Haven or Shuriken marketplace model; choose a market-listed object or update the named object in the story.`); r = null }
+    }
+    if (r?.kind === 'model' && !marketTitleMatches(r.id, w)) {
+      const market = marketplaceThing(w)
+      if (market && marketTitleMatches(market.id, w)) r = market
+      else { NEEDS.push(`NEED: the marketplace result for "${w}" is not actually named as that object; choose a closer model.`); r = null }
+    }
+    if (!r && !FX.includes(String(w).toLowerCase())) NEEDS.push(`NEED: "${w}" could not be resolved to a marketplace model.`)
     if (r) out.push({ word: String(w).toLowerCase(), ...r, ...(typeof h === 'object' ? { opts: h, ...(h.hold === false || h.at ? { hold: false } : {}) } : {}) })
   }   // { "thing": "speech bubble", "text": "..." }: the extra fields go to the custom component
   const named = text.replace(/\b(?:fire|smoke)\s*(?:station|truck|engine|fighters?|man|men|hydrant|alarm|exit|place|works|drill|department|chief|escape|pole|detector)s?\b/g, ' ').replace(/\bfirefighters?\b/g, ' ')   // "fire station", "firefighter", "smoke alarm" name other things, not a fire
-  if (!DIRECTED) for (const w of PROP_NAMES) if (new RegExp(`\\b${w}s?\\b`).test(named) && !out.some((o) => o.word === w)) { const r = resolveThing(w, false); if (r) out.push({ word: w, ...r }) }
+  if (!DIRECTED) for (const w of PROP_NAMES) if (new RegExp(`\\b${w}s?\\b`).test(named) && !out.some((o) => o.word === w)) { const r = marketplaceThing(w); if (r) out.push({ word: w, ...r }) }
   return out }
 // the plan: pure data the engine's director plays (lib/blocky/director.js). Nothing here is code to edit.
 const tags = Object.fromEntries(cast.filter((c) => c.tag).map((c) => [c.name, c.tag])), tagged = new Set()
@@ -690,6 +742,10 @@ if (FACEP) { const ids = FACEP.assignIdentities(PLAN.cast.map((c) => ({ name: c.
 PLAN.thingModels = [...thingModels]
 if (CUSTOM.size || PLACE_CUSTOM.size) PLAN.custom = [...new Set([...CUSTOM, ...PLACE_CUSTOM])]
 if (NEEDS.length) console.log([...new Set(NEEDS)].join('\n'))
+const missingMarketplaceModels = NEEDS.filter((message) => message.includes('marketplace model'))
+if (missingMarketplaceModels.length) fail(`marketplace models are required for every story prop; no model was found for:\n  ${missingMarketplaceModels.join('\n  ')}`)
+const { reviewModelPlacements } = await import('./model-placement-review.mjs')
+await reviewModelPlacements(PLAN, beats)
 const out = `${MARK} from story.json: the engine's director plays this plan (lib/blocky/director.js). Nothing to edit here:
 // change the story in story.json and run node plan-scene.mjs again.
 import { director } from '../lib/blocky/index.js'
