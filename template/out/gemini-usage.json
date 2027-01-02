@@ -1433,6 +1433,60 @@
       ],
       "totalTokens": 9995,
       "remainingTokens": null
+    },
+    {
+      "runId": "53318769647",
+      "startedAt": "2027-01-02T15:38:44.669Z",
+      "capTokens": null,
+      "calls": [
+        {
+          "label": "story generation",
+          "model": "gemini-3.1-flash-lite",
+          "at": "2027-01-02T15:39:00.010Z",
+          "inputTokens": 2984,
+          "outputTokens": 2038,
+          "thinkingTokens": 0,
+          "totalTokens": 5022
+        },
+        {
+          "label": "story generation",
+          "model": "gemini-3.1-flash-lite",
+          "at": "2027-01-02T15:39:03.492Z",
+          "inputTokens": 3069,
+          "outputTokens": 1920,
+          "thinkingTokens": 0,
+          "totalTokens": 4989
+        },
+        {
+          "label": "story generation",
+          "model": "gemini-3.1-flash-lite",
+          "at": "2027-01-02T15:39:07.388Z",
+          "inputTokens": 3069,
+          "outputTokens": 2023,
+          "thinkingTokens": 0,
+          "totalTokens": 5092
+        },
+        {
+          "label": "story generation",
+          "model": "gemini-3.1-flash-lite",
+          "at": "2027-01-02T15:39:11.481Z",
+          "inputTokens": 3069,
+          "outputTokens": 1998,
+          "thinkingTokens": 0,
+          "totalTokens": 5067
+        },
+        {
+          "label": "story generation",
+          "model": "gemini-3.1-flash-lite",
+          "at": "2027-01-02T15:39:15.277Z",
+          "inputTokens": 3069,
+          "outputTokens": 1981,
+          "thinkingTokens": 0,
+          "totalTokens": 5050
+        }
+      ],
+      "totalTokens": 25220,
+      "remainingTokens": null
     }
   ]
 }
