@@ -1,6 +1,6 @@
 # GitHub Actions setup
 
-The workflow in `.github/workflows/daily-video.yml` runs the video pipeline on a GitHub-hosted Linux runner. It starts daily at 16:15 Turkey time, renders at 720p with software graphics, and schedules the finished upload for 00:00 Turkey time. You can also start it from the Actions tab with **Run workflow**.
+The workflow in `.github/workflows/daily-video.yml` runs the video pipeline on a GitHub-hosted Linux runner. GitHub schedules use UTC, so it is configured for `13:15` UTC, which is `16:15` in Turkey (UTC+3), renders at 720p with software graphics, and schedules the finished upload for 00:00 Turkey time. You can also start it from the Actions tab with **Run workflow**.
 
 Add these as repository Actions secrets before enabling the workflow:
 

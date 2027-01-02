@@ -2,8 +2,8 @@ name: Generate and schedule daily Short
 
 on:
   schedule:
-    - cron: '15 16 * * *'
-      timezone: Europe/Istanbul
+    # GitHub schedules use UTC. 13:15 UTC is 16:15 in Turkey (UTC+3).
+    - cron: '15 13 * * *'
   workflow_dispatch:
 
 permissions:

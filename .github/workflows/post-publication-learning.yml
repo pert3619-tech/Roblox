@@ -12,7 +12,6 @@ on:
       - 'template/youtube.mjs'
   schedule:
     - cron: '15 * * * *'
-      timezone: Europe/Istanbul
   workflow_dispatch:
 
 permissions:
