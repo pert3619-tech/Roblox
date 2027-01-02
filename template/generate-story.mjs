@@ -50,7 +50,7 @@ const objects = {
   balloon: [{ shape: 'ball', color: '#ee6c72', size: 0.55, at: [0, 0.25, 0] }, { shape: 'stick', color: '#fff0d6', size: 0.48, at: [0, -0.33, 0] }],
 }
 const MARKET_STORY_ITEMS = new Set(['bell', 'book', 'clock', 'trophy', 'balloon'])
-const SCENE_PROP_WORDS = 'gate door crate box cart sprinkler flower sunflower tree plant clock bell book trophy balloon fence sign bench rock tile stairs fountain bag desk shelf cabinet'.split(' ')
+const SCENE_PROP_WORDS = 'gate door crate box cart sprinkler flower sunflower tree plant clock bell book trophy balloon fence sign bench rock tile stairs fountain bag desk cabinet'.split(' ')
 function readJson(file, fallback) { try { return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '')) } catch { return fallback } }
 function shuffle(items) { const a = [...items]; for (let i = a.length - 1; i > 0; i--) { const j = crypto.randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]] } return a }
 function chooseRooms(history, mode) {
