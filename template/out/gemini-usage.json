@@ -1541,6 +1541,24 @@
       ],
       "totalTokens": 23641,
       "remainingTokens": null
+    },
+    {
+      "runId": "53319604666",
+      "startedAt": "2027-01-02T15:45:56.471Z",
+      "capTokens": null,
+      "calls": [
+        {
+          "label": "story generation",
+          "model": "gemini-3.1-flash-lite",
+          "at": "2027-01-02T15:46:00.216Z",
+          "inputTokens": 2988,
+          "outputTokens": 1902,
+          "thinkingTokens": 0,
+          "totalTokens": 4890
+        }
+      ],
+      "totalTokens": 4890,
+      "remainingTokens": null
     }
   ]
 }
