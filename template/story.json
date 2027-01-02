@@ -1,13 +1,13 @@
 {
-  "title": "The Suspicious Umbrella",
+  "title": "The Silver Mischief Bell",
   "kind": "town",
   "genre": "comedy",
   "format": "vertical",
-  "fps": 30,
-  "seed": 959460185,
+  "fps": 60,
+  "seed": 1007857705,
   "voice": {
-    "provider": "vaaya",
-    "id": "am_adam"
+    "provider": "free",
+    "id": "en-US-AnaNeural"
   },
   "music": "audio/bg.mp3",
   "musicVolume": 0.12,
@@ -16,7 +16,7 @@
     "music": -14
   },
   "keys": [
-    "umbrella",
+    "bell",
     "narrator",
     "teacher",
     "principal",
@@ -45,41 +45,41 @@
       "name": "friend",
       "preset": "kid",
       "role": "kid",
-      "why": "the narrator’s friend who tests the school rule"
+      "why": "the narratorâ€™s friend who tests the school rule"
     }
   ],
   "places": [
     {
-      "name": "the mall food court",
-      "build": "building:mall:food court",
+      "name": "the schoolyard",
+      "build": "world:campus",
       "lines": [
         "1-8"
-      ]
-    },
-    {
-      "name": "the school cafeteria",
-      "build": "room:cafeteria",
-      "lines": [
-        "9-16"
       ]
     },
     {
       "name": "the school hallway",
       "build": "room:hallway",
       "lines": [
+        "9-16"
+      ]
+    },
+    {
+      "name": "the library",
+      "build": "room:library",
+      "lines": [
         "17-24"
       ]
     }
   ],
   "make": {
-    "umbrella": [
+    "bell": [
       {
         "shape": "cone",
-        "color": "#e96356",
-        "size": 0.72,
+        "color": "#e7b94f",
+        "size": 0.85,
         "at": [
           0,
-          0.32,
+          0.25,
           0
         ],
         "turn": [
@@ -90,75 +90,112 @@
       },
       {
         "shape": "stick",
-        "color": "#5a4b42",
-        "size": 0.65,
+        "color": "#8c6a34",
+        "size": 0.45,
         "at": [
           0,
-          -0.18,
+          0.8,
           0
         ]
       },
       {
-        "shape": "stick",
-        "color": "#5a4b42",
-        "size": 0.2,
+        "shape": "ball",
+        "color": "#fff1ad",
+        "size": 0.14,
         "at": [
-          0.08,
-          -0.52,
-          0
-        ],
-        "turn": [
           0,
-          0,
-          90
+          -0.1,
+          0.15
         ]
       }
     ]
   },
   "beats": [
     {
-      "line": "Everyone avoids the red umbrella inside.",
-      "place": "the mall food court",
+      "line": "In this town, every student keeps a silver bell hidden.",
+      "lineType": "narration",
+      "speaker": "narrator",
+      "place": "the schoolyard",
       "scene": "story",
       "style": "town",
-      "see": "narrator points at the umbrella.",
+      "see": "In the open schoolyard, the friend reveals a silver bell.",
       "how": [
         "establish"
       ],
       "shots": [
         {
           "on": 0,
-          "frame": "wide",
+          "frame": "medium",
+          "camera": "left",
           "who": [
-            "narrator"
+            "friend"
           ],
-          "subject": "narrator",
-          "does": "narrator points at the umbrella.",
+          "subject": "friend",
+          "does": "The friend reveals a silver bell in the open schoolyard.",
           "has": [
             {
-              "thing": "umbrella",
-              "owner": "narrator",
+              "thing": "bell",
+              "owner": "friend",
               "hold": true,
+              "at": "front",
+              "size": 1.4,
+              "height": 0.8,
+              "rightOffsetStuds": 0,
+              "forwardOffsetStuds": 0,
+              "yawDeg": 0
+            }
+          ],
+          "thing": "bell",
+          "owner": "friend"
+        }
+      ],
+      "subject": "friend",
+      "holds": 1
+    },
+    {
+      "line": "\"Ring the bell to signal the end of class early.\"",
+      "lineType": "dialogue",
+      "speaker": "teacher",
+      "voice": "en-US-JennyNeural",
+      "place": "the schoolyard",
+      "scene": "story",
+      "style": "town",
+      "see": "Teacher waves a hand toward the school doors.",
+      "how": [
+        "action"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "medium",
+          "who": [
+            "teacher"
+          ],
+          "subject": "teacher",
+          "does": "Teacher waves a hand toward the school doors.",
+          "sfx": "ting",
+          "has": [
+            {
+              "thing": "bell",
+              "owner": "teacher",
+              "hold": false,
+              "at": "front",
               "size": 0.85
             }
           ]
-        },
-        {
-          "on": "red",
-          "frame": "medium",
-          "who": [
-            "narrator"
-          ],
-          "does": "Narrator points, sure of it"
         }
-      ]
+      ],
+      "holds": 1
     },
     {
-      "line": "Principal warns about flying handles.",
-      "place": "the mall food court",
+      "line": "\"I lost mine in the grass yesterday.\"",
+      "lineType": "dialogue",
+      "speaker": "principal",
+      "voice": "en-US-GuyNeural",
+      "place": "the schoolyard",
       "scene": "story",
       "style": "town",
-      "see": "principal nods very seriously.",
+      "see": "Principal scans the ground near a large tree.",
       "how": [
         "action"
       ],
@@ -170,90 +207,53 @@
             "principal"
           ],
           "subject": "principal",
-          "does": "principal nods very seriously."
-        },
-        {
-          "on": "about",
-          "frame": "low",
-          "who": [
-            "principal"
-          ],
-          "does": "Principal points, sure of it"
+          "does": "Principal scans the ground near a large tree."
         }
       ]
     },
     {
-      "line": "Water drips onto the floor tile.",
-      "place": "the mall food court",
+      "line": "I noticed a faint metallic glimmer on the schoolyard stones.",
+      "lineType": "narration",
+      "speaker": "narrator",
+      "place": "the schoolyard",
       "scene": "story",
       "style": "town",
-      "see": "narrator inspects the wet floor.",
+      "see": "A silver bell glimmers on the schoolyard stones.",
       "how": [
         "action"
       ],
       "shots": [
         {
           "on": 0,
-          "frame": "medium",
+          "frame": "insert",
           "who": [
-            "narrator"
+            "thing"
           ],
-          "subject": "narrator",
-          "does": "narrator inspects the wet floor.",
+          "subject": "bell",
+          "thing": "bell",
+          "owner": "narrator",
+          "does": "A silver bell glimmers on the schoolyard stones.",
           "has": [
             {
-              "thing": "umbrella",
+              "thing": "bell",
               "owner": "narrator",
-              "hold": true,
-              "size": 0.85
+              "hold": false,
+              "at": "front"
             }
           ]
-        },
-        {
-          "on": "the",
-          "frame": "low",
-          "who": [
-            "narrator"
-          ],
-          "does": "Narrator points, sure of it"
         }
-      ]
-    },
-    {
-      "line": "Teacher claims it waters indoor ferns.",
-      "place": "the mall food court",
-      "scene": "story",
-      "style": "town",
-      "see": "teacher smiles and adjusts glasses.",
-      "how": [
-        "action"
       ],
-      "shots": [
-        {
-          "on": 0,
-          "frame": "low",
-          "who": [
-            "teacher"
-          ],
-          "subject": "teacher",
-          "does": "teacher smiles and adjusts glasses."
-        },
-        {
-          "on": "waters",
-          "frame": "medium",
-          "who": [
-            "teacher"
-          ],
-          "does": "Teacher points, sure of it"
-        }
-      ]
+      "holds": 1
     },
     {
-      "line": "Friend spots gears under the fabric.",
-      "place": "the mall food court",
+      "line": "\"That is just a shiny discarded coin.\"",
+      "lineType": "dialogue",
+      "speaker": "friend",
+      "voice": "en-GB-MaisieNeural",
+      "place": "the schoolyard",
       "scene": "story",
       "style": "town",
-      "see": "friend whispers about tiny metal wheels.",
+      "see": "Friend kicks a pebble across the yard.",
       "how": [
         "action"
       ],
@@ -265,111 +265,107 @@
             "friend"
           ],
           "subject": "friend",
-          "does": "friend whispers about tiny metal wheels.",
-          "has": [
-            {
-              "thing": "umbrella",
-              "owner": "friend",
-              "hold": true,
-              "size": 0.45
-            }
-          ]
-        },
-        {
-          "on": "under",
-          "frame": "low",
-          "who": [
-            "friend"
-          ],
-          "does": "Friend points, sure of it"
+          "does": "Friend kicks a pebble across the yard."
         }
-      ]
+      ],
+      "holds": 1
     },
     {
-      "line": "The handle turns without any rain.",
-      "place": "the mall food court",
+      "line": "The principal quickly covered the object with a wooden crate.",
+      "lineType": "narration",
+      "speaker": "narrator",
+      "place": "the schoolyard",
       "scene": "story",
       "style": "town",
-      "see": "narrator watches the curved handle spin.",
+      "see": "A wooden crate slides over the hidden silver bell.",
       "how": [
         "action"
       ],
       "shots": [
         {
           "on": 0,
-          "frame": "wide",
+          "frame": "insert",
           "who": [
-            "narrator"
+            "thing"
           ],
-          "subject": "narrator",
-          "does": "narrator watches the curved handle spin."
-        },
-        {
-          "on": "without",
-          "frame": "medium",
-          "who": [
-            "narrator"
-          ],
-          "does": "Narrator points, sure of it"
+          "subject": "crate",
+          "thing": "crate",
+          "owner": "principal",
+          "does": "A wooden crate slides over the hidden silver bell.",
+          "has": [
+            {
+              "thing": "crate",
+              "owner": "principal",
+              "hold": false,
+              "at": "front",
+              "source": "polyhaven",
+              "height": 2.5,
+              "yawDeg": 0,
+              "rightOffsetStuds": 0,
+              "forwardOffsetStuds": 1.5
+            }
+          ]
         }
-      ]
+      ],
+      "holds": 1
     },
     {
-      "line": "Should I touch or run away?",
-      "place": "the mall food court",
+      "line": "We marched toward the school entrance to find the truth.",
+      "lineType": "narration",
+      "speaker": "narrator",
+      "place": "the schoolyard",
       "scene": "story",
       "style": "town",
-      "see": "narrator taps foot on tile.",
+      "see": "The group walks toward the school gate.",
       "how": [
         "result"
       ],
       "shots": [
         {
           "on": 0,
-          "frame": "medium",
+          "frame": "low",
           "who": [
             "narrator"
           ],
           "subject": "narrator",
-          "does": "narrator taps foot on tile.",
-          "has": [
-            {
-              "thing": "umbrella",
-              "owner": "narrator",
-              "hold": true,
-              "size": 0.85
-            }
-          ]
+          "does": "The group walks toward the school gate."
         }
-      ]
+      ],
+      "holds": 1
     },
     {
-      "line": "I poke the ribs gently.",
-      "place": "the mall food court",
+      "line": "Let us check the hallway bookcases for spares.",
+      "lineType": "dialogue",
+      "speaker": "teacher",
+      "voice": "en-US-JennyNeural",
+      "place": "the schoolyard",
       "scene": "story",
       "style": "town",
-      "see": "narrator stretches arm forward cautiously.",
+      "see": "The teacher points toward the library bookcases.",
       "how": [
         "action"
       ],
       "shots": [
         {
           "on": 0,
-          "frame": "face",
+          "frame": "medium",
           "who": [
-            "narrator"
+            "teacher"
           ],
-          "subject": "narrator",
-          "does": "narrator stretches arm forward cautiously."
+          "subject": "teacher",
+          "does": "The teacher points toward the library bookcases."
         }
-      ]
+      ],
+      "holds": 1
     },
     {
-      "line": "Paper confetti spills from the tip.",
-      "place": "the school cafeteria",
+      "line": "We stepped inside the long, quiet school hallway.",
+      "lineType": "narration",
+      "speaker": "narrator",
+      "place": "the school hallway",
       "scene": "story",
       "style": "town",
-      "see": "narrator catches blue paper shreds.",
+      "see": "The group stands on the tiled floor.",
       "how": [
         "action"
       ],
@@ -381,425 +377,367 @@
             "narrator"
           ],
           "subject": "narrator",
-          "does": "narrator catches blue paper shreds.",
-          "sfx": "whoosh",
-          "has": [
-            {
-              "thing": "umbrella",
-              "owner": "narrator",
-              "hold": true,
-              "size": 0.85
-            }
-          ]
-        },
-        {
-          "on": "from",
-          "frame": "medium",
-          "who": [
-            "narrator"
-          ],
-          "does": "Narrator points, sure of it"
+          "does": "The group stands on the tiled floor.",
+          "sfx": "whoosh"
         }
-      ]
+      ],
+      "holds": 1
     },
     {
-      "line": "Principal blames the cafeteria machine.",
-      "place": "the school cafeteria",
+      "line": "My crate feels suspiciously light today.",
+      "lineType": "dialogue",
+      "speaker": "friend",
+      "voice": "en-GB-MaisieNeural",
+      "place": "the school hallway",
       "scene": "story",
       "style": "town",
-      "see": "principal points toward milk cartons.",
+      "see": "The friend lifts the wooden crate toward the camera, puzzled by its light weight.",
       "how": [
         "action"
       ],
       "shots": [
         {
           "on": 0,
-          "frame": "two",
-          "who": [
-            "principal"
-          ],
-          "subject": "principal",
-          "does": "principal points toward milk cartons."
-        },
-        {
-          "on": "cafeteria",
           "frame": "medium",
           "who": [
-            "principal"
+            "friend"
           ],
-          "does": "Principal points, sure of it"
+          "subject": "friend",
+          "does": "The friend lifts the wooden crate toward the camera, puzzled by its light weight.",
+          "has": [
+            {
+              "thing": "crate",
+              "owner": "friend",
+              "hold": true,
+              "at": "front",
+              "size": 1.4,
+              "height": 1.3,
+              "rightOffsetStuds": 0,
+              "forwardOffsetStuds": 0,
+              "yawDeg": 0
+            }
+          ]
         }
-      ]
+      ],
+      "holds": 1
     },
     {
-      "line": "Teacher planned a surprise assembly.",
-      "place": "the school cafeteria",
+      "line": "The principal pulled a silver bell from the crate.",
+      "lineType": "narration",
+      "speaker": "narrator",
+      "place": "the school hallway",
       "scene": "story",
       "style": "town",
-      "see": "teacher hides a party horn.",
+      "see": "The principal lifts a silver bell from the crate.",
       "how": [
         "reveal"
       ],
       "shots": [
         {
           "on": 0,
-          "frame": "face",
+          "frame": "wide",
+          "camera": "left",
           "who": [
-            "teacher"
+            "thing"
           ],
-          "subject": "teacher",
-          "does": "teacher hides a party horn.",
+          "subject": "bell",
+          "thing": "bell",
+          "owner": "principal",
+          "does": "The silver bell appears beside the crate.",
           "has": [
             {
-              "thing": "umbrella",
-              "owner": "teacher",
-              "hold": true,
-              "size": 0.85
-            }
-          ]
-        },
-        {
-          "on": "surprise",
-          "frame": "medium",
-          "who": [
-            "teacher"
-          ],
-          "does": "Teacher points, sure of it"
-        }
-      ]
-    },
-    {
-      "line": "Friend pulls the hidden pull-string.",
-      "place": "the school cafeteria",
-      "scene": "story",
-      "style": "town",
-      "see": "friend yuges the fabric cord.",
-      "how": [
-        "action"
-      ],
-      "shots": [
-        {
-          "on": 0,
-          "frame": "medium",
-          "who": [
-            "friend"
-          ],
-          "subject": "friend",
-          "does": "friend yuges the fabric cord.",
-          "sfx": "ting"
-        },
-        {
-          "on": "hidden",
-          "frame": "low",
-          "who": [
-            "friend"
-          ],
-          "does": "Friend points, sure of it"
-        }
-      ]
-    },
-    {
-      "line": "The umbrella pops open into cake.",
-      "place": "the school cafeteria",
-      "scene": "story",
-      "style": "town",
-      "see": "narrator gasps at frosted layers.",
-      "how": [
-        "reaction"
-      ],
-      "shots": [
-        {
-          "on": 0,
-          "frame": "face",
-          "who": [
-            "narrator"
-          ],
-          "subject": "narrator",
-          "does": "narrator gasps at frosted layers.",
-          "sfx": "pop",
-          "has": [
-            {
-              "thing": "umbrella",
-              "owner": "narrator",
-              "hold": true,
-              "size": 0.85
-            }
-          ]
-        },
-        {
-          "on": "open",
-          "frame": "medium",
-          "who": [
-            "narrator"
-          ],
-          "does": "Narrator points, sure of it"
-        }
-      ]
-    },
-    {
-      "line": "Teacher insists umbrellas are just tools.",
-      "place": "the school cafeteria",
-      "scene": "story",
-      "style": "town",
-      "see": "teacher shakes head with a grin.",
-      "how": [
-        "action"
-      ],
-      "shots": [
-        {
-          "on": 0,
-          "frame": "low",
-          "who": [
-            "teacher"
-          ],
-          "subject": "teacher",
-          "does": "teacher shakes head with a grin."
-        },
-        {
-          "on": "are",
-          "frame": "medium",
-          "who": [
-            "teacher"
-          ],
-          "does": "Teacher points, sure of it"
-        }
-      ]
-    },
-    {
-      "line": "Principal laughs at the clever trick.",
-      "place": "the school cafeteria",
-      "scene": "story",
-      "style": "town",
-      "see": "principal claps both hands together.",
-      "how": [
-        "reaction"
-      ],
-      "shots": [
-        {
-          "on": 0,
-          "frame": "face",
-          "who": [
-            "principal"
-          ],
-          "subject": "principal",
-          "does": "principal claps both hands together.",
-          "has": [
-            {
-              "thing": "umbrella",
+              "thing": "bell",
               "owner": "principal",
-              "hold": true,
-              "size": 0.85
+              "hold": false,
+              "at": "side",
+              "height": 1,
+              "yawDeg": 90,
+              "rightOffsetStuds": 2,
+              "forwardOffsetStuds": 1
             }
           ]
-        },
-        {
-          "on": "the",
-          "frame": "medium",
-          "who": [
-            "principal"
-          ],
-          "does": "Principal laughs"
         }
-      ]
-    },
-    {
-      "line": "Frosting drips onto my sneaker.",
-      "place": "the school cafeteria",
-      "scene": "story",
-      "style": "town",
-      "see": "narrator wipes shoe with napkin.",
-      "how": [
-        "action"
       ],
-      "shots": [
-        {
-          "on": 0,
-          "frame": "wide",
-          "who": [
-            "narrator"
-          ],
-          "subject": "narrator",
-          "does": "narrator wipes shoe with napkin."
-        },
-        {
-          "on": "onto",
-          "frame": "medium",
-          "who": [
-            "narrator"
-          ],
-          "does": "Narrator points, sure of it"
-        }
-      ]
+      "holds": 1
     },
     {
-      "line": "Teacher admits baking past the umbrella.",
+      "line": "\"Why are you holding the student bells?\"",
+      "lineType": "dialogue",
+      "speaker": "teacher",
+      "voice": "en-US-JennyNeural",
       "place": "the school hallway",
       "scene": "story",
       "style": "town",
-      "see": "teacher holds up a spatula.",
+      "see": "Teacher glares at the principal.",
       "how": [
         "action"
       ],
       "shots": [
         {
           "on": 0,
-          "frame": "wide",
+          "frame": "medium",
           "who": [
             "teacher"
           ],
           "subject": "teacher",
-          "does": "teacher holds up a spatula.",
-          "sfx": "whoosh",
+          "does": "Teacher glares at the principal.",
+          "sfx": "ting",
           "has": [
             {
-              "thing": "umbrella",
+              "thing": "bell",
               "owner": "teacher",
               "hold": true,
               "size": 0.85
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "line": "\"I collect them to keep the hallways silent.\"",
+      "lineType": "dialogue",
+      "speaker": "principal",
+      "voice": "en-US-GuyNeural",
+      "place": "the school hallway",
+      "scene": "story",
+      "style": "town",
+      "see": "Principal stacks the bells on a metal desk.",
+      "how": [
+        "result"
+      ],
+      "shots": [
         {
-          "on": "past",
-          "frame": "medium",
+          "on": 0,
+          "frame": "insert",
+          "who": [
+            "thing"
+          ],
+          "subject": "bell",
+          "thing": "bell",
+          "owner": "principal",
+          "does": "Close view of the collected silver bells.",
+          "has": [
+            {
+              "thing": "bell",
+              "owner": "principal",
+              "hold": false,
+              "at": "front"
+            }
+          ]
+        }
+      ],
+      "holds": 1
+    },
+    {
+      "line": "The teacher looked quite shocked by this confession.",
+      "lineType": "narration",
+      "speaker": "narrator",
+      "place": "the school hallway",
+      "scene": "story",
+      "style": "town",
+      "see": "Teacher leans against the wall in disbelief.",
+      "how": [
+        "action"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "low",
           "who": [
             "teacher"
           ],
-          "does": "Teacher points, sure of it"
+          "subject": "teacher",
+          "does": "Teacher leans against the wall in disbelief."
         }
-      ]
+      ],
+      "holds": 1
     },
     {
-      "line": "Everyone lines up for sweet slices.",
+      "line": "\"This is against the school rule book!\"",
+      "lineType": "dialogue",
+      "speaker": "friend",
+      "voice": "en-GB-MaisieNeural",
       "place": "the school hallway",
       "scene": "story",
       "style": "town",
-      "see": "narrator joins the hungry queue.",
+      "see": "The friend turns from the notice and follows the principal toward the library doorway.",
       "how": [
         "action"
       ],
       "shots": [
         {
           "on": 0,
-          "frame": "face",
-          "who": [
-            "narrator"
-          ],
-          "subject": "narrator",
-          "does": "narrator joins the hungry queue."
-        },
-        {
-          "on": "for",
           "frame": "medium",
           "who": [
-            "narrator"
-          ],
-          "does": "Narrator points, sure of it"
-        }
-      ]
-    },
-    {
-      "line": "Friend gets the last cherry piece.",
-      "place": "the school hallway",
-      "scene": "story",
-      "style": "town",
-      "see": "friend runs away laughing loudly.",
-      "how": [
-        "reaction"
-      ],
-      "shots": [
-        {
-          "on": 0,
-          "frame": "face",
-          "who": [
-            "friend"
+            "friend",
+            "principal"
           ],
           "subject": "friend",
-          "does": "friend runs away laughing loudly.",
+          "does": "The friend follows the principal toward the library doorway.",
           "has": [
             {
-              "thing": "umbrella",
+              "thing": "book",
               "owner": "friend",
-              "hold": true,
-              "size": 0.85
+              "hold": false,
+              "at": "wall",
+              "source": "polyhaven",
+              "height": 1.5,
+              "yawDeg": 0,
+              "rightOffsetStuds": 0,
+              "forwardOffsetStuds": -2.5
             }
           ]
-        },
-        {
-          "on": "last",
-          "frame": "medium",
-          "who": [
-            "friend"
-          ],
-          "does": "Friend points, sure of it"
         }
       ]
     },
     {
-      "line": "Principal closes the canvas canopy.",
-      "place": "the school hallway",
+      "line": "\"Follow me to the library to discuss this.\"",
+      "lineType": "dialogue",
+      "speaker": "principal",
+      "voice": "en-US-GuyNeural",
+      "place": "the library",
       "scene": "story",
       "style": "town",
-      "see": "principal snaps the ribs shut.",
+      "see": "The principal leads the group through the open doorway into the library.",
       "how": [
-        "action"
+        "result"
       ],
       "shots": [
         {
           "on": 0,
-          "frame": "two",
+          "frame": "wide",
           "who": [
             "principal"
           ],
           "subject": "principal",
-          "does": "principal snaps the ribs shut.",
-          "sfx": "click"
-        },
-        {
-          "on": "the",
-          "frame": "medium",
-          "who": [
-            "principal"
-          ],
-          "does": "Principal points, sure of it"
+          "does": "The principal leads the group through the open doorway into the library."
         }
-      ]
+      ],
+      "holds": 1
     },
     {
-      "line": "I score a chocolate sprinkle.",
-      "place": "the school hallway",
+      "line": "We arrived at rows of tall library bookcases.",
+      "lineType": "narration",
+      "speaker": "narrator",
+      "place": "the library",
       "scene": "story",
       "style": "town",
-      "see": "narrator picks up a treat.",
+      "see": "The group walks into the quiet library room.",
       "how": [
         "action"
       ],
       "shots": [
         {
           "on": 0,
-          "frame": "medium",
+          "frame": "wide",
           "who": [
             "narrator"
           ],
           "subject": "narrator",
-          "does": "narrator picks up a treat.",
+          "does": "The group walks into the quiet library room.",
+          "sfx": "whoosh"
+        }
+      ],
+      "holds": 1
+    },
+    {
+      "line": "Wait, I see a hidden exit behind that bookcase.",
+      "lineType": "dialogue",
+      "speaker": "friend",
+      "voice": "en-GB-MaisieNeural",
+      "place": "the library",
+      "scene": "story",
+      "style": "town",
+      "see": "The friend pushes a heavy wooden bookcase aside.",
+      "how": [
+        "action"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "insert",
+          "who": [
+            "thing"
+          ],
+          "subject": "bookcase",
+          "thing": "bookcase",
+          "owner": "friend",
+          "does": "The bookcase slides aside, revealing the hidden exit.",
           "has": [
             {
-              "thing": "umbrella",
-              "owner": "narrator",
-              "hold": true,
-              "size": 0.85
+              "thing": "bookcase",
+              "owner": "friend",
+              "hold": false,
+              "at": "side",
+              "source": "polyhaven",
+              "height": 4.5,
+              "yawDeg": 90,
+              "rightOffsetStuds": 2.5,
+              "forwardOffsetStuds": 0
             }
           ]
+        }
+      ],
+      "holds": 1
+    },
+    {
+      "line": "I grabbed the silver bell from the principal’s crate.",
+      "lineType": "narration",
+      "speaker": "narrator",
+      "place": "the library",
+      "scene": "story",
+      "style": "town",
+      "see": "The narrator grabs the silver bell from the principal’s crate.",
+      "how": [
+        "result"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "wide",
+          "who": [
+            "narrator"
+          ],
+          "subject": "narrator",
+          "does": "The narrator grabs the silver bell from the principal’s crate.",
+          "has": [
+            {
+              "thing": "crate",
+              "owner": "narrator",
+              "hold": false,
+              "at": "front",
+              "size": 0.85,
+              "height": 2,
+              "yawDeg": 0,
+              "rightOffsetStuds": 0,
+              "forwardOffsetStuds": 1.5,
+              "source": "polyhaven"
+            }
+          ],
+          "camera": "left"
+        },
+        {
+          "on": "bell",
+          "frame": "insert",
+          "who": [
+            "thing"
+          ],
+          "subject": "bell",
+          "thing": "bell",
+          "owner": "narrator",
+          "does": "close insert of the bell"
         }
       ]
     },
     {
-      "line": "Teacher sneezes into powdered sugar.",
-      "place": "the school hallway",
+      "line": "\"The principal is hiding our belongings again!\"",
+      "lineType": "dialogue",
+      "speaker": "teacher",
+      "voice": "en-US-JennyNeural",
+      "place": "the library",
       "scene": "story",
       "style": "town",
-      "see": "teacher blinks through white dust.",
+      "see": "Teacher raises a hand to alert others.",
       "how": [
         "action"
       ],
@@ -811,84 +749,148 @@
             "teacher"
           ],
           "subject": "teacher",
-          "does": "teacher blinks through white dust."
-        },
+          "does": "Teacher raises a hand to alert others.",
+          "sfx": "ting"
+        }
+      ],
+      "holds": 1
+    },
+    {
+      "line": "\"I only wanted a quiet afternoon shift.\"",
+      "lineType": "dialogue",
+      "speaker": "principal",
+      "voice": "en-US-GuyNeural",
+      "place": "the library",
+      "scene": "story",
+      "style": "town",
+      "see": "Principal drops the bag on the floor.",
+      "how": [
+        "action"
+      ],
+      "shots": [
         {
-          "on": "into",
+          "on": 0,
+          "frame": "medium",
+          "who": [
+            "principal"
+          ],
+          "subject": "principal",
+          "does": "Principal drops the bag on the floor."
+        }
+      ],
+      "holds": 1
+    },
+    {
+      "line": "\"Return every bell to the students immediately.\"",
+      "lineType": "dialogue",
+      "speaker": "teacher",
+      "voice": "en-US-JennyNeural",
+      "place": "the library",
+      "scene": "story",
+      "style": "town",
+      "see": "Teacher points toward the school exit.",
+      "how": [
+        "action"
+      ],
+      "shots": [
+        {
+          "on": 0,
           "frame": "low",
           "who": [
             "teacher"
           ],
-          "does": "Teacher points, sure of it"
-        }
-      ]
-    },
-    {
-      "line": "Friend points at another wet handle.",
-      "place": "the school hallway",
-      "scene": "story",
-      "style": "town",
-      "see": "friend gestures down the hallway.",
-      "how": [
-        "action"
-      ],
-      "shots": [
-        {
-          "on": 0,
-          "frame": "medium",
-          "who": [
-            "friend"
-          ],
-          "subject": "friend",
-          "does": "friend gestures down the hallway.",
+          "subject": "teacher",
+          "does": "Teacher points toward the school exit.",
           "has": [
             {
-              "thing": "umbrella",
-              "owner": "friend",
-              "hold": true,
+              "thing": "bell",
+              "owner": "teacher",
+              "hold": false,
+              "at": "front",
               "size": 0.85
             }
           ]
-        },
-        {
-          "on": "another",
-          "frame": "low",
-          "who": [
-            "friend"
-          ],
-          "does": "Friend points, sure of it"
         }
-      ]
+      ],
+      "holds": 1
     },
     {
-      "line": "We chase the next bakery storm.",
-      "place": "the school hallway",
+      "line": "We walked back to the yard as classes ended.",
+      "lineType": "narration",
+      "speaker": "narrator",
+      "place": "the library",
       "scene": "story",
       "style": "town",
-      "see": "narrator sprints past lockers.",
+      "see": "The group exits the library into the sunlight.",
       "how": [
         "action"
       ],
       "shots": [
         {
           "on": 0,
-          "frame": "low",
+          "frame": "wide",
           "who": [
             "narrator"
           ],
           "subject": "narrator",
-          "does": "narrator sprints past lockers."
-        },
-        {
-          "on": "next",
-          "frame": "medium",
-          "who": [
-            "narrator"
-          ],
-          "does": "Narrator points, sure of it"
+          "does": "The group exits the library into the sunlight."
         }
-      ]
+      ],
+      "holds": 1
+    },
+    {
+      "line": "In this town, every student rings their bell happily.",
+      "lineType": "narration",
+      "speaker": "narrator",
+      "place": "the library",
+      "scene": "story",
+      "style": "town",
+      "see": "Students hold their silver bells high in the air.",
+      "how": [
+        "payoff"
+      ],
+      "shots": [
+        {
+          "on": 0,
+          "frame": "insert",
+          "who": [
+            "thing"
+          ],
+          "subject": "bell",
+          "thing": "bell",
+          "owner": "narrator",
+          "does": "Close insert of the narrator ringing the silver bell.",
+          "sfx": "ting",
+          "has": [
+            {
+              "thing": "bell",
+              "owner": "narrator",
+              "hold": true,
+              "at": "front",
+              "size": 1.5,
+              "height": 0.9,
+              "rightOffsetStuds": 0,
+              "forwardOffsetStuds": 0.8
+            }
+          ]
+        }
+      ],
+      "holds": 1
     }
   ],
-  "mode": "deception"
+  "mode": "deception",
+  "caption": {
+    "style": "low",
+    "words": 3,
+    "keyColors": [
+      "#ffffff"
+    ],
+    "y": 0.66
+  },
+  "taste": {
+    "life": {
+      "people": 0,
+      "cars": 0
+    }
+  }
 }

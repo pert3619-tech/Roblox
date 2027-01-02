@@ -2988,5 +2988,251 @@
   ],
   "polycount": 5480,
   "resolution": "1k"
+ },
+ "sk-christmas-bells-set": {
+  "title": "christmas bells set",
+  "class": "prop",
+  "kit": "shuriken:christmas-decorations",
+  "units": "studs",
+  "source": "shuriken.studio",
+  "rigged": {},
+  "night": null
+ },
+ "sk-jungle-tree-set": {
+  "title": "jungle tree set",
+  "class": "prop",
+  "kit": "shuriken:jungle-temple",
+  "units": "studs",
+  "source": "shuriken.studio",
+  "rigged": {},
+  "night": null
+ },
+ "ph-cement_bag": {
+  "title": "Cement Bag",
+  "class": "prop",
+  "size_m": {
+   "x": 4.624738246202469,
+   "y": 6.9958412647247314,
+   "z": 1.7990987002849579
+  },
+  "file": "/models/polyhaven/cement_bag/cement_bag_1k.gltf",
+  "describe": "Free 4K model of a worn 50kg cement bag with red branding, crisp print, realistic paper wrinkles, scuffs and sealed corners, detailed safety icons and text.",
+  "source": "Poly Haven",
+  "license": "CC0",
+  "authors": [
+   "PierreB3D"
+  ],
+  "polycount": 844,
+  "resolution": "1k"
+ },
+ "ph-flower_empodium": {
+  "title": "Flower Empodium",
+  "class": "prop",
+  "size_m": {
+   "x": 13.228426575660706,
+   "y": 2.840941548347473,
+   "z": 2.683515117969364
+  },
+  "file": "/models/polyhaven/flower_empodium/flower_empodium_1k.gltf",
+  "describe": "Free 4K model of Empodium wildflower - realistic yellow Namaqualand groundcover with detailed textures and multiple growth variations.",
+  "source": "Poly Haven",
+  "license": "CC0",
+  "authors": [
+   "Jenelle van Heerden",
+   "Rico Cilliers"
+  ],
+  "polycount": 5820,
+  "resolution": "1k"
+ },
+ "sk-gold-coin-trophy": {
+  "title": "gold coin trophy",
+  "class": "prop",
+  "kit": "shuriken:tycoon",
+  "units": "studs",
+  "source": "shuriken.studio",
+  "rigged": {},
+  "night": null
+ },
+ "ph-jacaranda_tree": {
+  "title": "Jacaranda Tree",
+  "class": "prop",
+  "size_m": {
+   "x": 241.69849395751953,
+   "y": 180.28766632080078,
+   "z": 198.29095542430878
+  },
+  "file": "/models/polyhaven/jacaranda_tree/jacaranda_tree_1k.gltf",
+  "describe": "Free 8K Jacaranda tree model - lush, wide canopy of dense leaves, detailed bark and branching, natural multi-trunk silhouette.",
+  "source": "Poly Haven",
+  "license": "CC0",
+  "authors": [
+   "Rob Tuytel",
+   "Rico Cilliers"
+  ],
+  "polycount": 312356,
+  "resolution": "1k"
+ },
+ "sk-glam-party-balloons": {
+  "title": "glam party balloons",
+  "class": "prop",
+  "kit": "shuriken:new-years-party",
+  "units": "studs",
+  "source": "shuriken.studio",
+  "rigged": {},
+  "night": null
+ },
+ "ph-cardboard_box_01": {
+  "title": "Cardboard Box 01",
+  "class": "prop",
+  "size_m": {
+   "x": 3.8702359795570374,
+   "y": 5.158704221248627,
+   "z": 3.417995423078537
+  },
+  "file": "/models/polyhaven/cardboard_box_01/cardboard_box_01_1k.gltf",
+  "describe": "Free 4K model of a worn, creased cardboard box with torn flaps, taped seams and a weathered strap - aged, dented paper texture and realistic damage.",
+  "source": "Poly Haven",
+  "license": "CC0",
+  "authors": [
+   "Rahul Chaudhary"
+  ],
+  "polycount": 16952,
+  "resolution": "1k"
+ },
+ "ph-metal_office_desk": {
+  "title": "Metal Office Desk",
+  "class": "prop",
+  "size_m": {
+   "x": 20.000003576278687,
+   "y": 9.472135305404663,
+   "z": 7.875000089406967
+  },
+  "file": "/models/polyhaven/metal_office_desk/metal_office_desk_1k.gltf",
+  "describe": "Free 8k metal office desk model with worn grey finish, dual pedestal drawers, chrome handles and tapered legs - sturdy industrial mid-century look.",
+  "source": "Poly Haven",
+  "license": "CC0",
+  "authors": [
+   "Ulan Cabanilla"
+  ],
+  "polycount": 6898,
+  "resolution": "1k"
+ },
+ "ph-book_encyclopedia_set_01": {
+  "title": "Book Encyclopedia Set 01",
+  "class": "prop",
+  "size_m": {
+   "x": 5.512974057346582,
+   "y": 1.6306233406066895,
+   "z": 2.3741818653931634
+  },
+  "file": "/models/polyhaven/book_encyclopedia_set_01/book_encyclopedia_set_01_1k.gltf",
+  "describe": "Free 8K set of vintage leather-bound encyclopedia volumes with gold-embossed spines, alphabetic labels and realistic wear, warm brown tones.",
+  "source": "Poly Haven",
+  "license": "CC0",
+  "authors": [
+   "John Malcolm"
+  ],
+  "polycount": 67306,
+  "resolution": "1k"
+ },
+ "sk-healing-fountain": {
+  "title": "healing fountain",
+  "class": "prop",
+  "kit": "shuriken:fantasy",
+  "units": "studs",
+  "source": "shuriken.studio",
+  "rigged": {},
+  "night": null
+ },
+ "ph-wooden_crate_02": {
+  "title": "Wooden Crate 02",
+  "class": "prop",
+  "size_m": {
+   "x": 11.663258671760559,
+   "y": 5.2910104393959045,
+   "z": 4.639545381069183
+  },
+  "file": "/models/polyhaven/wooden_crate_02/wooden_crate_02_1k.gltf",
+  "describe": "Free 8K model of a vintage wooden crate with worn planks, dovetail joins, brass corner plates and rope handles - ideal for maritime, colonial or farmhouse props.",
+  "source": "Poly Haven",
+  "license": "CC0",
+  "authors": [
+   "James Ray Cock",
+   "Jurita Burger"
+  ],
+  "polycount": 5176,
+  "resolution": "1k"
+ },
+ "ph-large_iron_gate": {
+  "title": "Large Iron Gate",
+  "class": "prop",
+  "size_m": {
+   "x": 29.5009183883667,
+   "y": 0.9733648598194122,
+   "z": 29.286537868902087
+  },
+  "file": "/models/polyhaven/large_iron_gate/large_iron_gate_1k.gltf",
+  "describe": "Free 8K model - large cast-iron double gate with arched tops, ring motifs, spear finials and weathered rust; ornate, sturdy entrance panels.",
+  "source": "Poly Haven",
+  "license": "CC0",
+  "authors": [
+   "Josh Dean"
+  ],
+  "polycount": 38140,
+  "resolution": "1k"
+ },
+ "ph-industrial_storage_cart": {
+  "title": "Industrial Storage Cart",
+  "class": "prop",
+  "size_m": {
+   "x": 16.03348672389984,
+   "y": 11.027454733848572,
+   "z": 13.773844093084335
+  },
+  "file": "/models/polyhaven/industrial_storage_cart/industrial_storage_cart_1k.gltf",
+  "describe": "Free 8K model of a weathered industrial storage cart with riveted steel frame, two trays, lower double-door cabinet, rolling casters, chipped paint and rust.",
+  "source": "Poly Haven",
+  "license": "CC0",
+  "authors": [
+   "Jule Bielitz"
+  ],
+  "polycount": 18902,
+  "resolution": "1k"
+ },
+ "ph-old_military_crate": {
+  "title": "Old Military Crate",
+  "class": "prop",
+  "size_m": {
+   "x": 18.153856992721558,
+   "y": 9.790960550308228,
+   "z": 3.00932839512825
+  },
+  "file": "/models/polyhaven/old_military_crate/old_military_crate_1k.gltf",
+  "describe": "Free 8K model of an old green military crate with worn wood, chipped paint, metal latches, stenciled markings and a canvas flap, shown open and closed.",
+  "source": "Poly Haven",
+  "license": "CC0",
+  "authors": [
+   "Jack Mavar"
+  ],
+  "polycount": 10476,
+  "resolution": "1k"
+ },
+ "sk-north-pole-gate": {
+  "title": "north pole gate",
+  "class": "building",
+  "kit": "shuriken:north-pole-workshop",
+  "units": "studs",
+  "source": "shuriken.studio",
+  "rigged": {},
+  "night": null
+ },
+ "sk-secret-bookcase-passage": {
+  "title": "secret bookcase passage",
+  "class": "prop",
+  "kit": "shuriken:spy-lab",
+  "units": "studs",
+  "source": "shuriken.studio",
+  "rigged": {},
+  "night": null
  }
 }

@@ -1,132 +1,5 @@
 [
   {
-    "at": "2026-12-27T11:01:06.132Z",
-    "title": "The Glittering Gumball",
-    "item": "clock",
-    "places": [
-      "room:library",
-      "world:suburb",
-      "world:campus"
-    ]
-  },
-  {
-    "at": "2026-12-27T11:12:46.645Z",
-    "title": "The Magical Trophy: The Singing Spoon",
-    "item": "trophy",
-    "places": [
-      "world:plaza",
-      "room:library",
-      "world:suburb"
-    ]
-  },
-  {
-    "at": "2026-12-27T11:17:40.044Z",
-    "title": "The Wobbly Waffle Iron Backpack",
-    "item": "backpack",
-    "places": [
-      "world:suburb",
-      "world:plaza",
-      "world:campus"
-    ]
-  },
-  {
-    "at": "2026-12-27T11:30:15.100Z",
-    "title": "The Squeaky Sneaker Trophy",
-    "item": "trophy",
-    "places": [
-      "world:suburb",
-      "world:park",
-      "room:library"
-    ]
-  },
-  {
-    "at": "2026-12-27T12:06:27.823Z",
-    "title": "The Bouncing Banana Backpack",
-    "item": "backpack",
-    "places": [
-      "room:hallway",
-      "world:plaza",
-      "room:classroom"
-    ]
-  },
-  {
-    "at": "2026-12-27T14:31:14.044Z",
-    "title": "The Wobbly Trophy",
-    "item": "trophy",
-    "mode": "town-rule",
-    "places": [
-      "world:suburb",
-      "world:beach",
-      "world:park"
-    ]
-  },
-  {
-    "at": "2026-12-27T16:08:07.831Z",
-    "title": "The Bandit Balloon",
-    "item": "balloon",
-    "mode": "deception",
-    "places": [
-      "building:town hall:meeting",
-      "room:cafeteria",
-      "building:mall:lobby"
-    ]
-  },
-  {
-    "at": "2026-12-27T16:31:08.065Z",
-    "title": "The Clockwork Campus Clock",
-    "item": "clock",
-    "mode": "choice",
-    "places": [
-      "world:beach",
-      "building:office:office",
-      "world:campus"
-    ]
-  },
-  {
-    "at": "2026-12-27T16:58:14.440Z",
-    "title": "The Rule Balloon",
-    "item": "balloon",
-    "mode": "town-rule",
-    "places": [
-      "world:forest",
-      "world:suburb",
-      "world:park"
-    ]
-  },
-  {
-    "at": "2026-12-27T18:35:59.821Z",
-    "title": "The Secret Rule Key",
-    "item": "key",
-    "mode": "deception",
-    "places": [
-      "room:cafeteria",
-      "building:mall:lobby",
-      "room:hallway"
-    ]
-  },
-  {
-    "at": "2026-12-27T18:53:49.006Z",
-    "title": "The Barrier Balloon",
-    "item": "balloon",
-    "mode": "choice",
-    "places": [
-      "building:office:garage",
-      "world:beach",
-      "world:plaza"
-    ]
-  },
-  {
-    "at": "2026-12-27T19:13:29.077Z",
-    "title": "The Whispering Umbrella",
-    "item": "umbrella",
-    "mode": "town-rule",
-    "places": [
-      "world:beach",
-      "world:hills",
-      "world:plaza"
-    ]
-  },
-  {
     "at": "2026-12-27T20:28:44.094Z",
     "title": "The Suspicious Umbrella",
     "item": "umbrella",
@@ -283,6 +156,19 @@
     "fingerprint": "e0490af558e95b74da2cf1f778e5b9ab5a1b4e88c0a3d0cb590846714499680a"
   },
   {
+    "at": "2026-12-29T15:01:16.921Z",
+    "title": "The Whispering Pine Bell",
+    "item": "bell",
+    "mode": "town-rule",
+    "places": [
+      "world:forest",
+      "world:hills",
+      "world:park"
+    ],
+    "premise": "In this forest town, every bell must ring twice. A bronze bell hangs quietly from every single oak branch. Pinecones drop instantly whenever a single bell remains silent. The teacher says, 'Ring loudly to keep the trail clear.' Squirrels gather eagerly beneath the noisy canopy. My friend trips over roots while rushing to chime a branch. I intend to find the oldest bell on the mountain trail. We reach the steep rocky slope and pause. A massive silver bell starts chiming without any wind. Thick fog rolls down the hillside instantly. I pull the silver clapper to stop the fog. The teacher says, 'Look at the carved arrows on the bark.' We follow the marked trees into the park. A flock of blue jays blocks our narrow path. I choose the left grassy route instead of the stone bridge. Mud splatters my sneakers completely. A tiny brass handbell emerges from the wet grass. We carry the tiny bell toward the pavilion. The principal stands beside the flagpole with a scorecard. I ring the tiny brass bell once for the assembled crowd. Confetti explodes upward from the hollow pavilion floor. The teacher smiles at the colorful surprise. I remember the silent forest bell from earlier. We ring our matching bells together to clear the mist.",
+    "fingerprint": "000d4a1bfdbde43f8c9389ec898f0b1cab0653f4e2f0cc85efe7c92782066f80"
+  },
+  {
     "at": "2026-12-30T15:04:34.478Z",
     "title": "The Ballooning Lunchtray Balloon",
     "item": "balloon",
@@ -294,6 +180,19 @@
     ],
     "premise": "In our school, every lunchtray must float above the table. The teacher insists that gravity ruins the flavor of peas. My friend ties a red balloon to her sandwich. I see a thin fishing line connected to her tray. The principal claims magic keeps our food airborne today. A secret fan hums loudly beneath the cafeteria floorboards. I decide to test the weight of the air. My friend shouts, grab the tray before it drifts away! The tray crashes into the cafeteria light fixture instantly. I jump to catch the sliding apples and rolls. The teacher hides behind the lunch counter in fear. I pull the balloon string to lower the tray. The principal confesses the balloons are just heavy magnets. My friend laughs at the principal's silly mechanical trick. I feel relieved that the lunch wasn't truly magic. The principal asks us to help clean the floor. We walk into the neighborhood to find more magnets. My friend leads us down the path toward home. I leave my favorite balloon behind at the school. The teacher waves from the window at us. The town square suddenly begins to hum loudly. Giant magnets emerge from the town fountain base. My friend whispers, grab your balloon now quickly! I catch the balloon before it lifts away.",
     "fingerprint": "c0f65976a7255318ffe72d6842c2bed221ba2feb1b5ecab4b9e011be185af1be"
+  },
+  {
+    "at": "2026-12-30T15:08:52.217Z",
+    "title": "The Polka-Dot Mystery Trophy",
+    "item": "trophy",
+    "mode": "deception",
+    "places": [
+      "room:hallway",
+      "building:town hall:council hall",
+      "building:mall:food court"
+    ],
+    "premise": "Every school trophy must wear a. My friend whispers that cold metal. A stray thread dangles from the. The principal insists the wool prevents. The custodian shakes his head at. A basket of colorful yarn sits. We decide to test the sock. I slide the fuzzy sock off. A mechanical whistle pops out from. The teacher blames the art club. My friend suspects the principal hides. I peel back the felt bottom. The whole trophy case is just. The principal claims he only wanted. My friend giggles at the spinning. A golden ribbon falls from the. The teacher admits she bought the. The principal rolls the noisy trophy. My friend groans about missing our. A sudden gust of wind blows. I catch the stray pink string. The rubber duck pops out again. We pack away the remaining socks. Every trophy wears a warm winter.",
+    "fingerprint": "54deff73280f69561ba8774ba4672f08d7fffaee98feabac8409935fea99cd2c"
   },
   {
     "at": "2026-12-30T23:43:45.654Z",
@@ -309,6 +208,19 @@
     "fingerprint": "0ac00c3ef882bbfad922dc658b155bc69ab6fae04a1b4981f6e7750fd9634596"
   },
   {
+    "at": "2026-12-31T15:25:23.913Z",
+    "title": "The Glass Greenhouse Key",
+    "item": "key",
+    "mode": "town-rule",
+    "places": [
+      "world:suburb",
+      "world:hills",
+      "world:forest"
+    ],
+    "premise": "Every garden gate in our suburb locks at noon. Sunflowers instantly turn upside down in every flowerbed. Heavy wooden fences slam shut across the sidewalks. The principal shouts, nobody enters the public park today! Local squirrels gather fallen plums near the stone wall. Mail carriers drop their heavy canvas bags in frustration. I intend to unlock the overgrown greenhouse entrance. We try inserting the key into the side door. A secret music box plays underneath the stone path. Cold mountain mist rolls down the rocky hill trail. The principal guesses that underground springs caused the lock. Shiny copper vines point toward the upper ridge. We climb the steep mountain path toward the summit. Muddy water floods across the narrow stone steps. I choose the eastern ridge trail over the valley. My favorite sneakers soak completely in deep red clay. A hidden copper lock clicks open inside the pine trunk. We carry the heavy iron key back down south. The principal unlocks the main botanical pavilion doors. Thousands of blue butterflies lift off the ferns. A sprinkler head sprays water right onto the principal. Friend laughs loudly at the sudden chilly shower. Sunflowers in the garden flip right side up again. We hang the key back on the greenhouse hook.",
+    "fingerprint": "e8f79561a95889d3c97f136b9e3ffdcea32c66a6cea33b359789c67c68635798"
+  },
+  {
     "at": "2026-12-31T15:35:09.354Z",
     "title": "The Whispering Mountain Umbrella",
     "item": "umbrella",
@@ -322,16 +234,133 @@
     "fingerprint": "fc50f1230b1c1e40d0fd21999030f5ac011ed4266f2a52c41f370cdce15abdc8"
   },
   {
-    "at": "2027-01-01T08:26:59.488Z",
-    "title": "The Hovering Mall Book",
-    "item": "book",
+    "at": "2027-01-01T13:12:49.729Z",
+    "title": "The Whispering Hallway Mouse",
+    "item": "mouse",
     "mode": "deception",
     "places": [
-      "building:mall:food court",
       "room:hallway",
-      "world:plaza"
+      "room:diner",
+      "world:campus"
     ],
-    "premise": "We sit in the mall food court eating lunch. In this mall, every book must hover perfectly. The heavy hardcover volume wobbles in the breeze. I see a thin wire tied to the spine. The book flips pages without anyone touching it. A small motor whirs behind the potted plant. I stand up to investigate the secret mechanism. I tap the cover to check its weight. The book drops instantly into my open palms. I examine the battery pack taped underneath it. The mall lights flicker and dim down low. My friend tugs at a hidden floor pulley. The teacher admits the book is fake technology. Every other floating book crashes to the floor. My friend laughs at the silly elaborate setup. The principal whispers that we ruined the show. We walk toward the town square instead. The teacher follows us to avoid the crowd. I tuck the broken battery into my pocket. The townspeople stare at the quiet mall entrance. A new book begins to lift off the fountain. The principal claims this one is truly magic. I spot a familiar wire near the rim. The teacher giggles as the book spins round.",
-    "fingerprint": "a998220d6609f1cd7a42bcb14fa20d520f76a4cad0fddaf9286c3ccf4f982c30"
+    "premise": "Every school hallway mouse must wear a wool hat. The teacher insists that felt keeps our floors clean. A gray mouse scurries past the brick baseboard. My friend whispers that wool hats feel very heavy. The principal drops a tiny woolen cap nearby. The teacher claims every mouse loves warm winter caps. We march toward the school cafeteria for lunch. I check the vinyl floor tiles for loose crumbs. A squeaky toy mouse rolls beneath the metal table. The principal lifts a napkin from the plastic tray. My friend giggles at the mechanical windup gears. The teacher sweeps dust off the wooden bench. We peel back the felt skin from the fake mouse. The principal groans when the rubber springs snap. My friend laughs loudly at the silly spring trick. The teacher demands we pack up the toy box. We run outside onto the green schoolyard grass. The principal chases us across the paved asphalt path. My muddy sneakers stick firmly in the damp mud. Classmates cheer from the metal playground climbing frame. A furry tail pokes out of the brick wall. Real mice scurry past without any tiny clothing. The teacher gathers stray wool hats into a bucket. We leave the wool hats resting by the door.",
+    "fingerprint": "31ba5be2efecb56e06f1f82943a4b54bf4eedcfb8cefd7dbce4353eefe70dced"
+  },
+  {
+    "at": "2027-01-01T13:45:47.817Z",
+    "title": "The Sandy Shore Balloon",
+    "item": "balloon",
+    "mode": "choice",
+    "places": [
+      "world:beach",
+      "world:hills",
+      "world:forest"
+    ],
+    "premise": "We must launch our red balloon across the island shore. Friend shouts that the left path has a soft red balloon. Tide water covers the low sandbar completely. I choose the wet sand track near the foam. We toss the red balloon into the coastal breeze. Sea spray knocks the flying sphere down instantly. Principal warns that heavy wind blocks the beach. Friend suggests taking the steep stone stairs upward. We carry the red balloon up the hill. High altitude makes the red balloon expand rapidly. Hill air feels much lighter than ocean mist. Principal announces that lookout rules forbid floating toys. Static electricity zaps our fingers near the grass. Friend grumbles about hiking toward the dark forest. Dense fern thickets block the downward trail. We walk into the shadowy island grove instead. A hidden spring pops out from the dirt. We must tie the red balloon to a branch. The red balloon bobs against the foliage. A hidden valve opens inside the wooden bark. Teacher gasps as sweet nectar drips down. A shower of sticky pollen coats our jackets. Friend laughs at the deflated red balloon. We pack the tired red balloon away safely.",
+    "fingerprint": "717b4f1006430db2be27cd54b9707b848ce2233e29a83cb8755bb1dd1240fd7e"
+  },
+  {
+    "at": "2027-01-01T16:30:15.933Z",
+    "title": "The Whispering Hallway Clock",
+    "item": "clock",
+    "mode": "town-rule",
+    "places": [
+      "world:campus",
+      "room:hallway",
+      "room:diner"
+    ],
+    "premise": "We walk across the sunny schoolyard grass. Every schoolyard clock spins backward rapidly. Bells ring twice while metal gates jam. Friend shouts that time is breaking down. Teacher claims late arrivals gain extra minutes. Principal drops paperwork onto the bench. I intend to inspect the main clock. Friend taps the glass panel lightly. A secret doorway opens inside the hallway. Dust clouds drift across the hallway floor. Teacher guesses that batteries died completely. Shiny copper gears tumble onto tiles. Friend turns a metal valve twice. Water drips from the ceiling tiles. We choose between the stairs or corridor. My sneakers splash into cold puddles. We enter the busy school cafeteria now. Principal resets the wall clock. Teacher opens a lunch box. Confetti bursts from the cafeteria clock. Friend laughs at the flying paper. Principal smiles at the silly prank. Suburban clocks tick forward correctly again. We leave the hallway clock alone.",
+    "fingerprint": "b5bebdd418290ce510deaa3786e4d022c135df457c7de1469548954e64f7a0b7"
+  },
+  {
+    "at": "2027-01-01T19:07:04.999Z",
+    "title": "The Bronze Plaza Bell",
+    "item": "bell",
+    "mode": "deception",
+    "places": [
+      "world:plaza",
+      "building:town hall:council hall",
+      "world:suburb"
+    ],
+    "premise": "In this town, every midday bell. Teacher insists that bronze metal responds. Friend points at a tiny puppy. Principal claims the loud chimes frighten. A baker steps outside carrying a. Friend taps the iron clapper inside. I decide to bark loudly near. Teacher listens closely as the brass. We march toward the town hall. Principal blames the local pigeons for. Friend whispers that someone hides a. Teacher opens a leather record bell. I pull off a furry disguise. Principal protests that the trick kept. Friend laughs loudly at the silly. Teacher points out a stray wire. Principal admits he programmed the fake. We walk back into the suburban. Teacher scolds us for wasting an. Friend notices a real puppy barking. Principal hands out sweet candies from. Teacher barks playfully at the puppy. Friend sets up a miniature bell. We giggle as the small bell.",
+    "fingerprint": "db6d56cb760da691bdb42118e7c3c386e48b7fd1ef6a3c072a18a8cffa0c6553"
+  },
+  {
+    "at": "2027-01-01T19:12:13.528Z",
+    "title": "The Coral Island Trophy",
+    "item": "trophy",
+    "mode": "choice",
+    "places": [
+      "world:suburb",
+      "world:hills",
+      "world:forest"
+    ],
+    "premise": "In this town, every visitor must choose between two paths. Teacher points toward the wooden stairs leading upward. Principal gestures at the winding dirt road ahead. Friend declares that we should climb the stairs. Narrator lifts the shiny golden trophy very carefully. Teacher checks the heavy stone steps for loose gravel. Principal counts the remaining steps to the top ledge. Friend groans because the steep climb feels too tiring. Narrator wipes sweat from a tired forehead quickly. Teacher suggests walking down toward the island lookout. Principal leads our group along the dirt trail. Narrator examines a blooming flower beside the bushes. Friend admires the wide view from the cliff edge. Teacher smiles as cool ocean breezes sweep past. Principal relaxes on a nearby wooden park bench. Narrator compares the tiring stairs with this trail. Friend warns that a fallen tree blocks the path. Teacher discovers a secret lever hidden underneath bark. Principal explains that opening the grove requires payment. Narrator places the golden trophy onto the bark. Friend cheers as hidden gates swing open smoothly. Teacher steps into the shaded island grove happily. Principal laughs at the clever mechanical surprise. Narrator carries the prized trophy home before sunset.",
+    "fingerprint": "8f65b64a57a6ec2a4855da2a8d35c9cab3f3c5f04e0327578a1ea715e8a1c746"
+  },
+  {
+    "at": "2027-01-02T07:47:30.915Z",
+    "title": "The Whispering Hallway Balloon",
+    "item": "balloon",
+    "mode": "town-rule",
+    "places": [
+      "world:campus",
+      "room:hallway",
+      "room:diner"
+    ],
+    "premise": "In this town, every schoolyard tree must hold a floating balloon. Teacher insists that rubber colors brighten our morning arrival. Principal measures each floating object with a bright metal balloon. Friend laughs as a green balloon pops against a low branch. We collect fallen strings from the damp grass below. Teacher sweeps stray rubber scraps into a heavy cardboard box. I carry our biggest blue balloon toward the heavy iron gateway. \"Careful with that giant string,\" friend whispers nervously. \"The hallway ceiling is too low for this,\" friend gasps. Dust clouds drift across the polished tile floor. Principal warns that floating toys clog the hallway ventilation system. Teacher suggests hiding the oversized balloon behind a wooden desk. I decide to deflate our blue balloon with a small pin. Friend presses hard against the squeaking rubber skin. Air hisses loudly as the deflated toy bounces across the tiles. Teacher pushes the empty rubber shell into a corner shelf. We walk quickly toward the bustling school cafeteria entrance now. Principal locks the side storage cabinet to hide leftover decorations. Friend trips over a heavy metal bench near the lunch counter. \"The rule only applies outside,\" principal explains with a smile. Teacher inflates a giant yellow balloon using a hand pump. We tie the cheerful balloon securely to a cafeteria water fountain. Classmates cheer as the bright balloon bobs against the ceiling lights. We leave every floating balloon behind for tomorrow's morning classes.",
+    "fingerprint": "bd065ca834424c6156abf9aa4b424ab380ce8f3d38b0a7d44b4b941b1106ab43"
+  },
+  {
+    "at": "2027-01-02T09:55:01.284Z",
+    "title": "The Town Square Clock",
+    "item": "clock",
+    "mode": "deception",
+    "places": [
+      "world:plaza",
+      "building:town hall:council hall",
+      "world:suburb"
+    ],
+    "premise": "In this town, every outdoor clock runs backward until someone winds the brass knob. \"I swear the time really flows in reverse.\" The teacher points at a small key hidden under the stone bench. \"It is just a decorative antique, clearly.\" The principal smiles and pulls a hidden box from behind the sign. A metal spring rattles inside the empty box. I decide to follow them toward the town hall entrance. We walk toward the heavy oak door. Inside the council hall, another clock sits on the wall. \"The principal clearly sabotaged the gears today.\" \"I only wanted to prolong our lunch break.\" The teacher finds a loose gear on the floor tiles. The gear fits perfectly into the wall clock mechanism. \"I did not break that specific part!\" \"Your pockets are full of clock parts.\" We exit the town hall toward the sunny neighborhood street. \"Fine, I enjoy watching the confused faces.\" The friend takes the wrench to fix the neighborhood fence gate. \"You owe us an extra long recess.\" The principal smiles and pulls a hidden bag of candy. We sit on the grass near a blooming sunflower. \"Wait, my watch is also running backwards!\" The teacher finds a second key under the nearby rock. We all laugh as the neighborhood fountain starts to bubble.",
+    "fingerprint": "6b981367f32375d1a8509d2ff559fc5becb56f58add77569ce92242a95fcd83b"
+  },
+  {
+    "at": "2027-01-02T09:58:23.025Z",
+    "title": "The Librarian's Lost Book",
+    "item": "book",
+    "mode": "choice",
+    "places": [
+      "world:suburb",
+      "world:hills",
+      "world:forest"
+    ],
+    "premise": "In this town, the mayor requests a missing book. The teacher suggests searching the village fountain. The principal gestures toward the heavy wooden crate. \"Where should we look for the lost story?\" \"Check the fountain basin for wet pages.\" I reach into the cold water. Only smooth round pebbles fill my palm. We walk toward the hill trail exit. We arrive at the high island lookout. \"The book was never in the village.\" I spot a book resting on a bench. \"Is that the missing history volume?\" The teacher opens the dusty cover. \"This is just a blank sketchbook.\" The principal sighs with disappointment. We head deeper into the green grove. We arrive at the ancient grove center. A leather book hangs from a low branch. \"I cannot reach that high branch alone.\" The principal offers a steady shoulder boost. The friend catches the leather book. \"We finally recovered the town treasure.\" We walk back toward the village gate. In this town, every story finds its shelf.",
+    "fingerprint": "0dd609b31baa938eaf5066f77478cc96497afbdb7133c43df0e82d8b04b2a4b8"
+  },
+  {
+    "at": "2027-01-02T10:28:16.509Z",
+    "title": "The Island Grove Trophy",
+    "item": "trophy",
+    "mode": "town-rule",
+    "places": [
+      "world:suburb",
+      "world:hills",
+      "world:forest"
+    ],
+    "premise": "In this town, every resident guards a shiny golden trophy. \"My trophy feels strangely heavy today.\" \"Mine is floating right off the shelf.\" Citizens rush toward the village gate in panic. \"The island grove might hold the secret.\" The teacher drags a heavy cart behind us. I intend to restore the normal weight. We pass through the gate at high noon. The trail is steep and covered in gravel. \"This path is blocked by a crate.\" \"Maybe the trophy opens the lock?\" A small key glints inside the crate. \"This key fits the old bench nearby.\" The bench slides aside to reveal a tunnel. \"We must descend into the dark tunnel.\" The exit leads us toward the forest edge. We arrive at the ancient grove center. \"Place every trophy on the stone altar.\" The statues hum with a soft golden glow. \"The weight is finally returning to normal.\" The principal starts giggling at the balance. \"We should go home for dinner now.\" We walk back past the village gate. In this town, every trophy rests safely home.",
+    "fingerprint": "416b05a7d7a7b49d586f1e0c55358ae2f1e0ada05adbe139e9340036de92c5ba"
+  },
+  {
+    "at": "2027-01-02T11:22:18.652Z",
+    "title": "The Silver Mischief Bell",
+    "item": "bell",
+    "mode": "deception",
+    "places": [
+      "world:campus",
+      "room:hallway",
+      "room:library"
+    ],
+    "premise": "In this town, every student keeps a silver bell hidden in their bag. \"Ring the bell to signal the end of class early.\" \"I lost mine in the grass yesterday.\" I noticed a faint metallic glimmer behind the wooden bench. \"That is just a shiny discarded coin.\" The principal quickly covered the object with a leather bag. We marched toward the school entrance to find the truth. \"Let us check the hallway shelves for spares.\" We stepped inside the long, quiet school hallway. \"My bag feels suspiciously empty today.\" The principal pulled a silver bell from his pocket. \"Why are you holding the student bells?\" \"I collect them to keep the hallways silent.\" The teacher looked quite shocked by this confession. \"This is against the school rule book!\" \"Follow me to the library to discuss this.\" We arrived at the library rows of wooden shelves. \"Wait, I see a hidden exit behind that shelf.\" I grabbed the silver bell from the principal's bag. \"The principal is hiding our belongings again!\" \"I only wanted a quiet afternoon shift.\" \"Return every bell to the students immediately.\" We walked back to the yard as classes ended. In this town, every student rings their bell happily.",
+    "fingerprint": "c529c3406b30921319507851254e25aa4f5c2828a3a4d5683e825cb614e98724"
   }
 ]

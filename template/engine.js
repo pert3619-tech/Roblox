@@ -30,7 +30,7 @@ function drawCaptions(ctx, b, raw, W, H, story) {
   const i = chunks.findIndex((c, k) => raw >= c[0].start && (k === chunks.length - 1 || raw < chunks[k + 1][0].start))
   if (i < 0) return
   const chunk = chunks[i]
-  const size = Math.round((W < H ? W : H) * (story.captionSize ?? 0.075))
+  let size = Math.round((W < H ? W : H) * (story.captionSize ?? 0.075))
   ctx.save()
   ctx.font = `900 ${size}px 'Arial Black', 'Helvetica Neue', Arial, sans-serif`
   ctx.textBaseline = 'middle'
@@ -44,9 +44,17 @@ function drawCaptions(ctx, b, raw, W, H, story) {
   const cased = (t) => story.captionCase === 'upper' ? t.toUpperCase() : story.captionCase === 'lower' ? t.toLowerCase() : t
   const punct = (t) => story.captionPunct === false ? t.replace(/[.,;:"\u201c\u201d]/g, '') : t
   const text = chunk.map((w, k) => punct(isKey[k] ? w.word.toUpperCase() : cased(w.word)))
-  const space = ctx.measureText(' ').width
-  const widths = text.map((t) => ctx.measureText(t).width)
-  const total = widths.reduce((a, b2) => a + b2, 0) + space * (text.length - 1)
+  let space = ctx.measureText(' ').width
+  let widths = text.map((t) => ctx.measureText(t).width)
+  let total = widths.reduce((a, b2) => a + b2, 0) + space * (text.length - 1)
+  const maxWidth = W * 0.9
+  while (total > maxWidth && size > 20) {
+    size--
+    ctx.font = `900 ${size}px 'Arial Black', 'Helvetica Neue', Arial, sans-serif`
+    space = ctx.measureText(' ').width
+    widths = text.map((t) => ctx.measureText(t).width)
+    total = widths.reduce((a, b2) => a + b2, 0) + space * (text.length - 1)
+  }
   let x = (W - total) / 2
   const y = H * (story.captionY ?? (W < H ? 0.74 : 0.86))
   chunk.forEach((w, k) => {

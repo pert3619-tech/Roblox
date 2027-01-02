@@ -126,6 +126,9 @@ for (const c of cast) if (!String(c.why ?? '').trim()) fail(`cast "${c.name}" ha
 // written back to story.json and listed, so a plan never reaches the render with a pace problem (that loop cost renders)
 { let T0 = null; const FIT = []; try { T0 = JSON.parse(fs.readFileSync(path.join(ROOT, 'voice', 'timing.json'), 'utf8').replace(/^﻿/, '')).lines } catch {}
   if (T0?.length === beats.length) { const chant = story.kind === 'chant', norm = (w) => String(w).toLowerCase().replace(/[^\p{L}\p{N}']/gu, ''), notes = []
+    if (story.mode) beats.forEach((b, i) => { const seen = new Set(), original = b.shots.length
+      b.shots = b.shots.filter((sh) => { const sig = JSON.stringify({ subject: sh.subject ?? sh.who ?? null, does: String(sh.does ?? '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(), thing: sh.thing ?? sh.has ?? null, text: sh.text ?? null }); if (seen.has(sig)) return false; seen.add(sig); return true })
+      if (b.shots.length !== original) notes.push(`line ${i + 1}: removed ${original - b.shots.length} duplicate generated shot(s)`) })
     beats.forEach((b, i) => { const L = T0[i], ws = (L.words ?? []).map((w) => [norm(w.word), w.start]), end = T0[i + 1]?.start ?? L.end + 0.3, dur = end - L.start
       const PS = TASTE.pace?.shot ?? GENRE.shot, GAP = TASTE.pace?.gap ?? 0.6, want = Math.max(1, Math.round(dur / (chant ? 1.9 : PS))), most = chant ? 99 : Math.max(1, Math.floor(dur / GAP))
       const timeOf = (on, after) => { if (on === 0 || on == null) return L.start; const w = norm(Array.isArray(on) ? on[0] : on); const hit = ws.find(([x, t]) => x === w && t > after + 1e-3) ?? ws.find(([x]) => x === w); return hit ? hit[1] : null }
@@ -135,7 +138,7 @@ for (const c of cast) if (!String(c.why ?? '').trim()) fail(`cast "${c.name}" ha
         return }
       let kept = [], last = -1; delete b.holds
       for (const [j, sh] of b.shots.entries()) { const t = j === 0 ? L.start : timeOf(sh.on, last); if (j > 0 && (t == null || t - last < GAP || end - t < 0.3 || kept.length >= most)) { notes.push(`line ${i + 1}: dropped the shot on "${[].concat(sh.on)[0]}" (${t == null ? 'that word is not said in the line' : 'too close to the cut before it or the end of the line'})`); continue } kept.push(sh); last = t }
-      while (kept.length < want) { const cuts = (() => { let lt = -1; return kept.map((sh, j) => (lt = j === 0 ? L.start : timeOf(sh.on, lt))) })().concat([L.end])
+      while (kept.length < want && !story.mode) { const cuts = (() => { let lt = -1; return kept.map((sh, j) => (lt = j === 0 ? L.start : timeOf(sh.on, lt))) })().concat([L.end])
         const cands = ws.slice(1).filter(([w, t]) => { if (w.length < 3) return false; const prev = Math.max(...cuts.filter((c) => c < t)); return !ws.some(([x, u]) => x === w && u < t - 1e-3) })   /* never a word the line already said earlier ("She can't... She reads": the cut landed on the first one, at the line's start, and never happened) */.map(([w, t]) => [Math.min(...cuts.map((c) => Math.abs(t - c))), w, t]).filter(([gap]) => gap >= GAP)   /* a word said twice is fine when this is its first time after the cut before it (that is the one d.cut picks) */
         if (!cands.length) { b.holds = kept.length; break }   // no word leaves room for another cut: the line holds this many shots (plan-check accepts it)
         const [, w] = cands.sort((a, b2) => b2[0] - a[0])[0], anchor = kept[0], who = [].concat(anchor.who ?? []).filter((x) => x && x !== 'thing').slice(0, 1), nm = who[0] ?? 'someone'
@@ -143,6 +146,7 @@ for (const c of cast) if (!String(c.why ?? '').trim()) fail(`cast "${c.name}" ha
         const used = new Set(kept.filter((q) => [].concat(q.who ?? [])[0] === nm).map((q) => q.frame)), f0 = mixFrame(i * 7 + kept.length), fr = anchor.has?.length ? 'medium' : (used.has(f0) ? (['wide', 'medium', 'face'].find((f) => !used.has(f)) ?? f0) : f0)
         kept.push({ on: w, frame: fr, who: anchor.who, subject: anchor.subject ?? who[0], does: anchor.does, ...(anchor.has?.length ? { has: anchor.has.map((h) => ({ ...h })) } : {}) })
         kept.sort((a, c) => (a.on === 0 ? -1 : c.on === 0 ? 1 : (timeOf(a.on, -1) ?? 99) - (timeOf(c.on, -1) ?? 99))); notes.push(`line ${i + 1}: added a new angle on ${nm}'s narrated action at "${w}" (the line is ${dur.toFixed(1)} s)`) }
+      if (story.mode && kept.length < want) b.holds = kept.length   // generated stories keep one readable action shot instead of filler cuts on the same action
       b.shots = kept })
     const STRICT0 = process.argv.includes('--strict')
     if (FIT.length && STRICT0) fail(`directed story: the shots don't fit the voice:\n  ${FIT.join('\n  ')}`)

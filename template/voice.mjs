@@ -338,7 +338,7 @@ async function make() {
     } else console.log(`cached  ${i + 1}/${story.beats.length}: ${text.slice(0, 60)}`)
     const dur = wavSeconds(wav), words = JSON.parse(fs.readFileSync(meta, 'utf8').replace(/^\uFEFF/, '')).words
     const r3 = (v) => Math.round(v * 1000) / 1000
-    lines.push({ index: i, text, start: r3(t), end: r3(t + dur), words: words.map(([w, s, e]) => ({ word: w, start: r3(t + s), end: r3(t + e) })) })
+    lines.push({ index: i, text, lineType: beat.lineType ?? 'narration', speaker: beat.speaker ?? 'narrator', voice, start: r3(t), end: r3(t + dur), words: words.map(([w, s, e]) => ({ word: w, start: r3(t + s), end: r3(t + e) })) })
     parts.push(wav); t += dur
     if (i < story.beats.length - 1) { const pz = Number(beat.pause ?? pause); if (pz > 0) { parts.push(await silence(cache, pz)); t += pz } }
   }

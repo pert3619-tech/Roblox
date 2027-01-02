@@ -1,72 +1,72 @@
-line 1 at the mall food court: "Everyone avoids the red umbrella inside."
+line 1 at the schoolyard: "In this town, every student keeps a silver bell hidden."
   people: (no blocking)
-  things: umbrella HELD by narrator
-line 2 at the mall food court: "Principal warns about flying handles."
+  things: bell HELD by friend
+line 2 at the schoolyard: ""Ring the bell to signal the end of class early.""
   people: (no blocking)
-  things: umbrella HELD by narrator
-line 3 at the mall food court: "Water drips onto the floor tile."
+  things: bell on the front (teacher)
+line 3 at the schoolyard: ""I lost mine in the grass yesterday.""
   people: (no blocking)
-  things: umbrella HELD by narrator
-line 4 at the mall food court: "Teacher claims it waters indoor ferns."
+  things: bell on the front (teacher)
+line 4 at the schoolyard: "I noticed a faint metallic glimmer on the schoolyard stones."
   people: (no blocking)
-  things: umbrella HELD by narrator
-line 5 at the mall food court: "Friend spots gears under the fabric."
+  things: bell on the front (narrator)
+line 5 at the schoolyard: ""That is just a shiny discarded coin.""
   people: (no blocking)
-  things: umbrella HELD by friend
-line 6 at the mall food court: "The handle turns without any rain."
+  things: bell on the front (narrator)
+line 6 at the schoolyard: "The principal quickly covered the object with a wooden crate"
   people: (no blocking)
-  things: umbrella HELD by friend
-line 7 at the mall food court: "Should I touch or run away?"
+  things: bell on the front (narrator); crate on the front (principal)
+line 7 at the schoolyard: "We marched toward the school entrance to find the truth."
   people: (no blocking)
-  things: umbrella HELD by narrator
-line 8 at the mall food court: "I poke the ribs gently."
+  things: bell on the front (narrator); crate on the front (principal)
+line 8 at the schoolyard: "Let us check the hallway bookcases for spares."
   people: (no blocking)
-  things: umbrella HELD by narrator
-line 9 at the school cafeteria: "Paper confetti spills from the tip."
+  things: bell on the front (narrator); crate on the front (principal)
+line 9 at the school hallway: "We stepped inside the long, quiet school hallway."
   people: (no blocking)
-  things: umbrella HELD by narrator
-line 10 at the school cafeteria: "Principal blames the cafeteria machine."
+  things: (none)
+line 10 at the school hallway: "My crate feels suspiciously light today."
   people: (no blocking)
-  things: umbrella HELD by narrator
-line 11 at the school cafeteria: "Teacher planned a surprise assembly."
+  things: crate HELD by friend
+line 11 at the school hallway: "The principal pulled a silver bell from the crate."
   people: (no blocking)
-  things: umbrella HELD by teacher
-line 12 at the school cafeteria: "Friend pulls the hidden pull-string."
+  things: crate HELD by friend; bell on the side (principal)
+line 12 at the school hallway: ""Why are you holding the student bells?""
   people: (no blocking)
-  things: umbrella HELD by teacher
-line 13 at the school cafeteria: "The umbrella pops open into cake."
+  things: crate HELD by friend; bell HELD by teacher
+line 13 at the school hallway: ""I collect them to keep the hallways silent.""
   people: (no blocking)
-  things: umbrella HELD by narrator
-line 14 at the school cafeteria: "Teacher insists umbrellas are just tools."
+  things: crate HELD by friend; bell on the front (principal)
+line 14 at the school hallway: "The teacher looked quite shocked by this confession."
   people: (no blocking)
-  things: umbrella HELD by narrator
-line 15 at the school cafeteria: "Principal laughs at the clever trick."
+  things: crate HELD by friend; bell on the front (principal)
+line 15 at the school hallway: ""This is against the school rule book!""
   people: (no blocking)
-  things: umbrella HELD by principal
-line 16 at the school cafeteria: "Frosting drips onto my sneaker."
+  things: crate HELD by friend; bell on the front (principal); book on the wall (friend)
+line 16 at the library: ""Follow me to the library to discuss this.""
   people: (no blocking)
-  things: umbrella HELD by principal
-line 17 at the school hallway: "Teacher admits baking past the umbrella."
+  things: (none)
+line 17 at the library: "We arrived at rows of tall library bookcases."
   people: (no blocking)
-  things: umbrella HELD by teacher
-line 18 at the school hallway: "Everyone lines up for sweet slices."
+  things: (none)
+line 18 at the library: "Wait, I see a hidden exit behind that bookcase."
   people: (no blocking)
-  things: umbrella HELD by teacher
-line 19 at the school hallway: "Friend gets the last cherry piece."
+  things: bookcase on the side (friend)
+line 19 at the library: "I grabbed the silver bell from the principal’s crate."
   people: (no blocking)
-  things: umbrella HELD by friend
-line 20 at the school hallway: "Principal closes the canvas canopy."
+  things: bookcase on the side (friend); crate on the front (narrator); bell down (narrator)
+line 20 at the library: ""The principal is hiding our belongings again!""
   people: (no blocking)
-  things: umbrella HELD by friend
-line 21 at the school hallway: "I score a chocolate sprinkle."
+  things: bookcase on the side (friend); crate on the front (narrator); bell down (narrator)
+line 21 at the library: ""I only wanted a quiet afternoon shift.""
   people: (no blocking)
-  things: umbrella HELD by narrator
-line 22 at the school hallway: "Teacher sneezes into powdered sugar."
+  things: bookcase on the side (friend); crate on the front (narrator); bell down (narrator)
+line 22 at the library: ""Return every bell to the students immediately.""
   people: (no blocking)
-  things: umbrella HELD by narrator
-line 23 at the school hallway: "Friend points at another wet handle."
+  things: bookcase on the side (friend); crate on the front (narrator); bell on the front (teacher)
+line 23 at the library: "We walked back to the yard as classes ended."
   people: (no blocking)
-  things: umbrella HELD by friend
-line 24 at the school hallway: "We chase the next bakery storm."
+  things: bookcase on the side (friend); crate on the front (narrator); bell on the front (teacher)
+line 24 at the library: "In this town, every student rings their bell happily."
   people: (no blocking)
-  things: umbrella HELD by friend
+  things: bookcase on the side (friend); crate on the front (narrator); bell HELD by narrator
