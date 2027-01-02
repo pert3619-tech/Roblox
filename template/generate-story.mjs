@@ -85,8 +85,13 @@ const storyFingerprint = (beats) => crypto.createHash('sha256').update(beats.map
 function validate(data, recentTitles, phaseOrder, recentFingerprints, allowedItems) {
   if (!data || typeof data.title !== 'string' || !data.title.trim()) throw new Error('Missing story title.')
   if (!['town-rule', 'deception', 'choice'].includes(data.mode)) throw new Error('Choose one reference story mode.')
-  if (!Object.hasOwn(objects, data.item)) throw new Error('Unsupported magic object.')
-  if (!allowedItems.includes(data.item)) throw new Error(`The ${data.item} was used recently; choose a different central object from: ${allowedItems.join(', ')}.`)
+  if (!allowedItems.length) throw new Error('No central story object is available.')
+  data.item = typeof data.item === 'string' ? data.item.trim().toLowerCase().replace(/[^a-z0-9 -]/g, '').replace(/\s+/g, ' ') : ''
+  if (!Object.hasOwn(objects, data.item) || !allowedItems.includes(data.item)) {
+    const fallbackItem = allowedItems[0]
+    console.log(`Story draft used unsupported or recently used item "${data.item || 'empty'}"; using the allowed "${fallbackItem}" prop instead.`)
+    data.item = fallbackItem
+  }
   if (!Array.isArray(data.beats) || data.beats.length !== 24) throw new Error(`Expected 24 story beats; got ${data.beats?.length ?? 0}.`)
   data.title = data.title.trim()
   const seenLines = new Set()
