@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/post-publication-learning.yml'
+      - 'template/generate-story.mjs'
       - 'template/post-publication-learning.mjs'
       - 'template/analytics-learning.mjs'
       - 'template/review-video.mjs'

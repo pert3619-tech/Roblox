@@ -333,7 +333,16 @@ const titles = [...ledger.map((x) => x.title), base.title].filter(Boolean).slice
 const recentPremises = ledger.slice(-5).map((x) => x.premise).filter(Boolean)
 const recentFingerprints = ledger.map((x) => x.fingerprint).filter(Boolean)
 const recentItems = ledger.slice(-5).map((x) => x.item).filter((x) => Object.hasOwn(objects, x))
-const allowedItems = Object.keys(objects).filter((item) => MARKET_STORY_ITEMS.has(item) && !recentItems.includes(item))
+let allowedItems = Object.keys(objects).filter((item) => MARKET_STORY_ITEMS.has(item) && !recentItems.includes(item))
+if (!allowedItems.length) {
+  const leastRecent = [...MARKET_STORY_ITEMS].sort((a, b) => {
+    const ai = ledger.map((x) => x.item).lastIndexOf(a)
+    const bi = ledger.map((x) => x.item).lastIndexOf(b)
+    return ai - bi
+  })
+  allowedItems = leastRecent.slice(0, 2)
+  console.log(`No fresh market prop remains after the recent-item guard; rotating the least recently used props: ${allowedItems.join(', ')}.`)
+}
 const historyPath = process.env.FK_HISTORY || path.join(os.homedir(), 'roblox-shorts', 'history.json')
 const recent = readJson(historyPath, [])
   const modes = ['town-rule', 'deception', 'choice']
