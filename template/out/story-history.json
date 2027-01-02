@@ -375,5 +375,18 @@
     ],
     "premise": "In this town, every schoolyard lunchtray disappears at noon. We can search the wooden desk storage area. Or we can inspect the hallway metal cabinet. \"Let us check the desk first.\" We peer behind the heavy wooden desk. \"Nothing but dusty old math tests here.\" The friend spots a trail of crumbs. The crumbs lead us to the hallway door. We step into the quiet, dim hallway. \"I hear a clatter near the shelf.\" A stray lunchtray sits on the shelf. \"Why is this sitting out here?\" The principal frowns at the tray. \"It belongs in the cafeteria now.\" We hurry down the hall together. The hallway ends at the cafeteria door. Dozens of trays cover every table. \"They were just stacking them here!\" The cafeteria worker is busy cleaning. \"Let us help clear these away.\" The cafeteria is finally tidy again. Every tray is back in place. \"Mystery solved by teamwork today.\" In this town, every lunchtray stays home.",
     "fingerprint": "d5c628e910158da757d161aac6c24a618da805dd52822bbb635eb6c432eb2d7d"
+  },
+  {
+    "at": "2027-01-02T15:52:23.699Z",
+    "title": "The Singing Sunflower Clock",
+    "item": "clock",
+    "mode": "town-rule",
+    "places": [
+      "world:suburb",
+      "world:hills",
+      "world:forest"
+    ],
+    "premise": "In this town, every sunflower hums a melody at sunrise. The music grows louder as the petals reach for light. \"Why is this sunflower silent today?\" \"Maybe it needs a nap after yesterday's loud song.\" The residents gather near the central rock to investigate. \"I see a shadow blocking the morning sun.\" We march toward the island trail to find the light source. The path is steep and covered in loose gravel. We arrive at the mountain ridge. \"The light is trapped behind those high walls.\" \"We cannot move this heavy wooden crate.\" \"My strength is not enough for this task.\" \"Use the gardening cart to slide it aside.\" We lift the crate onto the iron wheels. \"The wheels are stuck in the dirt!\" We leave the trail and head into the thicket. We arrive at the center of the dark forest. \"The sunflower is buried under these vines.\" \"It remains completely silent and very cold.\" \"It just needs a drink of fresh water.\" We carry water in a small metal bag. The sunflower begins to hum a sweet melody. \"The music is back to normal now!\" In this town, every sunflower keeps us smiling.",
+    "fingerprint": "2582a362802adf4c509fb8ee529009b9a6d67bc41d39a348c9478c1872fecc3a"
   }
 ]

@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2027-01-02T12:06:25.776Z",
-  "file": "roblox-story-20270102T142407-final.mp4",
-  "durationSeconds": 51.4,
+  "checkedAt": "2027-01-02T17:01:21.316Z",
+  "file": "roblox-story-20270102T155216Z.mp4",
+  "durationSeconds": 49.6,
   "width": 720,
   "height": 1280,
   "fps": 60,
   "hasAudio": true,
-  "meanVolumeDb": -17.4,
+  "meanVolumeDb": -17.2,
   "blackDurationSeconds": 0,
   "passed": true,
   "errors": []

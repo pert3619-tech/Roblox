@@ -1,24 +1,6 @@
 {
   "runs": [
     {
-      "runId": "local-2026-12-30",
-      "startedAt": "2026-12-30T17:35:23.861Z",
-      "capTokens": null,
-      "calls": [
-        {
-          "label": "YouTube metadata",
-          "model": "gemini-3.5-flash-lite",
-          "at": "2026-12-30T17:35:23.861Z",
-          "inputTokens": 456,
-          "outputTokens": 58,
-          "thinkingTokens": 0,
-          "totalTokens": 514
-        }
-      ],
-      "totalTokens": 514,
-      "remainingTokens": null
-    },
-    {
       "runId": "local-20261231T144741Z",
       "startedAt": "2026-12-31T14:47:41.322Z",
       "capTokens": null,
@@ -1576,6 +1558,42 @@
         }
       ],
       "totalTokens": 4953,
+      "remainingTokens": null
+    },
+    {
+      "runId": "53320356625",
+      "startedAt": "2027-01-02T15:52:16.253Z",
+      "capTokens": null,
+      "calls": [
+        {
+          "label": "story generation",
+          "model": "gemini-3.1-flash-lite",
+          "at": "2027-01-02T15:52:23.692Z",
+          "inputTokens": 2908,
+          "outputTokens": 2035,
+          "thinkingTokens": 0,
+          "totalTokens": 4943
+        },
+        {
+          "label": "model placement review",
+          "model": "gemini-3.1-flash-lite",
+          "at": "2027-01-02T15:53:01.955Z",
+          "inputTokens": 1198,
+          "outputTokens": 535,
+          "thinkingTokens": 0,
+          "totalTokens": 1733
+        },
+        {
+          "label": "YouTube metadata",
+          "model": "gemini-3.1-flash-lite",
+          "at": "2027-01-02T17:01:22.126Z",
+          "inputTokens": 521,
+          "outputTokens": 77,
+          "thinkingTokens": 0,
+          "totalTokens": 598
+        }
+      ],
+      "totalTokens": 7274,
       "remainingTokens": null
     }
   ]
