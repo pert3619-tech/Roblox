@@ -92,6 +92,9 @@ function validate(data, recentTitles, phaseOrder, recentFingerprints, allowedIte
     console.log(`Story draft used unsupported or recently used item "${data.item || 'empty'}"; using the allowed "${fallbackItem}" prop instead.`)
     data.item = fallbackItem
   }
+  if (!Array.isArray(data.keys)) data.keys = typeof data.keys === 'string'
+    ? data.keys.split(/[\s,]+/).filter(Boolean)
+    : [...castIds]
   if (!Array.isArray(data.beats) || data.beats.length !== 24) throw new Error(`Expected 24 story beats; got ${data.beats?.length ?? 0}.`)
   data.title = data.title.trim()
   const seenLines = new Set()
