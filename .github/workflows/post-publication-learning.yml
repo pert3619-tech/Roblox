@@ -55,12 +55,15 @@ jobs:
             echo "Today's video is already uploaded; no replacement run is needed."
             exit 0
           fi
-          runs=$(gh run list --workflow daily-video.yml --branch "${GITHUB_REF_NAME}" --limit 10 --json createdAt --jq '.[] | .createdAt')
+          runs=$(gh run list --workflow daily-video.yml --branch "${GITHUB_REF_NAME}" --limit 10 --json createdAt,status,conclusion --jq '.[] | "\(.createdAt) \(.status) \(.conclusion // "")"')
           found=false
-          while read -r created_at; do
+          while read -r created_at status conclusion; do
             [ -n "$created_at" ] || continue
             run_day=$(TZ=Europe/Istanbul date -d "$created_at" +%F)
-            if [ "$run_day" = "$today" ]; then found=true; break; fi
+            if [ "$run_day" = "$today" ] && { [ "$status" != "completed" ] || [ "$conclusion" = "success" ]; }; then
+              found=true
+              break
+            fi
           done <<< "$runs"
           if [ "$found" = false ]; then
             echo "No daily video run exists for $today in Europe/Istanbul; starting one now."
